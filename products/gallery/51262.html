@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- パンくずナビ -->
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/51262_01.jpg" alt="屋久島 世界自然遺産 登録30周年記念　千寿御神木 屋久杉　昇龍　謹刻 屋久杉彫刻家 今村毅" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        樹齢千年もの御神木より、天高く翔け昇る龍──<br>
+                        屋久杉を知り尽くした異色の彫刻家、今村毅氏が龍に導かれるようにして彫り上げた躍動感あふれる昇り龍。<br>
+                        屋久杉の希少な無垢材を惜しみなく用い龍の身に宿る力強い生命の氣もろとも表現。<br>
+                        悠久の歳月が描き上げた木目を巧みに生かし本翡翠の眼を<ruby><rb>嵌</rb><rp>（</rp><rt>は</rt><rp>）</rp></ruby>め込んで<ruby><rb>点睛</rb><rp>（</rp><rt>てんせい</rt><rp>）</rp></ruby>となした屋久杉彫刻の最高峰。<br>
+                        【点睛】物事を完成させるもっとも重要な最後の仕上げ。<br>
+                        最後に目を描き入れた画中の龍が天に昇ったという故事から。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/51262_main_600x600.jpg" alt="千寿御神木 屋久杉　昇龍" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■運気上昇・家運繁栄・富貴長寿を象徴する昇り龍</li>
+                        <li>■採取禁止以前に確保された超希少な屋久杉を使用</li>
+                        <li>■屋久杉彫刻ひと筋60年の彫刻家による手彫り</li>
+                        <li>■龍の眼は本翡翠（硬玉）</li>
+                        <li>■台座にも屋久杉の無垢材を使用</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/51262_02.jpg" alt="森羅万象を自在に操る伝説の龍、千年の御神木より現れて瑞兆を呼ぶ。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        悠久の大自然が息づく神々の島、屋久島。<br>
+                        ひと月に35日も降ると言われるほど雨が多く、島のほぼ全域を占める山々には、縄文杉をはじめ、樹齢千年以上の杉の巨木、屋久杉が自生しています。<br>
+                        昔から屋久杉を御神木として崇（あが）めてきた島の人々は、この木をみだりに伐（き）ることを慎み、採取の折には手を合わせて花を供え、山供養が年中行事として欠かせませんでした。<br>
+                        他の杉に比べて著しく成長が遅いため、年輪が細かく緻密、千年もの歳月が描いた木目の美しさは、自然界の神秘そのものです。<br>
+                        そんな屋久杉の魅力を知り尽くした異色の彫刻家・今村毅氏による渾身の傑作が、屋久島のユネスコ世界自然遺産登録30周年を記念して特別提供されます。<br>
+                        千寿御神木 屋久杉「昇龍」──採取が禁止される以前に確保されていた残り少ない屋久杉材を厳選し、屋久杉彫刻ひと筋60年の比類ない技と感性を注ぎ込んだ、たいへん貴重な彫刻作品のご案内です。
+                    </p>
+                    <img src="/image/goods/51262_03.jpg" alt="屋久杉：鹿児島県屋久島の標高500メートル以上の山中に自生する、樹齢千年以上の杉を屋久杉と呼びます。養分の少ない土壌で、激しい風雨に耐えてゆっくりと成長するため、緻密で堅牢、樹脂分が多く、腐食しにくいのが特長です。古来その強い生命力ゆえに神聖視されてきましたが、近世以降は島民の暮らしを支えるため採取されるようになり、江戸末期に伐採が加速。その後、保護運動が高まり、屋久島の世界遺産登録を機に屋久杉の採取が制限され、平成13年以降、全面的に禁止されています。本彫刻の屋久杉材は、それ以前に採取されたたいへん貴重なものです。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        希少な屋久杉の中から迎えた昇龍の精気みなぎる偉容
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        瑞雲から身を躍らせ、天へと翔け昇る龍。<br>
+                        招福繁栄、家運隆盛をもたらすという伝説の瑞獣が、千年もの歳月を生き抜いてきた屋久杉から勢いよく解き放たれました──。<br>
+                        美しい光沢と豊かな飴色の濃淡、きめ細かく変化に富んだ木目の表情は、それ自体が長寿の象徴ともいえる屋久杉ならでは。<br>
+                        緑滴（したた）る屋久島の大自然の中で悠久の時が描いた木目文様を、龍の鱗や宝珠、渦巻く瑞雲に見立て、木の中に宿る龍と対話しながら彫り上げたそのダイナミックな造形美は、まさに圧巻のひと言です。<br>
+                        作品が発する瑞祥の氣をさらに高めているのが、龍の眼に嵌め込まれた本翡翠です。<br>
+                        縄文時代には祭祀に用いられ、強い霊力で邪を払う護符として身に着けられていた勾玉でもおなじみ。<br>
+                        この日本古来の宝石・本翡翠をもって、今村氏は屋久杉龍の点睛としました。<br>
+                        森羅万象を操るとされる龍が、万能の聖石と謳われる翡翠を得て、わが国にあまねく豊穣をもたらす龍神となった…今も伝わる龍神信仰を想起させる比類ない芸術作品が、ここに完成を見たのです。
+                    </p>
+                    <img src="/image/goods/51262_04.jpg" alt="木目の出方を緻密に計算して木取りを行い、渦巻くエネルギーをドラマチックに表現。／龍の眼には万能の聖石として尊ばれてきた日本古来の宝石・本翡翠が嵌め込まれています。／どっしりとした台座や木札にも、屋久杉の貴重な無垢材を使用しています。／希少な屋久杉であることを保証する鹿児島県屋久杉事業協同組合の認定シールが付属。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        希少価値が高まる一方の屋久杉彫刻
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        今村毅 謹刻 千寿御神木 屋久杉「昇龍」は、インペリアル・アートギャラリーの特別企画商品です。<br>
+                        龍神の加護により傘寿を迎えてなお旺盛な創作を続けておられる今村氏ですが、その一方で屋久杉材の確保はますます困難となってきました。<br>
+                        したがって今後、氏の作品が一層手に入りにくくなるのは確実です。<br>
+                        屋久島の世界自然遺産登録30周年という歴史的節目、しかも辰年を来年に控えた今こそ、本像を神の依り代として、あるいは守護龍として御尊家にお迎えになるまたとない好機です。<br>
+                        今すぐお申し込みください。
+                    </p>
+                    <img src="/image/goods/51262_05.jpg" alt="開運インテリアに最適の屋久杉：屋久杉の樹齢千年にあやかり長寿を願って、また「厄過ぎ」の語呂合わせから、厄除け祈願の縁起物としてお飾りいただけます。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">屋久杉彫刻家　今村 毅</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">昭和18年、鹿児島県生まれ。幼少の頃より屋久杉に慣れ親しみ、銘木の美しさに導かれて、他に類を見ない作品を生み出す「屋久杉芸術家」を志す。20代より屋久杉の欄間をはじめ、衝立、扇などの彫刻を制作。雄大なスケールの作品を得意とし、高級旅館や一流ホテル、美術館などに作品を納める。屋久杉の銘木を見極める当代随一の目利きとしても有名。</span>
+                            <img src="/image/goods/51262_06.jpg" alt="今村 毅氏　近影" class="w-32 sm:w-36 h-auto object-contain shrink-0 mx-auto sm:mx-0">
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/51262_main_600x600.jpg"
+                            alt="千寿御神木 屋久杉　昇龍"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                ●材質：屋久杉（台座含む）、硬玉翡翠（ジェダイト）1石（約10mm珠）<br>
+                                ●サイズ（台座含む・約）：高さ41.5×幅35×奥行き12.5cm<br>
+                                ●重さ（約）：850g<br>
+                                ●日本製<br>
+                                ※天然木に手彫りで制作されるため、木目の出方や色合いが一点一点異なります。
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

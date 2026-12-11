@@ -1,43 +1,20 @@
 <!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="format-detection" content="telephone=no">
-    <title>{{ $goods->getTitleTag() }}</title>
-    <meta name="description" content="{{ $goods->getSeoDescription() }}">
-    <meta name="keywords" content="{{ $goods->getSeoKeywords() }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="og:url" content="{{ config('app.url') . '/' . $goods->getM1prgc() }}" />
-	<meta property="og:title" content="{{ $goods->getTitleTag() }}" />
-	<meta property="og:image" content="" />
-	<meta property="og:description" content="{{ $goods->getTwDescription() }}" />
-	<meta property="og:site_name" content="{{ $goods->isPremico() ? 'PREMICO(プレミコ) オンラインショップ' : 'I・E・Iオンラインショップ' }}" />
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/customization.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
 </head>
 
 <body class="bg-white">
     <div class="min-h-screen mx-auto">
-    <?php include public_path() . '/include/header_new.html'; ?>
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
 
         <!-- パンくずナビ -->
-        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-6xl mt-4">
-            <a href="/{{ $goods->getShowFlagName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">{{ $goods->getShowFlagJpName() }}</a>
-                @if ($goods->getIeiCategory()->isNotEmpty())
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
                     <span class="mx-2">｜</span>
-                    <a href="/collection/{{ $goods->getIeiCategory()->first()->getIeiCategoryName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
-                        {{ $goods->getIeiCategory()->first()->getIeiCategoryJpName() }}
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
                     </a>
                 @endif
         </nav>
@@ -48,82 +25,63 @@
             <section class="mx-auto max-w-3xl">
                 <!-- トップ画像 -->
                 <div class="p-3">
-                    <img src="/image/goods/51459_01.jpg" alt="クック諸島政府発行　しあわせのShip's Cat（シップスキャット）コイン 純金コインの宝飾ペンダント　限定2025点" class="w-full mx-auto h-auto">
+                    <img src="/image/goods/50685_01.jpg" alt="NASAのために開発された先進テクノロジー素材使用、URBAN ASTRONAUTS（アーバン・アストロノーツ）　10ポケット・スウィングトップ" class="w-full mx-auto h-auto">
                 </div>
                 <!-- 商品紹介文 -->
                 <div class="p-3">
                     <p class="text-start leading-relaxed font-bold">
-                        それは、浮き輪から顔を出す可愛いシップスキャット（船乗り猫）。<br>
-                        航海の安全を守ってきた幸せのシンボルが<br>
-                        貴重なコインジュエリーになりました。<br>
-                        <br>
-                        最高品位.9999の金貨とダイヤモンド、本物だけが持つ至高の輝きが<br>
-                        周囲の羨望を集める贅沢な宝飾ペンダント。<br>
-                        つぶらな瞳の子猫がどんな時もあなたを見守り<br>
-                        心に癒しをもたらして…。
+                        袖を通せば、<ruby><rb>アウタースペース</rb><rp>（</rp><rt>宇宙空間</rt><rp>）</rp></ruby>。<br>
+                        暑すぎず、寒すぎない。<br>
+                        これぞまさに理想の着心地。<br>
+                        NASAの宇宙服のために開発された近未来系・機能性素材“アウトラスト®”を中綿に使用したかつてなく快適な“<ruby><rb>ファインサーマル</rb><rp>（</rp><rt>心地よい温度の</rt><rp>）</rp></ruby>ウェア”。<br>
+                        スウィングトップならではのカジュアルなスタイルと驚きの10ポケットで、装いと利便性を<ruby><rb>桁外</rb><rp>（</rp><rt>けたはず</rt><rp>）</rp></ruby>れにランクアップ。<br>
+                        大気圏を越えるばかりの別次元の着心地をお楽しみください。
                     </p>
-                </div>
-                <!-- 追加画像 -->
-                <div class="p-3">
-                    <img src="/image/goods/51459_02.jpg" alt="船とともに世界を旅した「シップスキャット（船乗り猫）」" class="w-full mx-auto h-auto">
                 </div>
                 <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
                 <div class="flex flex-col md:flex-row p-3">
-                    <img src="/image/goods/51459_main_600x600.jpg" alt="＜しあわせのShip's Cat金貨＞純金コインの宝飾ペンダント" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <img src="/image/goods/50685_main_600x600.jpg" alt="URBAN ASTRONAUTS　10ポケット・スウィングトップ" class="w-full md:w-[50%] mx-auto h-auto p-4">
                     <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
-                        <li>■クック諸島政府が発行する真正な法定金貨を使用</li>
-                        <li>■最高品位.9999の純金製</li>
-                        <li>■ダイヤモンド1石</li>
-                        <li>■ロープノットをモチーフにした18金製のバチカンとフレーム</li>
-                        <li>■高度な技術で浮かび上がる美しい凹凸（レリーフ）</li>
-                        <li>■裏表2つの表情が楽しめるリバーシブルタイプ</li>
-                        <li>■チェーンはSV925に純金仕上げ</li>
-                        <li>■発行国の発行証明書が付属</li>
+                        <li>■NASAのために開発された機能性素材“アウトラスト®”を中綿に使用</li>
+                        <li>■科学の力で理想の温度帯をキープ</li>
+                        <li>■ストレッチ性と耐久性に優れる“ソロテックス®”</li>
+                        <li>■スウィングトップならではの洗練されたカジュアルテイスト</li>
+                        <li>■かばんいらずの身軽な10ポケット</li>
                     </ul>
                 </div>
 
                 <!-- 商品詳細 -->
                 <div class="flex flex-col space-y-3 mt-6">
-                    <img src="/image/goods/51459_03.jpg" alt="見つめるほどに癒される幸せの子猫──。本物の輝きが周囲の羨望を集めるペンダント" loading="lazy" class="w-full max-w-md mx-auto h-auto p-4">
-                    <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        古の時代より船員たちと船に乗り、ねずみの駆除を任され、様々な迷信から航海の安全を守ると信じられてきたシップスキャット（船乗り猫）。<br>
-                        そんな幸運の子猫が、純度99.99％以上の本物の金貨を使用したコインペンダントになりました。<br>
-                        富の象徴である純金のコインとラッキーシンボルの相乗効果が、幸せを予感させる優美なジュエリーのご案内です。
-                    </p>
-                    <img src="/image/goods/51459_04.jpg" alt="価値ある純金コインをそのまま使用" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <img src="/image/goods/50685_02.jpg" alt="暑いときは、熱を吸収して温度を下げる。寒いときは、熱を放出して温度を上げる。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
-                        装いに自信をもたらす純金の煌めき<br>
-                        愛らしいシップスキャットに癒されて
+                        内側も外側もハイスペック<br>機能性素材にこだわった紳士の一着
                     </h2>
-                    <div class="flex flex-col sm:flex-row">
-                        <img src="/image/goods/51459_05.jpg" alt="ロープノットをイメージしたバチカンには、ダイヤモンドが煌めいて。" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
-                        <p class="text-start px-1 sm:p-3 leading-relaxed">
-                            黄金の艶やかな輝きに浮かび上がるのは、つぶらな瞳でこちらを見つめる子猫の姿。<br>
-                            浮き輪から顔を出した愛らしいシップスキャットのやわらかな毛並みや魔除けともされる煌めく星が7つ、高度な鋳造技術と精緻な凹凸（レリーフ）で立体的に表現されています。<br>
-                            最高品位の金貨は、その美しさと価値を損なわないよう加工を施すことなく、そのままの状態でフレームにセット。<br>
-                            18金製のバチカンは、船の係留や錨を固定する際のロープノットをイメージしており、幸運のシップスキャットにふさわしく幸せを逃さず繋ぎとめることができるようにと願いを込めてデザインされました。<br>
-                            さらにバチカンの中央では、永遠の美しさを象徴するダイヤモンドが気品ある輝きを放ちます。
-                        </p>
-                    </div>
-                    <img src="/image/goods/51459_06.jpg" alt="ペンダントはリバーシブル：反対側の面には元首チャールズ3世（英国国王）の公式肖像が。" loading="lazy" class="w-full max-w-md mx-auto h-auto p-4">
                     <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        ＜しあわせのShip's Cat金貨＞純金コインの宝飾ペンダントは、2025点のみ発行される貴重な金貨を用いた限定版で、コインの発行証明書を添えてお届けいたします。<br>
-                        近年価格が高騰している希少な純金を用いた「身に着ける資産」として美しさを引き立てるコインペンダント。<br>
-                        幸運祈願のお守りのようにも身に着けやすい逸品ですので、この好機にお申し込みいただき、周囲と差をつける限りなくピュアな輝きをお楽しみください。
+                        暑いときは、熱を吸収して温度を下げる。<br>
+                        寒いときは、熱を放出して温度を上げる。<br>
+                        まさに未体験。<br>
+                        先進テクノロジーで、「快適」の概念を覆すメンズウェアです。<br>
+                        ＜URBAN ASTRONAUTS＞—NASAの宇宙服のために開発された“アウトラスト®”を中綿に使用した、新感覚のスウィングトップ。<br>
+                        画期的な【温度調整機能】の秘密は、中綿に配合されたマイクロカプセル内のパラフィンワックス。<br>
+                        周囲の温度変化に応じて、熱の吸収や放出を臨機応変に行い、体にとって「ちょうどいい」理想の環境をつくり出します。<br>
+                        中綿のみならず、外側の生地の“ソロテックス®”もハイスペック。<br>
+                        しなやかなバネのような螺旋（らせん）状の分子構造を持つこの機能的な繊維を採用することで、ソフトな肌触りや、シルエットを保つ形態回復性、優れたストレッチ性や耐久性をも実現しました。
                     </p>
-                    <img src="/image/goods/51459_07.jpg" alt="ペンダントはギフトケースに収めてお届けします。贈り物にも最適です。" loading="lazy" class="w-full max-w-lg mx-auto h-auto p-4">
-                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
-                        <h3 class="font-bold p-2 flex items-center"><img src="/image/goods/51459_08.jpg" alt="クック諸島　国章" class="w-10 h-auto mr-2">クック諸島</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
-                            <span class="flex-1">南太平洋にある15の島々で構成された自治国家で、総面積は約237平方キロメートル。1770年代にこの島々を発見した英国の探検家、キャプテン・ジェームズ・クックの名にちなみ、クック諸島と名づけられた。元首はイギリスのチャールズ3世。</span>
-                        </p>
-                    </div>
-                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
-                        <h3 class="font-bold p-2">プルーフコインとは…</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
-                            <span class="flex-1">国賓やVIPに贈る記念品として、各国が特殊な技法を駆使して発行する貨幣。模様を鮮明にするため、極印（型）を2回以上打ちつけるなどして入念に製造される。発行数が少ないため、収集家の希求の的。</span>
-                        </p>
-                    </div>
+                    <img src="/image/goods/50685_03.jpg" alt="長財布やスマホも入るゆとりの収納力。手ぶらでかばん要らずの10ポケット。／暑すぎず、寒すぎず、ちょうどいい。理想の温度帯をキープするアウトラスト®を中綿に使用。／裾の部分は、心地よく腰にフィットする“リブ編み”を採用。ディテールまで充実。／ボタンを留めれば立ち襟になるドッグイヤーカラー。寒冷時に風の侵入を防ぐ役割も。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <img src="/image/goods/50685_04.jpg" alt="極小のマイクロカプセルの働きで体感温度をコントロール「アウトラスト®」、バネのような分子構造がもたらす快適なストレッチ性と着用感「ソロテックス®」" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        都会の街並みに映える洗練のデザイン<br>羽織るだけで、大人のカジュアルを演出
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        理想の温度帯をキープする別次元の着心地に加えて、周囲に差をつける高いデザイン性も本作品の大きな魅力。<br>
+                        洒落た立ち襟のドッグイヤーカラーなど、スウィングトップの定番のディテールも配され、さりげなく羽織るだけで、洗練されたカジュアルな印象を演出します。<br>
+                        さらに見逃せないのは、驚きの収納力を発揮する合計10ものポケット。<br>
+                        携帯電話や財布といった日常の携行品がすっきり収まり、両手が自由に使えるので、身のこなしは軽やかに。<br>
+                        どこへ行くにも、かばん要らずの快適な外出をお楽しみいただけ ることでしょう。<br>
+                        ＜URBAN ASTRONAUTS＞は春秋冬の３シーズン対応。<br>
+                        寒暖差が激しい時季など特にお勧めです。<br>
+                        どうぞこの機会にお申し込みください。
+                    </p>
                 </div>
             </section>
 
@@ -134,8 +92,8 @@
                     <!-- 商品画像 -->
                     <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
                         <!-- 拡大画像 -->
-                        <img src="/image/goods/51459_main_600x600.jpg"
-                            alt="商品詳細画像"
+                        <img src="/image/goods/50685_main_600x600.jpg"
+                            alt="URBAN ASTRONAUTS　10ポケット・スウィングトップ"
                             loading="lazy"
                             class="w-full h-auto object-contain">
                     </div>
@@ -144,11 +102,11 @@
                     <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
                         <!-- 商品番号 -->
                         <div class="mb-2 pl-2">
-                            <span class="text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
                         </div>
                         <!-- 商品名 -->
                         <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
-                            {{ $goods->getGoodsName() }}
+                            {{ $goods->getLpGoodsName() }}
                         </h3>
 
                         <!-- 納期・お届け -->
@@ -162,18 +120,18 @@
 
                         <!-- 価格 -->
                         <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
-                            <p class="text-lg">{!! $goods->getSoroM1shsg_0_text() !!}</p>
-                            <p class="">{!! $goods->getSoroM1shsg_1_text() !!}</p>
-                            <p class="ml-4">{!! $goods->getSoroM1tsry_text() !!}</p>
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
                         </div>
 
                         <!-- 仕様詳細 -->
                         <div class="px-6 border-b border-gray-200 pb-3">
                             <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
                             <p class="leading-snug text-sm">
-                                ●材質：ペンダントトップ＝金貨（品位.9999）　フレーム・バチカン＝18金、ダイヤモンド1石（約0.01ct）　チェーン＝24金仕上げスターリング・シルバー（925銀）<br>
-                                ●サイズ（約）：ペンダントトップ＝縦25.5×横14.5mm（フレーム含む）　チェーン＝最長45cm（フリーアジャスター）<br>
-                                ●日本製
+                                ●材質：表地＝ソロテックス®（ポリエステルを含む複合繊維）、中綿＝アウトラスト®、裏地＝ポリエステル、ボタン＝プラスティック<br>
+                                ●中国製
+                                <img src="/image/goods/50685_size.jpg" alt="サイズ表" loading="lazy" class="block w-full max-w-xs mt-2 mb-4">
                             </p>
 
                             <!-- 購入フォーム -->
@@ -194,6 +152,7 @@
 
                                 <!-- サイズ・カラー選択 -->
 								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
 									@if ($goods->isColor())
                                         <div>
                                             <span class="select">
@@ -211,7 +170,7 @@
                                         @if ($goods->isSize() || $goods->isType())
                                             <br>
                                         @endif
-    								@else
+                                    @else
 	    								<input type="hidden" name="m5clr" value="">
 		    						@endif
 			    					@if ($goods->isSize())
@@ -255,6 +214,7 @@
                                     @else
                                         <input type="hidden" name="type_code" value="">
                                     @endif
+                                    </div>
                                 @endif
                                 @if (!$goods->isNgCartMessage())
                                     <div class="md:w-[70%] mx-auto mt-4">

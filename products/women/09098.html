@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- パンくずナビ -->
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/9098000_01.jpg" alt="" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        長い耳で福を集め、とんとん拍子に運気が跳ね上がる——。<br>
+                        繁栄招福の象徴として尊ばれる”雪うさぎ”を題材に甲州印伝の伝統工芸士が創作した、愛らしい長財布。<br>
+                        成功をもたらす強運カラー、緋色の鹿革にころんと愛らしい雪うさぎと、清らかな雪花紋が高貴な漆で浮かび上がる、たいへんおめでたい紅白の意匠。<br>
+                        ”財が喜んで入りたがる”瑞祥に満ちた逸品です。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/9098000.jpg" alt="開運招財　印伝 雪うさぎ福財布" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■甲州印伝の伝統工芸士が一点一点手作り</li>
+                        <li>■長寿と繁栄の象徴、縁起のよい”雪うさぎ”がモチーフ</li>
+                        <li>■なめらかな手触りの上質な鹿革製</li>
+                        <li>■使いやすい11ポケットの長財布</li>
+                        <li>■雪うさぎを彫刻した赤メノウと水晶の根付が付属（ダイヤモンド入り）</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/9098000_02.jpg" alt="" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="flex flex-col sm:items-start sm:flex-row-reverse">
+                        <img src="/image/goods/9098000_03.jpg" alt="" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            古より月の使いとされ、「ツキ」を呼ぶ縁起のよい動物として信じられてきた”雪うさぎ”。<br>
+                            長い耳で福を集め、子をたくさん産むことから「繁栄」「生命力」「長寿」を象徴し、すばらしい跳躍力は「とんとん拍子に物事が進む」「飛躍」「運気上昇」を意味すると伝えられます。<br>
+                            このたび、多くの吉祥紋に用いられてきた、幸運のシンボル”雪うさぎ”を漆と鹿革の芸術、甲州印伝であしらった、幸せの長財布が誕生しました。<br>
+                            甲州印伝の伝統工芸士・山本裕輔氏が、卓越の技で一点一点手づくりした＜甲州印伝 雪うさぎ福財布＞のご案内です。
+                        </p>
+                    </div>
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        繁栄と財を呼ぶ"緋色"と"雪うさぎ"を甲州印伝の伝統技で愛らしくデザイン
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        緋色は、風水の本場、中国で成功や幸福を意味し、「縁起が良い色」のシンボル。<br>
+                        鳥居や赤飯など、日本でも神社や慶事には必ず使われるラッキーカラーです。<br>
+                        ＜甲州印伝 雪うさぎ福財布＞は目に鮮やかな緋色の鹿革を、「とんとん拍子に」跳ねる白漆の雪うさぎと清らかな雪花紋で埋め尽くした、財が喜んで入りたがる吉祥のデザイン。<br>
+                        創作は、長い歴史を誇る甲州印伝を受け継ぐ伝統工芸士、山本裕輔氏。<br>
+                        本漆の摺りこみを一点一点手づくりした艶やかな漆の風合いは見るほどに美しく、まさに革の芸術品。<br>
+                        バッグから取り出すたびに品格を語り、大人のかわいらしさもあわせ持つうれしい趣向です。
+                    </p>
+                    <img src="/image/goods/9098000_04.jpg" alt="" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        財とより強く結ばれる開運ダイヤモンド入りの根付
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        幸せと財をとんとん拍子に呼び込む＜甲州印伝 雪うさぎ福財布＞は、店頭などではお求めになれません。<br>
+                        家庭円満を願う赤メノウの根付にはうさぎの彫刻が施され、固い絆の象徴、ダイヤモンドがお財布に入った財運との縁をより強く結んでくれることでしょう。<br>
+                        かわいらしい雪うさぎにときめき、懐あたたかな気分になれる逸品を、この好機にぜひお求めください。
+                    </p>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">甲州印伝　秘伝の技</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">きめ細かな天然の鹿革に漆で文様を描く革工芸の技法、甲州印伝。奈良時代までさかのぼる鹿革工芸の技を脈々と受け継ぎ、甲州の革職人が江戸時代に漆づけの技法を発展させました。型紙を乗せて本漆を均一に摺り込み、温湿度を調整した室で硬化。昔ながらの手作業で、高度な熟練を要する多くの工程を経て、美しい甲州印伝が仕上がります。</span>
+                        </p>
+                    </div>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">甲州印伝　伝統工芸士　山本裕輔氏</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <img src="/image/goods/5014100_06b.jpg" alt="" class="w-32 sm:w-36 h-auto object-contain shrink-0 mx-auto sm:mx-0">
+                            <span class="flex-1">1982年9月生まれ。父である山本誠に師事し、甲州印伝の技法を学ぶ。「全国伝統的工芸品公募展」での日本伝統工芸士会会長賞受賞をはじめ、「全国伝統的工芸品コンクール」などで数々の賞を受賞。2018年、伝統工芸士に認定される。祖父の代から続く「印傳の山本」の技と美を受け継ぎ、古くからの伝統技術を継承しながら創作活動に励んでいる。</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/9098000.jpg"
+                            alt="開運招財　印伝 雪うさぎ福財布"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                ●材質：財布＝鹿革、漆、牛革、ポリエステル　根付＝ダイヤモンド1石（約0.01ct）、赤メノウ、本水晶<br>
+                                ●サイズ（約）：閉じた状態で縦8.3×横18.3×厚さ2.3cm<br>
+                                ●重さ（約）：70g（根付含む）<br>
+                                ●ポケット仕様：ファスナー付き小銭入れ、札入れ、長ポケット（3つ）、カードフォルダー（6枚収納）<br>
+                                ●日本製
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

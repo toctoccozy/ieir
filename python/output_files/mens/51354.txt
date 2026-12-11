@@ -50,6 +50,13 @@
 <p class="select">
 <select class="top_select" disabled="disabled" id="lv2" name="m5siz">
 <option selected="selected" value="0">▼お選びください。</option>
+<option class="pBLK" value="BLK-245">２４．５ｃｍ</option>
+<option class="pBLK" value="BLK-250">２５．０ｃｍ</option>
+<option class="pBLK" value="BLK-255">２５．５ｃｍ</option>
+<option class="pBLK" value="BLK-260">２６．０ｃｍ</option>
+<option class="pBLK" value="BLK-265">２６．５ｃｍ</option>
+<option class="pBLK" value="BLK-270">２７．０ｃｍ</option>
+<option class="pBLK" value="BLK-275">２７．５ｃｍ</option>
 <option class="pBWN" value="BWN-245">２４．５ｃｍ</option>
 <option class="pBWN" value="BWN-250">２５．０ｃｍ</option>
 <option class="pBWN" value="BWN-255">２５．５ｃｍ</option>
@@ -64,13 +71,6 @@
 <option class="pDNB" value="DNB-265">２６．５ｃｍ</option>
 <option class="pDNB" value="DNB-270">２７．０ｃｍ</option>
 <option class="pDNB" value="DNB-275">２７．５ｃｍ</option>
-<option class="pBLK" value="BLK-245">２４．５ｃｍ</option>
-<option class="pBLK" value="BLK-250">２５．０ｃｍ</option>
-<option class="pBLK" value="BLK-255">２５．５ｃｍ</option>
-<option class="pBLK" value="BLK-260">２６．０ｃｍ</option>
-<option class="pBLK" value="BLK-265">２６．５ｃｍ</option>
-<option class="pBLK" value="BLK-270">２７．０ｃｍ</option>
-<option class="pBLK" value="BLK-275">２７．５ｃｍ</option>
 </select>
 </p>
 <input name="amount" type="hidden" value="1">

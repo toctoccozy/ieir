@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- パンくずナビ -->
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/51289_01.jpg" alt="中島潔 傘寿記念特別企画『花馬車ともんしろ蝶』直筆サイン入り美術版画作品" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        一面黄色に色づいた丘に降り注ぐ朗らかな日差し。<br>
+                        幸せの花々が咲き誇る春の到来に、歓び戯れる蝶と童たち…。<br>
+                        NHK「みんなのうた」のイメージ画をはじめ郷愁を誘う詩情豊かな画風で人気を博す日本画家、中島潔の傘寿を記念して特別に制作される、貴重な限定版美術作品。<br>
+                        心あたたまる情景に垣間見えるのは、しあわせな未来──。<br>
+                        中島潔の繊細にして柔らかな画風そのままに、彩り鮮やかに再現。<br>
+                        心和む安らぎの時間を運びます。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/51289_main_600x600.jpg" alt="中島潔 傘寿記念特別企画『花馬車ともんしろ蝶』" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■中島潔の傘寿を記念してインペリアル・アートギャラリーから特別提供</li>
+                        <li>■中島作品ならではの繊細な描写や、やわらかな色調を鮮やかに再現</li>
+                        <li>■発色の美しい越前特漉き和紙</li>
+                        <li>■280点のみの貴重な限定版</li>
+                        <li>■中島画伯による直筆サインと制作番号入り</li>
+                        <li>■画趣に合わせて特別にしつらえた高級額装</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/51289_02.jpg" alt="花ともんしろ蝶に誘われて…心あたたまる作風で人気の日本画家、中島潔の傘寿記念作品" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        日和りもうららかな新しい季節、一面黄色に色づいた花畑にあそぶ童たち。<br>
+                        馬車いっぱいに咲く甘い花の香りに誘われて、ふわりと舞うもんしろ蝶がほのぼのと温かな春風を運んでいるかのよう──。<br>
+                        日本人の心深くに眠る「永遠のふるさと」を詩情豊かに表現した原風景が、数多の人々を魅了してやまない日本画家、中島潔氏。<br>
+                        幼い日の記憶を故郷の景色とともに絵筆で綴った傑作の数々は、NHK「みんなのうた」のイメージ画や「ラジオ深夜便」の表紙絵などを通して数多の人々の心をとらえ、世界的な人気を博してきました。<br>
+                        また、フランス・パリでの個展開催や清水寺への襖絵奉納など、その精力的な創作活動は常に美術界の注目を集め、作品の評価は高まる一方です。<br>
+                        そんな中島潔氏の傘寿を記念した限定版美術版画作品『花馬車ともんしろ蝶』が特別提供されるはこびとなりました。<br>
+                        昔懐かしい時代の空気が観るものの心の中へと流れ込み、憩いと芸術の香りで満たす作品のご案内です。
+                    </p>
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        希望に満ちた瞳に宿る、希望の光と幸せな未来<br>懐かしくも心あたたまる物語が心に広がって
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row-reverse">
+                        <img src="/image/goods/51289_03.jpg" alt="子犬の「はあと」" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            そこは見わたす限りに咲く黄花の丘。<br>
+                            遠い記憶の中に広がる、あたたかな春の情景。<br>
+                            赤、紫、青の花々に抱かれる童たちの無邪気な姿に子ども時代を重ねれば、懐旧の情とともに忘れかけていたしあわせの輝きが甦る…。<br>
+                            うたた寝する子、もんしろ蝶を追いかけ身をのりだす子、遠くの景色に想いを馳せる子。<br>
+                            夢見る瞳に映るのは、眩い光に照らされた明るい未来。<br>
+                            耳としっぽを立てた子猫やちょこんと膝に座る子犬の「はあと」の愛らしさにも癒されて。
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:items-start sm:flex-row">
+                        <img src="/image/goods/51289_04.jpg" alt="花々に抱かれる童たちの無邪気な姿" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            新たな季節の瑞々しい息吹とともに、ユーモラスな物語性とノスタルジーを感じる本作品。<br>
+                            思い思いに過ごす天真爛漫な童たちが中島氏ならではの優しい眼差しで描かれた柔らかくもいきいきとした作風は、晴れ晴れしい傘寿80年の節目を飾るにふさわしい傑作と申せましょう。<br>
+                            制作にあたっては、発色の美しい越前特漉き和紙を用い、現代最高度の版画技術を駆使。<br>
+                            豊かな色彩はもちろん、点描による花の一枚一枚に至るまで、つぶさにうつされました。<br>
+                            ひとたび眺めれば風のそよぎや花の香りを感じ、童たちの笑い声が聞こえてくるかのよう。<br>
+                            春の日の喜びが心の中にしみわたり、故郷へ回帰するような心地よさにとらわれるのです。
+                        </p>
+                    </div>
+                    <img src="/image/goods/51289_05.jpg" alt="作品には中島氏の直筆サインと制作番号が入ります。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        中島潔氏の直筆サインと制作番号入り<br>特別にしつらえた瀟洒な高級額装にてお届け
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        中島潔氏の傘寿を記念して、インペリアル・アートギャラリーから特別提供される美術版画作品『花馬車ともんしろ蝶』は、作者の直筆サインと制作番号が記される貴重な限定版作品です。<br>
+                        作品は画趣に合わせてしつらえた瀟洒な高級木製額に収めてお届けいたしますので、お部屋にお飾りいただいたその日から空間に優しくも華やいだ気韻を広げることでしょう。<br>
+                        この機会にどうぞお申し込みください。
+                    </p>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">中島潔 略歴</h3>
+                        <p class="leading-relaxed p-2 text-sm">
+                            1943年　佐賀県出身。<br>
+                            1961年　佐賀県立唐津西高校卒業後上京。／独学で絵の勉強を続ける。<br>
+                            1964年　広告会社に就職。／アートディレクターとして数々の賞を受賞。<br>
+                            1971年　フランス・パリの美術学校で学ぶ。<br>
+                            1982年　ＮＨＫ「みんなのうた」のイメージ画を手がける。／東京小田急百貨店で初の個展を開く。<br>
+                            1987年　ボローニャ国際児童図書展で絵本「木霊みょうと」がグラフィック賞受賞。<br>
+                            1989年　ワシントン州百年祭を記念して、兵庫県よりワシントン州に「かのひと、はるか」を寄贈。<br>
+                            1990年　北京の故宮にて海外展開催。<br>
+                            1996年　ＮＨＫラジオ「ラジオ深夜便」の隔月誌の表紙絵を手がけ現在に至る。<br>
+                            1998年　画業30年記念で「源氏物語54帖」完成。<br>
+                            1999年　ＮＨＫにて「郷愁・中島潔の世界」（春夏秋冬四部作）を制作・放送。<br>
+                            2001年　ＮＨＫドキュメンタリー番組「中島潔が描く金子みすゞの世界」制作・放送。／ＮＨＫ「世界 わが心の旅—セーヌ川・私を作った２人の女」制作・放送。／パリ・三越エトワール美術館にて海外展開催。<br>
+                            2003年　東京メトロ半蔵門線開通を記念して、新四駅にアートレリーフを制作。<br>
+                            2007年　東京・上野の森美術館にて「絵筆でつづる四半世紀展」を開催。<br>
+                            2010年　京都・清水寺成就院に「生命の無常と輝き」襖絵46枚を奉納。／ＮＨＫクローズアップ現代「風の画家・中島潔“いのち”を描く」制作・放送。<br>
+                            2011年　「清水寺成就院奉納襖絵―生命の無常と輝き展―」開催。<br>
+                            2015年　京都・六道珍皇寺に「地獄心音図」連作5枚を奉納。／同寺にて「中島潔 地獄心音図完成特別公開 ―親から子へ、いま伝えたいこと―」を開催。
+                        </p>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">© 中島潔</span>
+                        </p>
+                        <img src="/image/goods/51289_06.jpg" alt="中島潔 近影。撮影：斎藤亮一" loading="lazy" class="w-full max-w-sm mx-auto h-auto p-4">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/51289_main_600x600.jpg"
+                            alt="中島潔 傘寿記念特別企画『花馬車ともんしろ蝶』"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                ●材質：本紙＝越前特漉き和紙にレフグラフファイン（高色彩高密度インクジェット+特殊加工）　額＝モザイク柄白金彩仕上げ木製枠、ダブル紙マット、前面アクリル板<br>
+                                ●サイズ（約）：画寸＝縦32×横47cm　額寸＝縦56.5×横66.5×厚さ2cm<br>
+                                ●重さ（約）：2.3㎏<br>
+                                ●日本製
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

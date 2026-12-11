@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- パンくずナビ -->
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/51354_01.jpg" alt="イタリア・マストロット社製　高級ソフトフィットレザー使用　靴職人のソフトローファー" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        断然クセになる、驚異の履き心地。<br>
+                        日本人の足を知りつくした熟練の靴職人が異次元の履きやすさを追求した粋で若々しいカジュアルローファー。<br>
+                        イタリアンレザーの老舗マストロット社の高級ソフトフィットレザーを採用。<br>
+                        イタリアンカラーの洒落た顔つきに歩く歓びもいちだんと高まる軽快リラックス仕様。<br>
+                        日本の靴づくりの聖地・神戸から──
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/51354_main_600x600.jpg" alt="靴職人のソフトローファー" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■イタリア・マストロット社製の高級ソフトフィットレザー</li>
+                        <li>■甲（アッパー）のモカシン縫いは一針一針丹念に手縫い</li>
+                        <li>■しなやかなフィット感を実現した独自のインステッチ製法*</li>
+                        <li>■カラーは3タイプ</li>
+                        <li class="text-sm text-right">＊ソール形状意匠登録済</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/51354_02.jpg" alt="画像上はダークネイビー、左はプレミアムブラック、右はココアブラウン" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="flex flex-col sm:items-start sm:flex-row-reverse">
+                        <img src="/image/goods/51354_03.jpg" alt="手縫いのモカシンステッチ" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            一見、シンプルなスリッポン。<br>
+                            実は、想像を超える履き心地──。<br>
+                            秘密は、こだわりの革と製法にありました。<br>
+                            日本の靴づくりの聖地・神戸の熟練職人が、イタリアを代表する老舗タンナー、マストロット社の高級ソフトフィットレザーを用い、独自製法で仕立てた軽量コンフォート仕様のソフトローファー。<br>
+                            日本人の足を知り尽くした日本の靴職人による至福の履き心地を、イタリアンテイストの洒落た顔つきにのせておくる逸品です。
+                        </p>
+                    </div>
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        履いた瞬間、違いがわかる、この軽やかさと解放感
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row">
+                        <img src="/image/goods/51354_04.jpg" alt="シュリンク革の美しい表情" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            ご覧のローファーのために選ばれたのは、柔らかく鞣した上質の牛革にシボ加工を施し、弾力性と柔軟性をさらに高めたシュリンク革、ソフトフィットレザーです。<br>
+                            しなやかで足なじみがいいのは、裏打ちをせず、革本来の柔らかさを生かしたシンプルな一枚仕立てだから。<br>
+                            しかも独自のインステッチ製法により、驚きの軽い履き心地を実現しました。<br>
+                            甲のモカシンステッチは、職人による丹念な手縫い。<br>
+                            余計な飾りは一切なく、シュリンク革の表情が際立つ美しい仕上がりです。<br>
+                            軽快な足運びをサポートする屈曲性の高いソール構造に加え、さらに3センチの底上げでさりげなく脚長になるのもうれしい魅力。<br>
+                            背筋もスッと伸びて、歩く姿も颯爽と若々しく決まる、快適ソフトローファーの誕生です。
+                        </p>
+                    </div>
+                    <img src="/image/goods/51354_05.jpg" alt="歩く歓びを取り戻す、軽快ソフトなフィット感。こだわりの革と製法で一歩一歩をサポートします。／甲が高く幅の広い日本人の足に合わせて、靴づくりの本場・神戸の職人がおくるソフトローファー。品質の高さで定評のあるイタリア・マストロット社のシュリンク革・ソフトフィットレザーを採用し、革の柔軟性を最大限に生かした軽くてしなやかな一枚仕立てです。特殊設計の底材を直に縫い付ける独自のインステッチ製法は、意匠登録済。足指を締め付けない幅広4Eなので、ストレスを感じさせません。／軽量約265グラム（片足・25.5センチ）、底上げ3センチ／柔らかく足をくるむインステッチ製法：革を底材に直接縫い付ける独自の手法。柔らかい一枚革が袋状に足を包んで、その人の足の形にすぐなじみます。／手縫いのモカシンステッチ、高反発クッションインソール、EVAクッションインソール、軽量発泡ラバー素材の底材／しなやかな「返り」は歩きやすさの決め手。中底を取り去ることで屈曲性を高め、さらに高反発EVA素材を張り合わせたクッションインソールを重ねて、足への負担をとことん軽減。底材は軽くてクッション性に優れた発泡ラバーで、安定性も抜群。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        粋なカラーで街歩きがぐっと楽しく
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row-reverse">
+                        <img src="/image/goods/51354_06.jpg" alt="外からは見えないさりげない底上げも魅力" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            日本の熟練職人がこだわりのイタリアンレザーでおくる快適仕様のソフトローファー。<br>
+                            マストロット社が誇る美しい発色のイタリアンカラーで、ダークネイビー、プレミアムブラック、ココアブラウンの3色展開。<br>
+                            さっと脱ぎ履きできるソフトローファーは、玄関先でもストレスゼロ。<br>
+                            日本人のライフスタイルにも心地よくフィットします。<br>
+                            ぜひ今すぐお求めになり、街歩きを存分にお楽しみください。
+                        </p>
+                    </div>
+                    <img src="/image/goods/51354_07.jpg" alt="とことんラクして、カッコよく。足がよろこぶ8つのポイント／1、革のよさ歴然：味わい深いシボが浮かぶしなやかなイタリア製高級牛革。2、靴下感覚：袋状に足を包み込む独自のインステッチ製法（意匠登録済）。3、快適フィット：足にやわらかく革がなじむ裏地のない一枚仕立て。4、弾む足運び：屈曲性に優れた軽量発泡ラバーのアウトソール。5、負担軽減：クッション性の高いEVA素材と高反発素材のインソール。6、抗菌防臭：気になる匂いを抑えてサラッと爽やか。7、はっ水加工：汚れがつきにくく突然の雨にも安心。8、スラリ脚長：インヒール内蔵でさりげなく3センチ底上げ／足指らくらく、幅広4E。軽量約265グラム（片足・25.5センチ）／ぴったりの靴が見つかる 豊富なサイズをご用意、24.5〜27.5センチ。色・サイズ交換返送料無料" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">イタリアンレザーの名門　マストロット社　Gruppo Mastrotto</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">1958年に創業されたマストロット社は、古くから皮革産業が盛んな北イタリア・ヴィチェンツァのアルツィニャーノに本社を構える世界最大級のレザーメーカーです。複数のタンナーをいち早くまとめあげてグループ化し、職人の技や豊富な経験をもとに、積極的な技術革新を推進。トレンドを先読みした多彩なテクスチャーや豊富な色数で、ハイブランドから絶大な信頼を得てきました。今日、ブラジルやメキシコなど世界18ヵ所に拠点を置き、ファッション界はもちろん、インテリア家具、高級車のレザーシートなど、多岐にわたる分野に良質の革素材を提供しています。</span>
+                        </p>
+                        <img src="/image/goods/51354_08.jpg" alt="マストロット社屋と社内イメージ" loading="lazy" class="w-full max-w-sm mx-auto h-auto p-4">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/51354_main_600x600.jpg"
+                            alt="靴職人のソフトローファー"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                ●材質：牛革、高反発素材、EVAスポンジ、EVA（靴底）<br>
+                                ●サイズ（約）：24.5～27.5cm（0.5cm刻み）　足囲：4E<br>
+                                ●重さ（約）：265ｇ（25.5cm･片足）<br>
+                                ●日本製<br>
+                                ※天然皮革を縫製しているため、小さなしわなどが出る場合がございます。
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

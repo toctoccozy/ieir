@@ -10,11 +10,11 @@
 
         <!-- パンくずナビ -->
         <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
-            <a href="/{{ $goods->getShowFlagName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">{{ $goods->getShowFlagJpName() }}</a>
-                @if ($goods->getIeiCategory()->isNotEmpty())
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
                     <span class="mx-2">｜</span>
-                    <a href="/collection/{{ $goods->getIeiCategory()->first()->getIeiCategoryName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
-                        {{ $goods->getIeiCategory()->first()->getIeiCategoryJpName() }}
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
                     </a>
                 @endif
         </nav>
@@ -26,6 +26,8 @@
                 <!-- トップ画像 -->
                 <div class="p-3">
                     <img src="*****_01.jpg" alt="" class="w-full mx-auto h-auto">
+                    <!-- 指示　トップ画像と同じ要素に別の画像がある場合は下記を利用 -->
+                    <img src="*****_02.jpg" alt="" class="block mx-auto max-w-[10rem] h-auto mt-2">
                 </div>
                 <!-- 商品紹介文 -->
                 <div class="p-3">
@@ -39,6 +41,8 @@
                         <!-- 指示　ul classのclearfix部分は下記を利用 -->
                         <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
                             <li></li>
+                            <!-- 指示　箇条書きの直後に＊や※の注記がある場合は下記を利用 -->
+                            <li class="text-sm text-right"></li>
                         </ul>
                     </div>
                     <!-- B:商品メイン画像＆箇条書き(main_600x600画像がない場合) -->
@@ -46,6 +50,8 @@
                         <!-- 指示　ul classのclearfix部分は下記を利用 -->
                         <ul class="border-l-4 pl-2 c-border-collection-gradient text-start w-full md:p-3 leading-relaxed">
                             <li></li>
+                            <!-- 指示　箇条書きの直後に＊や※の注記がある場合は下記を利用 -->
+                            <li class="text-sm text-right"></li>
                         </ul>
                     </div>
 
@@ -172,6 +178,7 @@
 
                                 <!-- サイズ・カラー選択 -->
 								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
 									@if ($goods->isColor())
                                         <div>
                                             <span class="select">
@@ -233,6 +240,7 @@
                                     @else
                                         <input type="hidden" name="type_code" value="">
                                     @endif
+                                    </div>
                                 @endif
                                 @if (!$goods->isNgCartMessage())
                                     <div class="md:w-[70%] mx-auto mt-4">

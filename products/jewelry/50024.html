@@ -1,42 +1,20 @@
 <!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $goods->getTitleTag() }}</title>
-    <meta name="description" content="{{ $goods->getSeoDescription() }}">
-    <meta name="keywords" content="{{ $goods->getSeoKeywords() }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="format-detection" content="telephone=no">
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="og:url" content="{{ config('app.url') . '/' . $goods->getM1prgc() }}" />
-	<meta property="og:title" content="{{ $goods->getTitleTag() }}" />
-	<meta property="og:image" content="" />
-	<meta property="og:description" content="{{ $goods->getTwDescription() }}" />
-	<meta property="og:site_name" content="{{ $goods->isPremico() ? 'PREMICO(プレミコ) オンラインショップ' : 'I・E・Iオンラインショップ' }}" />
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/customization.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
 </head>
 
 <body class="bg-white">
     <div class="min-h-screen mx-auto">
-    <?php include public_path() . '/include/header_new.html'; ?>
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
 
         <!-- パンくずナビ -->
-        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-6xl mt-4">
-            <a href="/{{ $goods->getShowFlagName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">{{ $goods->getShowFlagJpName() }}</a>
-                @if ($goods->getIeiCategory()->isNotEmpty())
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
                     <span class="mx-2">｜</span>
-                    <a href="/collection/{{ $goods->getIeiCategory()->first()->getIeiCategoryName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
-                        {{ $goods->getIeiCategory()->first()->getIeiCategoryJpName() }}
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
                     </a>
                 @endif
         </nav>
@@ -47,69 +25,58 @@
             <section class="mx-auto max-w-3xl">
                 <!-- トップ画像 -->
                 <div class="p-3">
-                    <img src="/image/goods/51411_01.jpg" alt="マダム・ナディーヌの「スリムに見える魔法の服」ワインレッド クラッシィ クチュール仕立ての12枚はぎゆったりAラインワンピース　デザイン：ナディーヌ・ビュタン" class="w-full mx-auto h-auto">
+                    <img src="/image/goods/5002400_01.jpg" alt="" class="w-full mx-auto h-auto">
                 </div>
                 <!-- 商品紹介文 -->
                 <div class="p-3">
                     <p class="text-start leading-relaxed font-bold">
-                        華やぎの中に大人の落ち着きが漂うワインレッドの存在感に、スリムに見える魔法のシルエット。<br>
-                        豊かなドレープを生み出す、計算された12枚はぎのAラインが腰回りをふんわりカバーしながら肩や胸元をすっきり見せ着るだけでどの角度からも美しい、理想のスタイルが完成。<br>
-                        ほっそり、ゆったり、動きやすい。<br>
-                        マダム・ナディーヌならではのセンスが光る、待望の逸品です。<br>
-                        <span style="text-decoration: underline;">ご家庭でお洗濯できます</span>
+                        可憐に咲き誇る桜の花をとぎれることなく連ねたかつてないエレガントな宝飾エタニティリングが誕生。<br>
+                        幾つもの花びらをかたどる華やかな18金ピンクゴールド仕上げの輝きに12石以上ものダイヤモンドを贅沢にちりばめたこのうえなくゴージャスなデザイン。<br>
+                        日本の美しい桜の情景に魅せられてフランスの著名デザイナーがおくる輝きの賛辞。
                     </p>
                 </div>
                 <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
                 <div class="flex flex-col md:flex-row p-3">
-                    <img src="/image/goods/51411_main_600x600.jpg" alt="「スリムに見える魔法の服」ワインレッド クラッシィ　 ゆったりAラインワンピース" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <img src="/image/goods/5002400.jpg" alt="《桜エタニティ》 ダイヤモンドの宝飾エタニティリング" class="w-full md:w-[50%] mx-auto h-auto p-4">
                     <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
-                        <li>■フランスの著名デザイナー、ナディーヌ・ビュタンのオリジナル</li>
-                        <li>■華やかさの中に、落ち着いた雰囲気のあるワインレッドカラー</li>
-                        <li>■計算された12枚はぎのAラインがつくるゆったりスリムなシルエット</li>
-                        <li>■シワになりにくく、落ち感の美しい快適素材</li>
-                        <li>■ご家庭でお洗濯できます</li>
-                        <li>■SからLLまでの豊富なサイズ</li>
+                        <li>■フランスの著名デザイナーによるオリジナル作品</li>
+                        <li>■桜の花が全周に連なるエタニティリング</li>
+                        <li>■ダイヤモンド12石以上</li>
+                        <li>■贅沢な18金ピンクゴールド仕上げ</li>
+                        <li>■I・E・I社からのみ提供</li>
+                        <li>■お1人様1点限り</li>
                     </ul>
                 </div>
 
                 <!-- 商品詳細 -->
                 <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/5002400_02.jpg" alt="" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        パリの街を、優雅に散歩するかのように──。<br>
-                        フレンチテイストあふれる華やぎとゆったり感、そして気になる体型をスリムに見せる巧みな仕立て…。<br>
-                        フランスの著名デザイナー、マダム・ナディーヌがおくる大人気のAラインワンピースに、大人の気品と麗しさが香り立つワインレッドのアイテムが登場しました。<br>
-                        エレガントにスタイリッシュに、そしておしゃれに。<br>
-                        そんな意味を込めた一着＜ワインレッド クラッシィ＞。<br>
-                        着るだけで、誰よりも美しいあなたを演出する逸品です。
+                        “桜”──それは、艶やかに色づく美しさと凛とした気高さで、人々を惹きつけてやまない薄紅の花。<br>
+                        舞い散る刹那にも儚い余韻を残し、古くより日本人が格別な思いを寄せてきたその麗しき桜花が、このたび、永遠にきらめく華麗なジュエリーにその姿をうつしました。<br>
+                        あたたかな春の訪れを告げる美しい日本の景色に魅せられて、フランスの著名デザイナー、カティ・ドレー氏がおくる＜桜エタニティ＞。<br>
+                        可憐に咲き誇る桜花のモチーフをとぎれることなく全周に連ねた、エレガントな宝飾エタニティリングです。
                     </p>
-                    <img src="/image/goods/51411_02.jpg" alt="ほっそり、ゆったり、エレガント。パリのエスプリ、シルエットの魔法" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
-                    <img src="/image/goods/51411_03.jpg" alt="360度、どの角度からもほっそり、きちんとした印象。日本の熟練職人が仕立てた12枚はぎの逸品" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
-                        ほっそり、ゆったり、パリの彩り。あなたの美が目覚める秋色ワンピース
+                        贅沢な18金ピンクゴールドの輝きに、ダイヤモンドのきらめき<br>花びらの一片一片まで細やかに表現した、精緻な造形美
                     </h2>
-                    <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        華やかなのに、落ち着きのある大人の赤…。<br>
-                        マダム・ナディーヌがこだわったのは深みのあるトーンと暖色の効果でフェミニンな雰囲気を強調するワインレッドカラー。<br>
-                        ヴィンテージワインを思わせる高貴な印象で、お友達とのお茶会からあらたまった場所まで幅広く活躍します。<br>
-                        さらに素晴らしいのが、しっとり滑らかな手触りも魅力の上質生地で仕立てた、空気をはらんで豊かに広がる12枚はぎのAライン。<br>
-                        肩や胸はすっきりと、腰回りはふんわりカバーし、脚は華奢に見せてくれる絶妙なシルエットを叶えながらも驚くほどゆったりした着心地はマダム・ナディーヌだからこそ。<br>
-                        さらに首もとを美しくカバーする知的な立襟や端正なくるみボタン、袖口のスリットなど、細かな部分にまでパリのセンスが尽くされました。
-                    </p>
-                    <img src="/image/goods/51411_04.jpg" alt="凛と美しい表情を演出する立襟が首もとをカバーして、若々しく。／ワインレッドカラーの共布で丹念に仕立てたくるみボタン。正統派の印象が漂います。／お手もとの所作を美しく見せるスリット使いの袖口。／両サイドにはハンカチや小物等に便利な程よい大きさのポケットをプラス。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
-                    <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        マダム・ナディーヌの「スリムに見える魔法の服」＜ワインレッド クラッシィ＞クチュール仕立ての12枚はぎ ゆったりAラインワンピースはI･E･I社の特別企画商品です。<br>
-                        ご家庭で洗えるウォッシャブルでお手入れ簡単な本品を、どうぞこの好機にお求めください。
-                    </p>
-                    <img src="/image/goods/51411_05.jpg" alt="ボタンをはずしてコート風に。流れるようなドレープも美しい、重ね着が完成" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
-                    <!-- box1 -->
-                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
-                        <h3 class="font-bold p-2"><img src="/image/goods/51411_06.jpg" alt="ナディーヌ・ビュタン ロゴ" class="inline h-5">　ナディーヌ・ビュタン</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
-                            <span class="flex-1">フランスを代表する衣装デザイナー。映画、演劇、テレビドラマのコスチューム・デザインを数多く手がけ、鬼才ジャン・リュック・ゴダールの映画の衣装スタイリストとして活躍。また体の不自由な人のためのファッション・デザインにも積極的に取り組んでいる。</span>
-                            <img src="/image/goods/51411_07.jpg" alt="ナディーヌ・ビュタン近影" class="w-32 object-contain sm:mt-0 sm:ml-2 mx-auto sm:mx-0">
+                    <div class="flex flex-col sm:items-start sm:flex-row-reverse">
+                        <img src="/image/goods/5002400_03.jpg" alt="" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            しあわせな華やぎがどこまでも続くように、きらめく桜花が永遠の環をつむぐエタニティリング。<br>
+                            やさしい薄紅色を帯びた桜の花は、豪華な18金ピンクゴールド仕上げスターリング・シルバー（.925銀）製。<br>
+                            立体的にかたどられた幾つもの花びらに、12石以上ものダイヤモンドが贅沢にあしらわれました。<br>
+                            ひとつひとつの花びらを重ねるように、緻密に表現された細工の美しさ。<br>
+                            上品な光沢をたたえるつや有りとマットなつや消し、それぞれの輝きが絶妙なコントラストを奏でる洗練のデザインは、ニナリッチをはじめ、世界的な名門ブランドでも活躍してきたカティ・ドレー氏ならでこそ。<br>
+                            身につけるたび、完成された造形美とラグジュアリーな輝きで、華麗に指元を彩ることでしょう。
                         </p>
-                        <p class="text-center p-2">
-                            <img src="/image/goods/51411_08.jpg" alt="この一着にかけられたのは、あなたがきれいに見える特別な赤とシルエットの魔法。ナディーヌ・ビュタン" class="mx-auto">
+                    </div>
+                    <img src="/image/goods/5002400_04.jpg" alt="" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">カティ・ドレー</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">フランスの著名デザイナー。かつてはニナリッチのコレクションのモデルとして活躍し、「Elle」や「Marie-France」といった世界的に有名なファッション雑誌の表紙も飾った。その後パリのファッション・インスティテュートでデザインを学び、ニナリッチやクレージュなどの世界的有名ブランドのデザイナーとして活躍。現在パリにアトリエを構え、マチュー・カソビッツ監督の「La Haine（憎しみ）」（カンヌ映画祭最優秀監督賞受賞作品）をはじめ数々のフランス映画の衣装デザインも手がけている。</span>
+                            <img src="/image/goods/5002400_05.jpg" alt="" class="w-32 sm:w-36 h-auto object-contain shrink-0 mx-auto sm:mx-0">
                         </p>
                     </div>
                 </div>
@@ -122,8 +89,8 @@
                     <!-- 商品画像 -->
                     <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
                         <!-- 拡大画像 -->
-                        <img src="/image/goods/51411_main_600x600.jpg"
-                            alt="「スリムに見える魔法の服」ワインレッド クラッシィ　 ゆったりAラインワンピース"
+                        <img src="/image/goods/5002400.jpg"
+                            alt="《桜エタニティ》 ダイヤモンドの宝飾エタニティリング"
                             loading="lazy"
                             class="w-full h-auto object-contain">
                     </div>
@@ -136,7 +103,7 @@
                         </div>
                         <!-- 商品名 -->
                         <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
-                            {{ $goods->getGoodsName() }}
+                            {{ $goods->getLpGoodsName() }}
                         </h3>
 
                         <!-- 納期・お届け -->
@@ -150,21 +117,18 @@
 
                         <!-- 価格 -->
                         <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
-                            <p class="text-lg">{!! $goods->getSoroM1shsg_0_text() !!}</p>
-                            <p class="">{!! $goods->getSoroM1shsg_1_text() !!}</p>
-                            <p class="ml-4">{!! $goods->getSoroM1tsry_text() !!}</p>
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
                         </div>
 
                         <!-- 仕様詳細 -->
                         <div class="px-6 border-b border-gray-200 pb-3">
                             <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
                             <p class="leading-snug text-sm">
-                                ●材質：ポリエステル100％　ボタン＝ポリエステル、樹脂<br>
-                                ●スリット（約）：6cm<br>
+                                ●材質：18金ピンクゴールド仕上げスターリング・シルバー（.925銀）、ダイヤモンド12〜13石（計約0.12〜0.13ct）<br>
+                                ●サイズ：7〜20号<br>
                                 ●日本製
-                            </p>
-                            <p class="my-3">
-                                <img src="/image/goods/51411_size.jpg" alt="サイズ表" class="max-w-[295px]">
                             </p>
 
                             <!-- 購入フォーム -->
@@ -185,6 +149,7 @@
 
                                 <!-- サイズ・カラー選択 -->
 								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
 									@if ($goods->isColor())
                                         <div>
                                             <span class="select">
@@ -202,7 +167,7 @@
                                         @if ($goods->isSize() || $goods->isType())
                                             <br>
                                         @endif
-    								@else
+                                    @else
 	    								<input type="hidden" name="m5clr" value="">
 		    						@endif
 			    					@if ($goods->isSize())
@@ -246,6 +211,7 @@
                                     @else
                                         <input type="hidden" name="type_code" value="">
                                     @endif
+                                    </div>
                                 @endif
                                 @if (!$goods->isNgCartMessage())
                                     <div class="md:w-[70%] mx-auto mt-4">

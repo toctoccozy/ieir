@@ -1,42 +1,20 @@
 <!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $goods->getTitleTag() }}</title>
-    <meta name="description" content="{{ $goods->getSeoDescription() }}">
-    <meta name="keywords" content="{{ $goods->getSeoKeywords() }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="og:url" content="{{ config('app.url') . '/' . $goods->getM1prgc() }}" />
-	<meta property="og:title" content="{{ $goods->getTitleTag() }}" />
-	<meta property="og:image" content="" />
-	<meta property="og:description" content="{{ $goods->getTwDescription() }}" />
-	<meta property="og:site_name" content="{{ $goods->isPremico() ? 'PREMICO(プレミコ) オンラインショップ' : 'I・E・Iオンラインショップ' }}" />
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/customization.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
 </head>
 
 <body class="bg-white">
     <div class="min-h-screen mx-auto">
-    <?php include public_path() . '/include/header_new.html'; ?>
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
 
         <!-- パンくずナビ -->
-        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-6xl mt-4">
-            <a href="/{{ $goods->getShowFlagName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">{{ $goods->getShowFlagJpName() }}</a>
-                @if ($goods->getIeiCategory()->isNotEmpty())
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
                     <span class="mx-2">｜</span>
-                    <a href="/collection/{{ $goods->getIeiCategory()->first()->getIeiCategoryName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
-                        {{ $goods->getIeiCategory()->first()->getIeiCategoryJpName() }}
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
                     </a>
                 @endif
         </nav>
@@ -47,76 +25,55 @@
             <section class="mx-auto max-w-3xl">
                 <!-- トップ画像 -->
                 <div class="p-3">
-                    <img src="/image/goods/51161_01.jpg" alt="純金.999と天然ダイヤモンド＜インフィニティ・エレガンス＞ハンドメイド宝飾ネックレス" class="w-full mx-auto h-auto">
-                </div>
-                <!-- 追加画像 -->
-                <div class="p-3">
-                    <img src="/image/goods/51161_02.jpg" alt="ネックレス正面アップ" class="w-full max-w-md mx-auto h-auto">
+                    <img src="/image/goods/50909_01.jpg" alt="＜ル・カモフラージュ＞おしゃれ迷彩柄の脚長らくらくレザースニーカー" class="w-full mx-auto h-auto">
                 </div>
                 <!-- 商品紹介文 -->
-                <div class="p-3">
-                    <p class="text-start leading-relaxed font-bold">
-                        「純金の<ruby><rb>∞</rb><rp>（</rp><rt>インフィニティ</rt><rp>）</rp></ruby>」に悠久の美と幸福への願いを込めて──<br>
-                        最高品位の純金.999と永遠の美の象徴・天然ダイヤモンドを用いた<br>
-                        エレガントな輝きにあふれるハイジュエリー。<br>
-                        日本の熟練職人がハンドメイドで作り上げた<br>
-                        心満たされるほどの無限大の煌めきを<br>
-                        格式ある英国宝石学協会会員に輝く宝飾芸術家から。
-                    </p>
-                </div>
                 <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
                 <div class="flex flex-col md:flex-row p-3">
-                    <img src="/image/goods/51161_main_600x600.jpg" alt="＜インフィニティ・エレガンス＞ハンドメイド宝飾ネックレス" class="w-full md:w-[50%] mx-auto h-auto p-4">
-                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
-                        <li>■格式ある英国宝石学協会会員によるオリジナルデザイン</li>
-                        <li>■創業60余年の歴史を誇る老舗、英工芸の純金細工職人による手作り手仕上げ</li>
-                        <li>■無限に広がる輝きと幸せをデザインした「 ∞（インフィニティ）」</li>
-                        <li>■最高品位.999の純金製</li>
-                        <li>■天然ダイヤモンド1石</li>
-                        <li>■軽やかな着け心地</li>
-                    </ul>
+                    <img src="/image/goods/50909_main_600x600.jpg" alt="＜ル・カモフラージュ＞おしゃれ迷彩柄の脚長らくらくレザースニーカー" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <p class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        魔法の軽やかスニーカーに履きかえてあたらしい毎日へ、さあ、歩き出しませんか。<br>
+                        やわらかいピッグスキンと牛革のコンビで銀色に光る迷彩柄がぐっと若やいだ気分。<br>
+                        外反母趾のために開発された特別な木型とふんわり3Dインソールの魔法を、歩くたびに実感して。
+                    </p>
                 </div>
 
                 <!-- 商品詳細 -->
                 <div class="flex flex-col space-y-3 mt-6">
-                    <img src="/image/goods/51161_03.jpg" alt="着用イメージ" loading="lazy" class="w-full max-w-sm mx-auto h-auto p-4">
-                    <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        古代エジプトの時代から富と権力の象徴とされ、永遠に輝き続ける不変性から人々を魅了し続けている純金。<br>
-                        「地中の太陽」とも称され、その明るく力強い輝きで、人々に自信とエネルギーをもたらすともいわれています。<br>
-                        そんな純金を惜しみなく用いて、格式ある英国宝石学協会会員である著名な宝飾芸術家、ロス・マンセル氏がかつてないほど豊かな煌めきを放つ、高級宝飾ネックレスをデザインしました。<br>
-                        未来永劫変わらぬ資産価値を誇る純金.999と、永遠の美のシンボルである天然ダイヤモンドの2つの輝きが、あなたの心を幸せで満たす＜インフィニティ・エレガンス＞ハンドメイド宝飾ネックレスの誕生です。
-                    </p>
-                    <img src="/image/goods/51161_05.jpg" alt="純金細工職人が匠の技を駆使して生み出す∞（インフィニティ）の曲線美" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <img src="/image/goods/50909_02.jpg" alt="スニーカーを変えた。気持ちまで若くなった。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
-                        幾重にも連なる黄金の煌めき<br>
-                        熟練職人の卓越の技が生む、圧倒的な美しさ
+                        きっかけは、スニーカー。<br>すてきな日常は、足元からはじまります。
                     </h2>
-                    <div class="flex flex-col sm:flex-row">
-                        <img src="/image/goods/51161_04.jpg" alt="中央に煌めくダイヤモンド" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
-                        <p class="text-start px-1 sm:p-3 leading-relaxed">
-                            色あせることのない黄金の輝きに、悠久の美と幸福を願って──ロス・マンセル氏が想いを込めてデザインした、幾重にも連なる「純金の∞」の宝飾ネックレス。制作にあたったのは、創業60余年の歴史を誇る純金細工の老舗「英工芸」。熟練職人が、一点一点ハンドメイドで、匠の技を駆使した繊細かつエレガントな作品です。パーツから留め具に至るまで、すべて純度99.9％の純金で作られた贅沢な逸品。メインとなる∞パーツは、大きさの異なる3種類のパーツが用いられ、作品にさりげなく奥行きを持たせるために、中央のダイヤモンドに向かって徐々にサイズが大きくなるよう繋ぎ合わせています。さらに、2連に重なった豪華なデザインも魅力。光の当たる角度によって絶妙に変化する純金の艶めきとダイヤモンドの煌めきが重なり、いっそうラグジュアリーで優美な輝きを胸元にもたらすことでしょう。<br>
-                            身に着けるたびに、自信と心の高鳴りを感じさせる本作品。煌びやかな純金製でありながらも軽やかな着け心地で、幅広いシーンでお召しいただけますので、この好機にぜひお申し込みください。
-                        </p>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        歩く歓びを取り戻したい、気分も新たに前へ進みたい―そんな気持ちに足元から寄り添う頼もしい味方が誕生しました。<br>
+                        外反母趾にとことんやさしい、ふんわりクッションの脚長レザースニーカー＜ル・カモフラージュ＞。<br>
+                        映画や舞台衣装を手がけるフランスのデザイナー、ナディーヌ・ビュタンが、旬の迷彩柄を品良くアレンジした大人のらくらくスニーカーです。
+                    </p>
+                    <div class="flex flex-col gap-2">
+                        <img src="/image/goods/50909_03.jpg" alt="一歩一歩が軽やかに弾むよう…3Dインソールのすてきな魔法：ふんわり弾む履き心地の秘密は、特殊な立体設計の3Dインソール。土踏まずを支える10ミリ厚のパッドが組み込まれ、足裏全体にやさしくフィットします。低反発クッションの上に重ねることで、地面からの衝撃をやわらげ、足や膝への負担を軽減。自然な足運びへと整えます。／土踏まずに入れた厚手のパッドが軽やかな足運びをサポート。／ピッグスキンにシルバー系で浮かび上がる「迷彩柄」。ナディーヌさんの手にかかると、こんなにも品良くおしゃれに。／ゆとりの4E：広がった足幅に無理なくフィットします。／簡単ファスナー：サッと脱ぎ履きできて玄関先でもスムーズ。／はっ水加工済み：水や汚れを弾くので突然の雨にも安心。" loading="lazy" class="w-full max-w-[650px] mx-auto h-auto p-4">
+                        <img src="/image/goods/50909_04.jpg" alt="外反母趾にやさしい“魔法の木型”：＜ル・カモフラージュ＞が採用したのは、外反母趾のために開発された特殊な木型。日本人の足に合う木型を長年作り続けている工房の高い技術を結集したもので、通常の木型より甲を高く、幅を広く、底を厚く仕上げています。3Dインソールや3Dアーチスポンジとの組み合わせで、夢の履き心地を実現しました。／1.甲を高く：親指の付け根まわりを保護する3Dアーチスポンジが入ります。、2.幅を広く：左右を最大5mm広げて負担を軽減します。、3.底を厚く：10mm厚のパッドで土踏まずをサポートする3Dインソール入り。" loading="lazy" class="w-full max-w-[650px] mx-auto h-auto p-4">
                     </div>
-                    <img src="/image/goods/51161_06.jpg" alt="特製ギフトケースに収めてお届けします。大切な方への贈り物にも最適です。" loading="lazy" class="w-full max-w-md mx-auto h-auto p-4">
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        ワイルドな迷彩柄が、こんなにもクールビューティなテイストに―その秘密は、シルバー系でまとめたレザーづかいにあります。<br>
+                        銀色に光る迷彩プリントのピッグスキンをシルバーの牛革ですっきりと引き締めたスマートなルックス。<br>
+                        トレンドを意識した厚めのソールが、内蔵のインソールとともに底上げしてくれるから、履くだけで4センチもアップするうえに、つま先とヒールの高低差が少ないので、安定感も抜群です。<br>
+                        何よりうれしいのが、外反母趾を忘れるやさしい履き心地です。<br>
+                        靴づくりの土台となる木型を見直し、外反母趾の悩みに寄り添った特殊設計の4Eワイズ。<br>
+                        もっとも負担のかかる親指の付け根まわりをやさしく保護する3Dアーチスポンジや、土踏まずを支える3Dインソールが、低反発クッションとともにふんわり弾む足運びをサポートします。<br>
+                        肌触りのいいインナー素材も足全体をやさしく包んで、まるで靴下感覚。<br>
+                        今すぐお求めになり、気分も新たに旬のスニーカースタイルに挑戦してください。
+                    </p>
+                    <img src="/image/goods/50909_05.jpg" alt="おしゃれも履き心地もあきらめない9つのこだわり／①大人のクラス感が光る上品な銀色の迷彩柄、②やわらかピッグスキンと牛革のコンビ、③サッと脱ぎ履きできるファスナー付き、④外反母趾用の木型を採用したゆとりの4E、⑤親指付け根まわりを保護する3Dアーチスポンジ、⑥土踏まずを支える1センチ厚のパッド、⑦足に負担のない低反発クッションと3Dインソール、、⑧吸汗速乾素材で靴の中がさわやか、⑨軽さがうれしい約230g（23.0cm・片足）" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
-                        <h3 class="font-bold p-2">高騰の一途をたどる美しくも価値ある貴金属 「純金」</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
-                            <span class="flex-1">眩い黄金の輝きで世界中の人々を魅了する「純金」は、地球上の採掘可能な埋蔵量のうち既に75％が産出されたといわれており、希少化が進むことで価格は高騰の一途をたどっています。本作品は、資産としても注目される純金を99.9％という純度そのままに流麗な造形で仕上げたジュエリー。ダイヤモンドとともに煌めく∞（インフィニティ）のフォルムが、無限の美と価値を予感させます。</span>
+                        <h3 class="font-bold p-2 flex items-center gap-2">
+                            <img src="/image/goods/50909_06.jpg" alt="ナディーヌ・ビュタン ロゴ" class="max-h-8 max-w-[12rem] w-auto h-auto object-contain">
+                            <span>ナディーヌ・ビュタン</span>
+                        </h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">フランスを代表する衣装デザイナー。映画、演劇、テレビドラマのコスチューム・デザインを数多く手がけ、アルチョム・ミハイロフ・ダンスカンパニーの舞台衣装で、世界的に高い評価を確立。鬼才ジャン・リュック・ゴダールの映画の衣装スタイリストとしても活躍。また体の不自由な人のためのファッション・デザインにも積極的に取り組んでいる。</span>
+                            <img src="/image/goods/50909_07.jpg" alt="ナディーヌ・ビュタン近影" class="w-32 sm:w-36 h-auto object-contain shrink-0 mx-auto sm:mx-0">
                         </p>
-                    </div>
-                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
-                        <h3 class="font-bold p-2">ロス・マンセル</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
-                            <span class="flex-1">イギリスが生んだ屈指の女流宝飾芸術家。若くして権威ある英国宝石学協会に名を連ね、英国王室の宝飾史やデザインにも造詣が深い。毎年、華麗で格調高い宝飾作品を発表し、国際ジュエリー・コンテストをはじめ、内外のコンクールで数多くの賞を受賞。宝飾界の最高峰に君臨するデザイナーであることを証明しつづけている。</span>
-                            <img src="/image/goods/51161_07.jpg" alt="ロス・マンセル近影" class="w-32 object-contain sm:mt-0 sm:ml-2 mx-auto sm:mx-0">
-                        </p>
-                    </div>
-                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
-                        <h3 class="font-bold p-2">英工芸</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
-                            <span class="flex-1">1955年創業。社団法人日本ジュエリー協会、日本貴金属製鎖工業組合に所属し、熟練の職人技を駆使した純金細工等のハンドメイドジュエリーを制作。1998年のJJAコンテストでは東京都知事賞および日本商工会議所会頭賞、2002年には中小企業庁長官賞など、国内のジュエリー・コンテストにて多数の受賞歴を誇る。</span>
-                        </p>
+                        <img src="/image/goods/50909_08.jpg" alt="歩く歓びを取り戻して毎日をあたらしく、あなたらしく。" loading="lazy" class="w-full max-w-sm mx-auto h-auto p-4">
                     </div>
                 </div>
             </section>
@@ -128,8 +85,8 @@
                     <!-- 商品画像 -->
                     <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
                         <!-- 拡大画像 -->
-                        <img src="/image/goods/51161_main_600x600.jpg"
-                            alt="商品詳細画像"
+                        <img src="/image/goods/50909_main_600x600.jpg"
+                            alt="＜ル・カモフラージュ＞おしゃれ迷彩柄の脚長らくらくレザースニーカー"
                             loading="lazy"
                             class="w-full h-auto object-contain">
                     </div>
@@ -142,7 +99,7 @@
                         </div>
                         <!-- 商品名 -->
                         <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
-                            {{ $goods->getGoodsName() }}
+                            {{ $goods->getLpGoodsName() }}
                         </h3>
 
                         <!-- 納期・お届け -->
@@ -156,18 +113,18 @@
 
                         <!-- 価格 -->
                         <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
-                            <p class="text-lg">{!! $goods->getSoroM1shsg_0_text() !!}</p>
-                            <p class="">{!! $goods->getSoroM1shsg_1_text() !!}</p>
-                            <p class="ml-4">{!! $goods->getSoroM1tsry_text() !!}</p>
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
                         </div>
 
                         <!-- 仕様詳細 -->
                         <div class="px-6 border-b border-gray-200 pb-3">
                             <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
                             <p class="leading-snug text-sm">
-                                ●材質：24金（.999金）、ダイヤモンド1石（約0.02ct）<br>
-                                ●サイズ（約）：長さ45cm<br>
-                                ●重さ（約）：6.6g<br>
+                                ●材質：ピッグスキンにプリント、牛革、ポリエステル100％、ウレタン100％、ポリウレタン100％、アクリル100％、発泡合成ゴム<br>
+                                ●サイズ（約）：22.0～25.0cm（0.5cm刻み） ワイズ：4E<br>
+                                ●重さ（約）：230g（23.0cm・片足）<br>
                                 ●日本製
                             </p>
 
@@ -189,6 +146,7 @@
 
                                 <!-- サイズ・カラー選択 -->
 								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
 									@if ($goods->isColor())
                                         <div>
                                             <span class="select">
@@ -206,7 +164,7 @@
                                         @if ($goods->isSize() || $goods->isType())
                                             <br>
                                         @endif
-    								@else
+                                    @else
 	    								<input type="hidden" name="m5clr" value="">
 		    						@endif
 			    					@if ($goods->isSize())
@@ -250,6 +208,7 @@
                                     @else
                                         <input type="hidden" name="type_code" value="">
                                     @endif
+                                    </div>
                                 @endif
                                 @if (!$goods->isNgCartMessage())
                                     <div class="md:w-[70%] mx-auto mt-4">
@@ -269,7 +228,7 @@
                             @endif
                             <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
                             <!-- お電話 -->
-                            <div class="flex flex-col items-center">
+                            <div class="flex flex-col items-center mt-2">
                                 <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
                                     <div class="flex items-center space-x-1 -mt-1">
                                         <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">

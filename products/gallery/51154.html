@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- パンくずナビ -->
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/51154_01.jpg" alt="季節のしつらい＜うさぎの調べ 童謡とめぐる歳時記＞京の縮緬細工お飾りコレクション　オルゴール付き" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        昔ながらの行事や風物詩の童謡にあわせ季節の移ろいを楽しむうさぎたち──色彩豊かな京都の縮緬細工で表現された愛らしいお飾りコレクションが登場しました。<br>
+                        雛祭り、七夕、お月見、紅葉狩り…1年を通して情趣あふれるしつらいを飾って眺めて聴いて、触れるたびに幸せな気持ちになれるやすらぎの12カ月の歳時記をお届けします。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/51154_main_600x600.jpg" alt="＜うさぎの調べ 童謡とめぐる歳時記＞京の縮緬細工お飾りコレクション" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■うさぎの京縮緬細工とオルゴールによる季節のしつらい 全12組</li>
+                        <li>■縮緬細工のお飾りは京都の熟練職人による手づくり</li>
+                        <li>■オルゴールをセットできる飾り台を無料進呈</li>
+                        <li>■お飾りとオルゴールは毎月1組ずつお届け</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/51154_02.jpg" alt="季節にあわせたオルゴールが全12種付属します。" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                    <img src="/image/goods/51154_03.jpg" alt="1月 夢うさぎ、オルゴールの曲名『お正月』：お正月には凧あげて　こまをまわして遊びましょう♪門松に米俵の乗った豪華な宝船。ツキを呼ぶうさぎも飾り、とっても煌びやか。／2月 福うさぎ、オルゴールの曲名『豆まき』：鬼は外 福は内♪ぱらっぱらっぱらっぱらっ豆の音♪ゆらゆら揺れるお福のお面と鬼のお面。紅白梅が華やかに咲き誇ります。／3月 雛うさぎ、オルゴールの曲名『うれしいひなまつり』：あかりをつけましょ ぼんぼりに♪愛らしく着物でおめかしをしたうさぎのお内裏様とお雛様。菱餅も添えてお祝いしましょう。／4月 花うさぎ、オルゴールの曲名『さくらさくら』：さくらさくら 弥生の空は♪桜のアーチにお花見弁当。きれいな桜に花見団子も用意して春を満喫。／5月 風うさぎ、オルゴールの曲名『こいのぼり』：屋根より高い 鯉のぼり♪大きい真鯉はお父さん♪小さい緋鯉は子供たち♪美味しそうなちまきと柏餅に、風に泳ぐ鯉のぼりたち。爽やかなお飾りで端午の節句をお祝いしましょう。／6月 露うさぎ、オルゴールの曲名『あめふり』：あめあめ ふれふれ 母さんが♪蛇の目で おむかえ うれしいな♪雨空を見上げるお母さんうさぎと子うさぎ。ガラスの雨だれがきらきら輝きなんだか和やかな気分。／7月 星うさぎ、オルゴールの曲名『たなばたさま』：お星さまきらきら 金銀砂子♪織姫と彦星のうさぎが天の川で再会するロマンティックな七夕の夜空。短冊に願い事を書くのも忘れずに。／8月 波うさぎ、オルゴールの曲名『われは海の子』：われは海の子 白波の♪ダイナミックな波の様子がぴょんぴょん跳ねるうさぎのよう。ひまわりの花も夏の訪れを感じさせて。／9月 月うさぎ、オルゴールの曲名『うさぎうさぎ』：うさぎうさぎ 何見て跳ねる♪十五夜お月様見て跳ねる♪今にも月に届きそうな二匹のうさぎ。ぺったんぺったん、お餅をつく音も聞こえてきそう。／10月 幸うさぎ、オルゴールの曲名『村祭』：朝から聞こえる 笛太鼓♪秋の実りをお供えして、今日はめでたい村祭り。法被姿のうさぎたちが賑やかに楽器を奏でます。／11月 楓うさぎ、オルゴールの曲名『もみじ』：秋の夕日に照る山紅葉♪鮮やかな紅葉に彩られた龍田川。着物姿のうさぎも真っ赤な紅葉を手に眺めます。／12月 雪うさぎ、オルゴールの曲名『雪』：雪やこんこ 霰やこんこ♪繊細で美しい雪の結晶に南天の赤い目をした雪うさぎの親子。静かな冬の心温まる情景。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        干支や神話、昔ばなしなどで親しまれ、かわいらしいだけではなく、ツキを呼ぶ縁起の良い動物としても信じられてきた「うさぎ」。<br>
+                        そんな吉祥の動物である愛らしいうさぎと、豊かで優しい音色のオルゴールに心癒される、かつてないお飾りコレクションが誕生しました。<br>
+                        京都の熟練職人がひとつひとつ手づくりした細やかな縮緬細工のお飾りとともに、懐かしい童謡をオルゴールで楽しむコレクション＜うさぎの調べ 童謡とめぐる歳時記＞のご案内です。
+                    </p>
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        暮らしを彩る優美な縮緬細工<br>吉祥のうさぎたちと四季の移ろいを楽しんで
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row-reverse">
+                        <img src="/image/goods/51154_04.jpg" alt="「3月 雛うさぎ」のお雛様" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            長い耳で福を集め、子をたくさん産むことから、古来より長寿や子孫繁栄、幸せの象徴として信じられてきた「うさぎ」。<br>
+                            その素晴らしい跳躍力は「とんとん拍子に物事が進む」ことと結び付けられ、運気の上昇をもたらすとされています。<br>
+                            そんな縁起の良いうさぎと季節の風物をモチーフに、京都の縮緬職人が12カ月の季節のお飾りコレクションを手掛けました。<br>
+                            縮緬細工は主役のうさぎから、お花や野菜、装飾といった細部に至るまで、すべて熟練職人による昔ながらの手づくり。<br>
+                            鮮やかな色と風雅な柄の縮緬裂を贅沢に使用した、手仕事のぬくもりあふれる、ふっくらと愛らしい工芸作品です。
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:items-start sm:flex-row">
+                        <img src="/image/goods/51154_05.jpg" alt="「4月 花うさぎ」のお花見弁当" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            たとえば3月の「雛うさぎ」では、お雛様とお内裏様をイメージしたうさぎが、それぞれ雅な着物で着飾っています。<br>
+                            さりげない着物の重なりに、華やかな色合い。<br>
+                            雛うさぎの持つ扇子の美しい意匠や、桃の花の精緻なつくりは、伝統の職人技が息づく愛らしくも風格のある仕上がりです。<br>
+                            また、4月の「花うさぎ」では、お花見弁当の中身にもご注目。<br>
+                            豪勢で美味しそうなお弁当の中には、定番の串にささったお団子もすべて精巧な縮緬細工で表現されていて、手に取って眺めて楽しめる遊び心のある仕様になっています。
+                        </p>
+                    </div>
+                    <img src="/image/goods/51154_06.jpg" alt="季節にあわせて飾り替える、ささやかな楽しみを演出します。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        オルゴールの調べに耳を傾ける<br>和みのひととき
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        1月から12月まで、いずれのお飾りにも手のひらサイズのオルゴールが付属。<br>
+                        1月には『お正月』、4月には『さくらさくら』、8月には『われは海の子』など、幼い時に耳にしたことのある懐かしく心温まる童謡が12曲選ばれました。<br>
+                        飾り台はオルゴールがセットできる特別な設計になっていますので、縮緬細工のお飾りとともに季節の調べもお楽しみいただけます。<br>
+                        季節の移ろいにあわせてしつらいを替え、オルゴールも入れ替える…この飾り付けのひとときも日々の暮らしに喜びをもたらすことでしょう。
+                    </p>
+                    <img src="/image/goods/51154_07.jpg" alt="うさぎのお飾りとともに毎月お届けするゼンマイ式のオルゴール。初回時にはオルゴールをセットできる飾り台を無料進呈。飾り台にセットしてメロディを流すことで、趣のある季節の情景をより鮮やかに感じていただけます。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        一年を通して飾る楽しみが続く<br>かつてない癒しのお飾りコレクション
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        愛らしいうさぎのお飾りを眺め、オルゴールの音色を聴き、縮緬細工のあたたかみのある風合いに触れて──豊かな日本の四季をめぐり、幸せな気持ちで満たされる＜うさぎの調べ 童謡とめぐる歳時記＞京の縮緬細工お飾りコレクションはI･E･I社の特別企画商品です。<br>
+                        縮緬細工のお飾りにオルゴールが付いた全12組の本コレクションは、季節にあわせて毎月1組ずつお届けし、初回時にはオルゴールをセットできる黒塗りの飾り台を無料進呈いたします。<br>
+                        程よくコンパクトなサイズですので、玄関や窓辺などのちょっとしたスペースを飾る和のインテリアとしてもおすすめです。<br>
+                        初節句や新改築のお祝い、干支になぞらえてのコレクションとしても好適ですので、どうぞこの機会にお申し込みください。
+                    </p>
+                    <div class="w-full max-w-2xl mx-auto p-4">
+                        <iframe src="https://www.youtube.com/embed/zyBgTbwIR5c" class="w-full aspect-video" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/51154_main_600x600.jpg"
+                            alt="＜うさぎの調べ 童謡とめぐる歳時記＞京の縮緬細工お飾りコレクション"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                【お飾り】全12組<br>
+                                ●材質：縮緬裂（人絹）、ポリエステル、木、紙、陶器、竹、ガラス 他<br>
+                                ●日本製<br>
+                                <br>
+                                【オルゴール】全12組<br>
+                                ●材質：木製（MDF）、鉄<br>
+                                ●サイズ（約）：縦6.3×横6.3×高さ3.8cm<br>
+                                ●18弁オルゴール<br>
+                                ●日本製<br>
+                                <br>
+                                【飾り台】<br>
+                                ●材質：木製（MDF）、レーヨン<br>
+                                ●サイズ（約）：幅35×奥行き20×高さ4.5cm<br>
+                                ●日本製<br>
+                                <br>
+                                ＊手づくりのため、生地の色や柄の出方、形などに個体差があります。<br>
+                                ＊パンフレットでご案内している動画はこのページを下にスクロールしていただきますとご覧いただけます。
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

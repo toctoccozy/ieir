@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/51376_01.jpg" alt="クック諸島政府発行　2025年 干支記念貨幣　瑞祥神蛇" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        再生と豊穣、財力と生命力の象徴にして、神の使いと<ruby><rb>崇</rb><rp>（</rp><rt>あが</rt><rp>）</rp></ruby>められてきた蛇。<br>
+                        その神徳もろとも最高品位.9999の純金・純銀に込めた見るからに縁起のいい2025年「巳年」の干支記念貨幣。<br>
+                        富の象徴・小判形に刻まれた金蛇白蛇のめでたい意匠に繁栄の気もいよいよ高まる瑞祥の至宝です。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/51376_main_600x600.jpg" alt="2025年 干支記念貨幣　瑞祥神蛇" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■最高品位.9999の純金・純銀製</li>
+                        <li>■珍しい小判形の記念貨幣</li>
+                        <li>■完全未使用</li>
+                        <li>■精緻に浮き彫りされた干支の「巳」と吉祥の意匠</li>
+                        <li>■コインの発行証明書が付属</li>
+                        <li>■金貨500点、銀貨950点の限定版</li>
+                        <li>■千両箱をイメージした特製ケース入り</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/51376_02.jpg" alt="千両箱さながらの特製ケースに収めてお届け。金銀小判の趣をいっそう高めます。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        2025年「<ruby><rb>乙巳</rb><rp>（</rp><rt>きのとみ</rt><rp>）</rp></ruby>」は精気高まる富貴繁栄の年
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row">
+                        <img src="/image/goods/51376_03.jpg" alt="吉祥のモチーフを精緻なレリーフで表現" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            古代中国で暦として用いられた「十干（じっかん）十二支」を起源とする干支。<br>
+                            日本でも12年で一巡する十二支が、暮らしに深く根付いてきました。<br>
+                            2025年の干支は、草木と蛇を表す「乙巳」。<br>
+                            草木の強い生命力と蛇の復活再生が重なる、縁起のいい年回りです。<br>
+                            そんな「乙巳」の年に向けて、瑞祥繁栄の気も高まるユニークな小判形の金貨と銀貨が発行されます。<br>
+                            最高品位.9999の純金と純銀に、神の使いとされる蛇の姿を招来した干支記念貨幣＜瑞祥神蛇＞。<br>
+                            美術品級のコインで名高いクック諸島の正式な法定貨幣です。
+                        </p>
+                    </div>
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        絢爛豪華な金銀に崇高な神蛇の姿を立体表現
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row-reverse">
+                        <img src="/image/goods/51376_04.jpg" alt="銀貨には、昇る朝日とともに白蛇と松竹梅が刻まれています" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            異例の大型、しかも珍しい小判形…それだけでも収集家魂を大いにかきたてる純金・純銀の記念貨幣。<br>
+                            龍神の化身ともいわれる神蛇の姿を、迫真の浮き彫りで飛び出さんばかりに表現したもので、金貨には打出の小槌を携えた金蛇、銀貨には昇る朝日を寿ぐ白蛇と松竹梅のおめでたい意匠が刻まれ、強い瑞祥の気を放ちます。<br>
+                            さらに江戸時代の小判に倣って、茣蓙目（ござめ）や幕府お墨付きの証・五三桐（ごさんのきり）、巳年の守護本尊を表す梵字も刻印。<br>
+                            もう一方の面には鶴の飛翔と霊峰富士の浮き彫りとともに、クック諸島の法定貨幣の証として元首チャールズ三世の公式肖像が刻印されました。
+                        </p>
+                    </div>
+                    <img src="/image/goods/51376_05.jpg" alt="合わせてお求めいただくと、所蔵価値がいちだんと高まります／①金貨：額面100クックアイランド・ドル、品位.9999金、縦約48×横約29ミリ、1／2オンス（約15.5グラム）、限定500点発行／②銀貨：額面20クックアイランド・ドル、品位.9999銀、縦約98×横約60ミリ、3オンス（約93.3グラム）、限定950点発行／鋳造：マイヤーズ鋳造所（ドイツ）。金貨・銀貨とも表面には元首チャールズ3世（英国国王）の肖像が刻まれています。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        干支の縁起物で富貴繁栄の気を後押し
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        2025年干支記念貨幣＜瑞祥神蛇＞は、最高水準の鋳造技術で打刻された珍しい小判形のコインです。<br>
+                        発行数は金貨が500点、銀貨が950点の限定版。<br>
+                        千両箱をイメージした特製ケースに収め、発行証明書を添えてお届けします。<br>
+                        巳年は辰年と並び、相場が天井の高値をつけると格言にもあります。<br>
+                        12年に一度の上昇の機運を逃さぬためにも、今すぐお申し込みください。
+                    </p>
+                    <img src="/image/goods/51376_06.jpg" alt="千両箱さながらの特製ケースに収めてお届け。金銀小判の趣をいっそう高めます。①金貨：限定500点発行、②銀貨：限定950点発行" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2 flex items-center gap-2">
+                            <img src="/image/goods/51376_07.jpg" alt="クック諸島　国章" class="max-h-8 max-w-[12rem] w-auto h-auto object-contain">
+                            <span>クック諸島</span>
+                        </h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">南太平洋にある15の島々で構成された自治国家で、総面積は約237平方キロメートル。1770年代にこの島々を発見した英国の探検家、キャプテン・ジェームズ・クックの名にちなみ、クック諸島と名づけられた。元首はイギリスのチャールズ3世。</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品情報 -->
+                <div class="flex flex-col">
+                    <!-- 価格・購入情報 -->
+                    <!-- 紐づけコードあり カート -->
+                    <!-- 表示のみ 以外 -->
+                    @if ($goods->isConnectGoodsAllOpenFlg() === true)
+                        @foreach ($goods->getConnectGoods() as $connect_goods)
+                        <div class="p-4 flex flex-col md:flex-row md:p-2 md:ml-8">
+                            <!-- 表示のみ 以外 -->
+                            <!-- 商品番号 -->
+                            <div class="flex flex-col md:w-[40%]">
+                                <div class="mb-2 pl-2">
+                                    <span class=" text-gray-900 tracking-wide no-underline">商品番号：{{ $connect_goods->getItemNo() }}</span>
+                                </div>
+                                <!-- 商品名 -->
+                                <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                                    {!! $connect_goods->getLpGoodsName() !!}
+                                </h3>
+
+                                <!-- 納期・お届け -->
+                                @if ($connect_goods->isNgCartMessage() || $connect_goods->isOkCartMessage())
+                                    <!-- メッセージあり 受注NG or OK -->
+                                    @if ($connect_goods->getMessage() !== '')
+                                        <!-- メッセージあり 受注NG or OK -->
+                                        <div class="py-2">
+                                            <p class="text-blue-700 font-bold text-lg">
+                                                {!! $connect_goods->getMessage() !!}
+                                            </p>
+                                        </div>
+                                    @endif
+                                @else
+                                    <!-- メッセージなし 納期表示 -->
+                                    @if ($connect_goods->getGoodsDeliveryText() !== '')
+                                        <div class="py-2">
+                                            <p class="text-blue-700 font-bold text-lg">
+                                                {!! $connect_goods->getGoodsDeliveryText() !!}
+                                            </p>
+                                        </div>
+                                    @endif
+                                @endif
+                                <!-- 価格 -->
+                                <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                                    <p class="text-lg">{!! $connect_goods->getSoroM1shsg0Text() !!}</p>
+                                    <p class="">{!! $connect_goods->getSoroM1shsg1Text() !!}</p>
+                                    <p class="ml-4">{!! $connect_goods->getSoroM1tsryText() !!}</p>
+                                </div>
+                            </div>
+
+                            <!-- 仕様詳細 -->
+                            @if ($connect_goods->isDisplayOnly() === false)
+                                <div class="px-6 pb-3 md:w-[60%]">
+                                    <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                                    <p class="leading-snug text-sm">
+                                        @if (str_contains($connect_goods->getLpGoodsName(), '金貨'))
+                                        【金貨】<br>
+                                        ●品位：.9999金<br>
+                                        ●サイズ：縦約48×横約29mm<br>
+                                        ●重さ：1/2オンス（約15.5グラム）<br>
+                                        ●発行数：500点<br>
+                                        ●額面：100ドル（クックアイランド・ドル）<br>
+                                        <br>
+                                        ●品質：プルーフ品質<br>
+                                        ●発行：クック諸島政府<br>
+                                        ●鋳造：マイヤーズ造幣所（ドイツ）<br>
+                                        <br>
+                                        【ケース仕様】<br>
+                                        ●材質：木、ポリウレタン、レーヨン、鉄<br>
+                                        ●サイズ（約）：閉じた状態で縦13.5×横9.7×厚さ4cm<br>
+                                        ●日本製
+                                        @elseif (str_contains($connect_goods->getLpGoodsName(), '銀貨'))
+                                        【銀貨】<br>
+                                        ●品位：.9999銀<br>
+                                        ●サイズ：縦約98×横約60mm<br>
+                                        ●重さ：3オンス（約93.3グラム）<br>
+                                        ●発行数：950点<br>
+                                        ●額面：20ドル（クックアイランド・ドル）<br>
+                                        <br>
+                                        ●品質：プルーフ品質<br>
+                                        ●発行：クック諸島政府<br>
+                                        ●鋳造：マイヤーズ造幣所（ドイツ）<br>
+                                        <br>
+                                        【ケース仕様】<br>
+                                        ●材質：木、ポリウレタン、レーヨン、鉄<br>
+                                        ●サイズ（約）：閉じた状態で縦13.5×横9.7×厚さ4cm<br>
+                                        ●日本製
+                                        @endif
+                                    </p>
+
+                                    <!-- 購入フォーム -->
+                                    <form method="post" action="/cart" name="cartForm{{ $connect_goods->getItemNo() }}">
+                                        <input type="hidden" name="item_no" value="{{ $connect_goods->getItemNo() }}">
+                                        <input type="hidden" name="medium_code" value="{{ $connect_goods->getMediumCode() }}">
+                                        <input type="hidden" name="amount1" value="1">
+                                        <input type="hidden" name="ex_volume" value="{{ $connect_goods->isVolume() }}">
+
+                                        <!-- イニシャルの指定あり -->
+                                        @if ($connect_goods->isInitial() && !$connect_goods->isNgCartMessage())
+                                            <span class="atn">{!! $connect_goods->getInitialTitle() !!}</span><br>
+                                            <input type="text" name="initial" value=""><br>
+                                        @endif
+
+                                        <!-- サイズ・カラー選択 -->
+                                        @if ($connect_goods->isCosize() && !$connect_goods->isNgCartMessage())
+                                            <div class="mt-4">
+                                            @if ($connect_goods->isColor())
+                                                <div>
+                                                    <span class="select">
+                                                        <select name="m5clr" class="m5clr{{ $connect_goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                            data-item_no="{{ $connect_goods->getItemNo() }}" data-data_type="m5clr">
+                                                            <option value="">▼お選びください</option>
+                                                            @foreach ($connect_goods->getColorArray() as $key => $color)
+                                                                <option value="{{ $color->m5clr }}">
+                                                                    {{ $color->color_name }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </span>
+                                                </div>
+                                                @if ($connect_goods->isSize() || $connect_goods->isType())
+                                                    <br>
+                                                @endif
+                                            @else
+                                                <input type="hidden" name="m5clr" value="">
+                                            @endif
+                                            @if ($connect_goods->isSize())
+                                                <div>
+                                                    <span class="select">
+                                                        <select name="m5siz" class="m5siz{{ $connect_goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                            data-item_no="{{ $connect_goods->getItemNo() }}" data-data_type="m5siz">
+                                                            <option value="">▼お選びください</option>
+                                                            @if (!$connect_goods->isColor())
+                                                                @foreach ($connect_goods->getSizeArray() as $size)
+                                                                    <option value="{{ $size->m5siz }}">
+                                                                        {{ $size->size_name }}
+                                                                    </option>
+                                                                @endforeach
+                                                            @endif
+                                                        </select>
+                                                    </span>
+                                                </div>
+                                                @if ($connect_goods->isType())
+                                                    <br>
+                                                @endif
+                                            @else
+                                                <input type="hidden" name="m5siz" value="">
+                                            @endif
+                                            @if ($connect_goods->isType())
+                                                <div>
+                                                    <span class="select">
+                                                        <select name="type_code" class="type_code{{ $connect_goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                            data-item_no="{{ $connect_goods->getItemNo() }}" data-data_type="type_code">
+                                                            <option value="">▼お選びください</option>
+                                                            @if (!$connect_goods->isColor() && !$connect_goods->isSize())
+                                                                @foreach ($connect_goods->getTypeArray() as $type)
+                                                                    <option value="{{ $type->type_code }}">
+                                                                        {{ $type->type_name }}
+                                                                    </option>
+                                                                @endforeach
+                                                            @endif
+                                                        </select>
+                                                    </span>
+                                                </div>
+                                            @else
+                                                <input type="hidden" name="type_code" value="">
+                                            @endif
+                                            </div>
+                                        @endif
+
+                                        <!-- カートにいれるボタン -->
+                                        <div class="md:w-[70%] mx-auto mt-4">
+                                            <button type="button" data-item_no="{{ $connect_goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                                <?xml version="1.0" encoding="utf-8"?>
+                                                <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                    <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                                <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </form>
+                                    <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                                        <!-- お問い合わせ -->
+                                        <div class="text-center">
+                                            <a href="/inquiry/index?item_no={{ $connect_goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                        <!-- 商品の間のborder -->
+                        <div class="border-t border-gray-200 mx-4 mb-4"></div>
+                        @endforeach
+                    @endif
+                    <!-- お電話 -->
+                    <div class="flex flex-col items-center mt-2">
+                        <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                        <div class="flex items-center space-x-1 -mt-1">
+                            <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                </svg>
+                            </div>
+                            <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

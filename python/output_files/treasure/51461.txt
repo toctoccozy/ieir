@@ -1,0 +1,33 @@
+
+<header id="header">
+<div id="headerwrapper">
+<div class="pcv"><img alt="EXPO2025 大阪・関西万博開催記念　I・E・I／お電話でのお問い合わせ：0120-247-417" src="/expo2025/goods_img/expo2025_header_pc" usemap="#Map"/></div>
+<div class="spv"><img alt="EXPO2025 大阪・関西万博開催記念　I・E・I" src="/expo2025/goods_img/expo2025_header_sp.jpg" usemap="#Map2"/></div>
+<map id="Map" name="Map">
+<!-- <area shape="rect" coords="0,0,194,74" href="https://iei.jp/miffy/index.html"> -->
+<area coords="210,18,264,60" href="https://iei.jp" shape="rect"/>
+<area coords="743,6,860,38" href="https://iei.jp/cgi-bin/favorite/index.cgi" shape="rect"/>
+<area coords="743,39,860,70" href="https://iei.jp/cgi-bin/goods/cart.cgi" shape="rect"/>
+<area coords="880,0,1000,74" href="https://iei.jp/cgi-bin/faq/index.cgi" shape="rect"/>
+</map>
+<map id="Map2" name="Map2">
+<!-- <area shape="rect" coords="0,0,258,94" href="https://iei.jp/miffy/index.html"> -->
+<area coords="263,21,338,79" href="https://iei.jp" shape="rect"/>
+<area coords="365,15,482,46" href="https://iei.jp/cgi-bin/favorite/index.cgi" shape="rect"/>
+<area coords="365,46,482,77" href="https://iei.jp/cgi-bin/goods/cart.cgi" shape="rect"/>
+<area coords="510,14,620,80" href="https://iei.jp/cgi-bin/faq/index.cgi" shape="rect"/>
+<area coords="258,94,640,182" href="tel:0120-247-417" shape="rect"/>
+</map>
+</div>
+<!-- クリッカブルマップのレスポンシブ対応 -->
+<script src="/common/js/jquery-3.3.1.min.js" type="text/javascript"></script>
+<script src="/common/js/jquery.rwdImageMaps.min.js" type="text/javascript"></script>
+<script>
+	$(document).ready(function(e) {
+	$('img[usemap]').rwdImageMaps();
+	});
+</script>
+<!--//header -->
+</header>
+<div class="social"></div>
+<!--//wrapper -->

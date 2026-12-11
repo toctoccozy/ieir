@@ -1,42 +1,20 @@
 <!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $goods->getTitleTag() }}</title>
-    <meta name="description" content="{{ $goods->getSeoDescription() }}">
-    <meta name="keywords" content="{{ $goods->getSeoKeywords() }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="og:url" content="{{ config('app.url') . '/' . $goods->getM1prgc() }}" />
-	<meta property="og:title" content="{{ $goods->getTitleTag() }}" />
-	<meta property="og:image" content="" />
-	<meta property="og:description" content="{{ $goods->getTwDescription() }}" />
-	<meta property="og:site_name" content="{{ $goods->isPremico() ? 'PREMICO(プレミコ) オンラインショップ' : 'I・E・Iオンラインショップ' }}" />
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/customization.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
 </head>
 
 <body class="bg-white">
     <div class="min-h-screen mx-auto">
-    <?php include public_path() . '/include/header_new.html'; ?>
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
 
         <!-- パンくずナビ -->
-        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-6xl mt-4">
-            <a href="/{{ $goods->getShowFlagName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">{{ $goods->getShowFlagJpName() }}</a>
-                @if ($goods->getIeiCategory()->isNotEmpty())
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
                     <span class="mx-2">｜</span>
-                    <a href="/collection/{{ $goods->getIeiCategory()->first()->getIeiCategoryName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
-                        {{ $goods->getIeiCategory()->first()->getIeiCategoryJpName() }}
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
                     </a>
                 @endif
         </nav>
@@ -47,7 +25,7 @@
             <section class="mx-auto max-w-3xl">
                 <!-- トップ画像 -->
                 <div class="p-3">
-                    <img src="/image/goods/51151_01.jpg" alt="白木結衣 筆 絹本肉筆画　春月夜" class="w-full mx-auto h-auto">
+                    <img src="/image/goods/51151_01.jpg" alt="白木結衣 筆 絹本肉筆画　春月夜" class="w-full mx-auto h-auto">
                 </div>
                 <!-- 商品紹介文 -->
                 <div class="p-3">
@@ -82,7 +60,7 @@
                     <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
                         注目の女流画家が一筆一筆心を込めて描く<br>春の夜の詩情豊かな風景
                     </h2>
-                    <div class="flex flex-col sm:flex-row">
+                    <div class="flex flex-col sm:items-start sm:flex-row">
                         <img src="/image/goods/51151_03.jpg" alt="白木結衣画伯の繊細な筆致" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
                         <p class="text-start px-1 sm:p-3 leading-relaxed">
                             白木結衣画伯は、「前田青邨記念大賞」「日展」をはじめとする権威ある公募展に相次いで入選を果たすなど、若くして輝かしい実績を積み上げてきた実力派です。<br>
@@ -91,7 +69,7 @@
                             白木画伯がその麗筆をふるい、毛の柔らかさが伝わってくるほど丹念に描き込んだ愛らしいうさぎの姿や、野山に咲き誇る春の花々、夜空に浮かび辺りを明るく照らす月と、詩情豊かなモチーフを一風景に表現しました。
                         </p>
                     </div>
-                    <div class="flex flex-col sm:flex-row-reverse">
+                    <div class="flex flex-col sm:items-start sm:flex-row-reverse">
                         <img src="/image/goods/51151_04.jpg" alt="朧月に照らされた菜の花" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
                         <p class="text-start px-1 sm:p-3 leading-relaxed">
                             濃紺の夜空から月光が明るく降り注ぐ野原への、グラデーションも美しい背景。<br>
@@ -136,18 +114,27 @@
                 <!-- 商品情報 -->
                 <div class="flex flex-col">
                     <!-- 価格・購入情報 -->
+                    <!-- 紐づけコードあり カート -->
+                    <!-- 表示のみ 以外 -->
                     @if ($goods->isConnectGoodsAllOpenFlg() === true)
                         @foreach ($goods->getConnectGoods() as $connect_goods)
                         <div class="p-4 flex flex-col md:flex-row md:p-2 md:ml-8">
+                            <!-- 表示のみ 以外 -->
+                            <!-- 商品番号 -->
                             <div class="flex flex-col md:w-[40%]">
                                 <div class="mb-2 pl-2">
-                                    <span class=" text-gray-900 tracking-wide">商品番号：{{ $connect_goods->getItemNo() }}</span>
+                                    <span class=" text-gray-900 tracking-wide no-underline">商品番号：{{ $connect_goods->getItemNo() }}</span>
                                 </div>
+                                <!-- 商品名 -->
                                 <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
-                                    {{ $connect_goods->getGoodsName() }}
+                                    {!! $connect_goods->getLpGoodsName() !!}
                                 </h3>
+
+                                <!-- 納期・お届け -->
                                 @if ($connect_goods->isNgCartMessage() || $connect_goods->isOkCartMessage())
+                                    <!-- メッセージあり 受注NG or OK -->
                                     @if ($connect_goods->getMessage() !== '')
+                                        <!-- メッセージあり 受注NG or OK -->
                                         <div class="py-2">
                                             <p class="text-blue-700 font-bold text-lg">
                                                 {!! $connect_goods->getMessage() !!}
@@ -155,25 +142,29 @@
                                         </div>
                                     @endif
                                 @else
-                                    @if ($goods->getGoodsDeliveryText() !== '')
+                                    <!-- メッセージなし 納期表示 -->
+                                    @if ($connect_goods->getGoodsDeliveryText() !== '')
                                         <div class="py-2">
                                             <p class="text-blue-700 font-bold text-lg">
-                                                {!! $goods->getGoodsDeliveryText() !!}
+                                                {!! $connect_goods->getGoodsDeliveryText() !!}
                                             </p>
                                         </div>
                                     @endif
                                 @endif
+                                <!-- 価格 -->
                                 <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
-                                    <p class="text-lg">{!! $connect_goods->getSoroM1shsg_0_text() !!}</p>
-                                    <p class="">{!! $connect_goods->getSoroM1shsg_1_text() !!}</p>
-                                    <p class="ml-4">{!! $connect_goods->getSoroM1tsry_text() !!}</p>
+                                    <p class="text-lg">{!! $connect_goods->getSoroM1shsg0Text() !!}</p>
+                                    <p class="">{!! $connect_goods->getSoroM1shsg1Text() !!}</p>
+                                    <p class="ml-4">{!! $connect_goods->getSoroM1tsryText() !!}</p>
                                 </div>
                             </div>
+
+                            <!-- 仕様詳細 -->
                             @if ($connect_goods->isDisplayOnly() === false)
                                 <div class="px-6 pb-3 md:w-[60%]">
                                     <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
                                     <p class="leading-snug text-sm">
-                                        @if ($connect_goods->getItemNo() == '51151501')
+                                        @if (str_contains($connect_goods->getLpGoodsName(), '軸'))
                                         ●材質：本紙＝絵絹（正絹）　天地＝綿紬　中廻し＝小唐草貴船緞子　一文字・風帯＝木瓜紋金襴　軸先＝陶製黄瀬戸釉美濃焼<br>
                                         ●サイズ（約）：画寸＝45×52.8cm　軸寸＝136×68cm（軸先寸＝73cm）<br>
                                         ●重さ（約）：570g<br>
@@ -181,7 +172,7 @@
                                         ●日本製<br>
                                         <br>
                                         ※肉筆画のため、一点一点色合いなどが異なる場合がございます。
-                                        @elseif ($connect_goods->getItemNo() == '51151502')
+                                        @elseif (str_contains($connect_goods->getLpGoodsName(), '額'))
                                         ●材質：本紙＝絵絹（正絹）　額＝金箔仕上げ木製枠、金襴張りマット、前面アクリル板<br>
                                         ●サイズ（約）：画寸＝45×52.5cm　額寸＝63.5×71×厚さ３cm<br>
                                         ●重さ（約）：3.2kg<br>
@@ -191,16 +182,23 @@
                                         ※肉筆画のため、一点一点色合いなどが異なる場合がございます。
                                         @endif
                                     </p>
+
+                                    <!-- 購入フォーム -->
                                     <form method="post" action="/cart" name="cartForm{{ $connect_goods->getItemNo() }}">
                                         <input type="hidden" name="item_no" value="{{ $connect_goods->getItemNo() }}">
                                         <input type="hidden" name="medium_code" value="{{ $connect_goods->getMediumCode() }}">
                                         <input type="hidden" name="amount1" value="1">
                                         <input type="hidden" name="ex_volume" value="{{ $connect_goods->isVolume() }}">
+
+                                        <!-- イニシャルの指定あり -->
                                         @if ($connect_goods->isInitial() && !$connect_goods->isNgCartMessage())
                                             <span class="atn">{!! $connect_goods->getInitialTitle() !!}</span><br>
                                             <input type="text" name="initial" value=""><br>
                                         @endif
+
+                                        <!-- サイズ・カラー選択 -->
                                         @if ($connect_goods->isCosize() && !$connect_goods->isNgCartMessage())
+                                            <div class="mt-4">
                                             @if ($connect_goods->isColor())
                                                 <div>
                                                     <span class="select">
@@ -262,7 +260,10 @@
                                             @else
                                                 <input type="hidden" name="type_code" value="">
                                             @endif
+                                            </div>
                                         @endif
+
+                                        <!-- カートにいれるボタン -->
                                         <div class="md:w-[70%] mx-auto mt-4">
                                             <button type="button" data-item_no="{{ $connect_goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
                                                 <?xml version="1.0" encoding="utf-8"?>
@@ -277,6 +278,7 @@
                                         </div>
                                     </form>
                                     <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                                        <!-- お問い合わせ -->
                                         <div class="text-center">
                                             <a href="/inquiry/index?item_no={{ $connect_goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
                                         </div>
@@ -284,11 +286,12 @@
                                 </div>
                             @endif
                         </div>
+                        <!-- 商品の間のborder -->
                         <div class="border-t border-gray-200 mx-4 mb-4"></div>
                         @endforeach
                     @endif
                     <!-- お電話 -->
-                    <div class="flex flex-col items-center">
+                    <div class="flex flex-col items-center mt-2">
                         <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
                         <div class="flex items-center space-x-1 -mt-1">
                             <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- パンくずナビ -->
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/51378_01.jpg" alt="酒井田柿右衛門 十五代 襲名10周年記念　濁手葡萄文瓶　十五代 柿右衛門作" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        日本が世界に誇る色絵磁器の最高峰「柿右衛門」──380年もの伝統に磨かれた秀逸の技と美の精髄を今に受け継ぐ十五代 酒井田柿右衛門が襲名10周年の節目にあたり特別な想いを込めておくる渾身の作。<br>
+                        柿右衛門の命とされる“濁手”のやわらかな乳白色に秘伝の“赤絵”が鮮やかに映える葡萄紅葉の秀麗な景色。<br>
+                        家運隆盛、子孫繁栄を願う吉祥の絵柄もゆかしい家宝の「柿右衛門」として代々ご愛蔵いただける逸品です。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/51378_main_600x600.jpg" alt="十五代酒井田柿右衛門作　濁手（ニゴシデ）葡萄文瓶" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■十五代酒井田柿右衛門　襲名10周年記念作品</li>
+                        <li>■伝統の柿右衛門様式による濁手赤絵の葡萄文</li>
+                        <li>■十五代直筆の題字･署名･落款入り桐箱が付属</li>
+                        <li>■黒檀調の特製飾り台を無料進呈</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/51378_02.jpg" alt="赤々と色づいた葡萄の照り葉と、翡翠の玉のごとき葡萄の房…。豊穣の歓びを円熟の技で謳いあげた柿右衛門襲名10周年の集大成。華やかな絵付けを正面にするもよし、伝統の柿右衛門らしく余白を大胆に生かすもよし。どの角度からも、情趣豊かな景色がご鑑賞いただけます。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="flex flex-col sm:items-start sm:flex-row">
+                        <img src="/image/goods/51378_03.jpg" alt="鮮やかに赤く色づいた葡萄の葉" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            豊穣の赤が鮮やかに映える、やわらかな乳白色の“濁手”──。<br>
+                            柿右衛門、それはわが国の陶磁史において異彩を放つ色絵磁器の最高峰です。<br>
+                            17世紀、日本の磁器発祥の地・有田に窯を開いた初代酒井田柿右衛門が、それまで不可能だった赤の発色を実現するとともに、その色をもっとも効果的に引き立てる乳白色の素地“濁手”を創成。<br>
+                            余白の美を生かした絵画的な作風が、柿右衛門様式として完成されました。<br>
+                            オランダ東インド会社を通じて海外に輸出された柿右衛門の色絵磁器が、「白き黄金」と称されるほど珍重され、ヨーロッパの王侯貴族をことごとく魅了したのはつとに有名です。<br>
+                            このたび、柿右衛門の伝統を今に受け継ぐ現当主、十五代酒井田柿右衛門氏が襲名10周年にあたり、格別なご厚意により制作した記念作品をご提供できる運びとなりました。<br>
+                            一子相伝で受け継がれてきた柿右衛門の技と心が、あますところなく注ぎ込まれた「濁手葡萄文瓶」のご案内です。
+                        </p>
+                    </div>
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        豊かに実をつけ、蔓をのばし、葉を茂らせる葡萄<br>濁手赤絵の技が光る豊穣と子孫繁栄の吉祥文
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row-reverse">
+                        <img src="/image/goods/51378_04.jpg" alt="豊かに連なった翡翠の玉のような葡萄" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            深まる季節とともに赤く色づく葉と、豊かに連なる翡翠色の房――陶土づくりにも轆轤技にも一切の妥協を排した濁手のなめらかな素地に、卓越の画技で描き込まれているのは、多くの実をつけることから、豊穣と子孫繁栄の象徴として古来さまざまな絵画や美術工芸品を彩ってきた葡萄文です。<br>
+                            十五代柿右衛門は歴代の柿右衛門様式に学びつつ、現代的な感性でこの伝統の吉祥文に挑み、時を超えて受け継がれる生命の輝きと美の連鎖を、豊かに実をつけては蔓を伸ばし、葉を茂らせる葡萄に重ねました。<br>
+                            華やかにして清澄な気品を漂わせるその趣は、まさに柿右衛門380年の伝統が実を結んだ豊穣の景色そのもの。<br>
+                            とりわけ酒井田家秘伝の赤を惜しみなく用いて描き込まれた照り葉は、どれも表情豊かで変化に富み、翡翠色のみずみずしい実との対比も見事です。<br>
+                            また、ほぼ真円に近い端正な器形は、襲名10年でさらに深い円熟の域に達した作陶の果実にも譬えられましょう。<br>
+                            柿右衛門様式の粋を極めた出色の名品として日々賞玩する悦びはもちろんのこと、ご来客に披露する誇りは、計り知れません。
+                        </p>
+                    </div>
+                    <img src="/image/goods/51378_05.jpg" alt="柿右衛門様式─世界を魅了した濁手赤絵の美：日本の磁器発祥の地、有田では、十七世紀後半、ヨーロッパへの磁器輸出が拡大するにつれ、より精巧な白素地を作る技術が急速に進歩しました。そうした中、温かみのある乳白色の素地「濁手」に、鮮やかな「赤絵」がひときわ映える独特の色絵磁器が、初代柿右衛門によって編み出され、「柿右衛門」様式として確立されます。余白を十分に残した繊細で絵画的な構図を特徴とする柿右衛門の磁器は、国内はもとより海外でも高く評価され、オランダ東インド会社（VOC）を通じて大量に海を渡りました。当時のヨーロッパの王侯貴族たちは柿右衛門の美しさに魅了され、宮殿や邸宅を飾るため、競って手に入れたといわれています。その後、時代の趨勢により一度は途絶えた柿右衛門の濁手赤絵ですが、十二代・十三代父子が酒井田家に伝わる江戸時代の古文書を研究し、苦労の末ついに一九五三年、復元に成功。一九七一年には、柿右衛門の技術が晴れて国の重要無形文化財に総合指定されました。こうして初代の濁手赤絵から始まった柿右衛門の伝統は、現在の十五代まで大切に受け継がれているのです。／複数の陶石を混ぜ合わせた陶土は、よくこねることで中の空気が完全に抜け、粒子や水分が均一になります。よくこねられた土は手に馴染むようになり、扱いやすくなります。／成形にあたってはまず、最初に轆轤を使っておおよその形を作り、その後、ヘラやコテなどを用いて、歪みのない均一な形を慎重に整えていきます。／赤松の薪を使って1300度前後の高温で焼成する本焼きの工程。あぶり焚き約20時間、攻め焚き約15時間、あげ火焼き約10時間、全体で45時間ほど要します。／本焼きした白素地に、赤や黒の顔料で文様の輪郭部を線描きします。この線描きによって絵の本質が決まり、濃筆で色を重ねて微妙な濃淡を出します。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        十五代柿右衛門 襲名10周年記念作品<br>円熟の境地を示す貴重な「本人作」
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        十五代酒井田柿右衛門作「濁手葡萄文瓶」は、I・E・I社だけの特別枠にて提供される柿右衛門襲名十周年の貴重な記念作品です。<br>
+                        柿右衛門窯の伝統に則った無銘無印ですが、これは構想から絵付け、焼成、仕上げにいたるまで十五代が一貫して手がけた貴重な「本人作」の証。<br>
+                        十五代直筆の題字･署名･落款入りの桐箱が、作品の由緒を末永く証します。<br>
+                        なお、作品を引き立てる格調高い特製飾り台が無料進呈されます。<br>
+                        個展で即完売となる十五代柿右衛門の貴重な「本人作」を、代々の家宝に──。<br>
+                        他ではお求めになれないI・E・I社だけの特別限定品となりますので、ぜひこの好機にお申し込みください。
+                    </p>
+                    <img src="/image/goods/51378_06.jpg" alt="作品は十五代直筆の題字・署名・落款入りの桐箱に収めてお届けします。蓋裏に十五代の署名・落款が入ります。／底裏は無銘、共箱には「濁手」の書付─。それらは作品の鑑定上、ある重要なことを意味しています。：柿右衛門の作品には、柿右衛門窯の精鋭たちによる技を結集した伝統の「工房作」とは別に、十五代酒井田柿右衛門個人が手がけた「本人作」があります。工房作は柿右衛門の銘などが底面に入る一方、「本人作」は銘が入らない無地底。共箱には「濁手」と記されます。柿右衛門様式の伝統を支えてきた工房作の素晴らしさもさることながら、やはり十五代自身が技をふるった「本人作」は、別格。制作数も少なく、個展では即完売となるのが通例です。本作品の底裏は無銘で、共箱には十五代直筆の署名・落款とともに「濁手 葡萄文 瓶」の書付が入ります。十五代柿右衛門本人の作である紛れもない証です。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">十五代 酒井田柿右衛門　経歴</h3>
+                        <p class="leading-relaxed p-2 text-sm">
+                            1968年　4月17日、佐賀県有田町に生まれる<br>
+                            1991年　多摩美術大学絵画学科中退<br>
+                            1994年　実父十四代柿右衛門に師事<br>
+                            2010年　第45回西部伝統工芸展にて初入選／第57回日本伝統工芸展にて初入選<br>
+                            2012年　有田陶芸協会会員となる<br>
+                            2013年　重要無形文化財保持団体（柿右衛門製陶技術保存会）会長に就任／日本工芸会正会員となる<br>
+                            2014年　2月4日、十五代酒井田柿右衛門襲名、佐賀県陶芸協会会員となる<br>
+                            現　在　日本工芸会西部理事副幹事長、佐賀県陶芸協会副会長、有田陶芸協会副会長九州産業大学大学院芸術研究科客員教授佐賀大学芸術地域デザイン学部客員教授
+                        </p>
+                        <img src="/image/goods/51378_07.jpg" alt="十五代 柿右衛門　近影" loading="lazy" class="w-full max-w-sm mx-auto h-auto p-4">
+                    </div>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">酒井田柿右衛門家　年譜</h3>
+                        <p class="leading-relaxed p-2 text-sm">
+                            1573年（天正元年）　酒井田弥次郎（初代柿右衛門の父親）筑後地方（福岡県八女市酒井田）の領主の子として生まれる<br>
+                            1596年（慶長元年）　酒井田弥次郎（円西）の子として喜三右衛門（初代柿右衛門）生まれる<br>
+                            1616年（元和2年）　この頃 朝鮮陶工李参平 有田泉山に白磁鉱を発見<br>
+                            1626年（寛永3年）　高原五郎七（豊臣秀吉御用焼物師）酒井田家へ四年間逗留・作陶を教える<br>
+                            1635年（寛永12年）　この頃 酒井田喜三右衛門 白石郷より有田に移住か<br>
+                            1643年（寛永20年）　この頃から初代柿右衛門赤絵物の制作を始める<br>
+                            1646年（正保3年）　初代柿右衛門 赤絵物を長崎にて売り始める<br>
+                            1647年（正保4年）　日本の磁器が初めて輸出される<br>
+                            1658年（万治元年）　この頃 初代柿右衛門 金銀の絵付に成功<br>
+                            1659年（万治2年）　オランダ東インド会社による日本磁器輸出本格化<br>
+                            1666年（寛文6年）　初代柿右衛門 歿（71歳）<br>
+                            1677年（延宝5年）　この年に建立された京都西本願寺転輪経蔵の内部腰瓦に柿右衛門様式の色絵陶板が使われている<br>
+                            1685年（貞享2年）　「貞享二年」銘の土型が酒井田家に伝世している（以後 明治までの土型 約800点が伝世している）<br>
+                            1688年（元禄元年）　イギリス バーレイハウスの目録に各種有田磁器を記している<br>
+                            1690年（元禄3年）　酒井田家の秘伝書「土合帳 赤絵具覚（他見無用）」記される<br>
+                            1693年（元禄6年）　「元禄六酉柿」銘の色絵帆掛船文葉形皿が現存<br>
+                            1710年（宝永7年）　この頃 ドイツ マイセン窯にて磁器の制作に成功<br>
+                            1713年（正徳3年）　「和漢三才図会」伊万里焼の染付と赤絵金襴手の流行りを記し合わせて、柿右衛門を名工として記している<br>
+                            1725年（享保10年）　ドイツ マイセン窯にて色絵付けに成功 その後ヨーロッパ各地で柿右衛門写しが多く造られる<br>
+                            1757年（宝暦7年）　オランダ東インド会社の有田磁器輸出が打ち切られる<br>
+                            1770年（明和7年）　赤絵屋登録件数を十六軒としこれを永代の限定数とする<br>
+                            1807年（文化4年）　この年刊行の「睡余小録」に柿右衛門人形について「徳子吉野の像なり伊満利柿右衛門の造ところにて」の記述がある<br>
+                            1828年（文政11年）　有田大火 内山窯場をほとんど灰にする<br>
+                            1885年（明治18年）　東京上野の「陶磁器等の共進会」の折に農商務卿 西郷従道より初代柿右衛門の功績を追賞し金三十円を下付された<br>
+                            1890年（明治23年）　十一代柿右衛門「第三回内国勧業博覧会」有功賞受賞<br>
+                            1893年（明治26年）　十一代柿右衛門「アメリカコロンブス万国博覧会」二等有功賞受賞<br>
+                            1912年（大正元年）　十一世片岡仁左衛門「名工柿右衛門」歌舞伎座にて初演<br>
+                            1917年（大正6年）　十一代柿右衛門 歿（73歳）<br>
+                            1922年（大正11年）　尋常小学校国語読本巻十に「陶工柿右衛門」掲載される<br>
+                            1953年（昭和28年）　十二代柿右衛門 渋雄（十三代）親子によって濁手素地の復元に成功する<br>
+                            1955年（昭和30年）　十二代柿右衛門「第二回日本伝統工芸展」にて日本工芸会賞受賞<br>
+                            1957年（昭和32年）　十二代柿右衛門「第四回日本伝統工芸展」にて文化財保護委員会委員長賞受賞<br>
+                            1958年（昭和33年）　十二代柿右衛門「ブリュッセル万国博覧会」グランプリ受賞<br>
+                            1962年（昭和37年）　十二代柿右衛門 勲四等瑞宝章受章<br>
+                            1963年（昭和38年）　十二代柿右衛門 歿（86歳）<br>
+                            1971年（昭和46年）　「濁手」が国の重要無形文化財総合指定を受ける<br>
+                            16972年（昭和47年）　十三代柿右衛門 紫綬褒章受章<br>
+                            1976年（昭和51年）　柿右衛門古窯跡第一次発掘<br>
+                            1977年（昭和52年）　柿右衛門古窯跡第二次発掘<br>
+                            1978年（昭和53年）　十三代柿右衛門 勲四等旭日小綬章受章 柿右衛門古窯跡第三次発掘<br>
+                            1982年（昭和57年）　十三代柿右衛門 歿（75歳）正五位に叙せられる<br>
+                            1998年（平成10年）　十四代柿右衛門 外務大臣表彰<br>
+                            1999年（平成11年）　十四代柿右衛門 文部大臣表彰<br>
+                            2001年（平成13年）　十四代柿右衛門 色絵磁器の重要無形文化財保持者（人間国宝）に認定される<br>
+                            2005年（平成17年）　十四代柿右衛門 旭日中綬章受章<br>
+                            2013年（平成25年）　十四代柿右衛門 歿（78歳）従五位に叙せられる<br>
+                            2014年（平成26年）　2月4日 十五代酒井田柿右衛門を襲名
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/51378_main_600x600.jpg"
+                            alt="十五代酒井田柿右衛門作　濁手（ニゴシデ）葡萄文瓶"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                ●材質：本体＝色絵磁器　飾り台＝MDF（黒檀調仕上げ）<br>
+                                ●サイズ（約）：本体＝最大径17.5×高さ18.5cm　飾り台＝幅36×奥行き24×高さ5cm<br>
+                                ●重さ（約）：本体＝1,165g　飾り台＝1,205g<br>
+                                ●日本製<br>
+                                ＊作品は一点一点手づくりされるため、色合いなどが写真と微妙に異なる場合がございます。
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

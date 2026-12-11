@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/50698_01.jpg" alt="切手総覧　東海道五十三次 全55種 豪華飾り額入り完結セット" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        あの歌川広重の名作浮世絵「東海道五十三次」が一堂に──<br>
+                        日本橋から、三条大橋まで「紙の宝石」と称される美しい切手を通して東海道五十三次を一望できる空前のコレクション。<br>
+                        昭和33年から断続的に発行され令和元年に完結した“東海道五十三次切手”をすべて貴重な未使用品で完全網羅。<br>
+                        東海道の絵地図に美しくレイアウトし豪華な美術額に収めてお届けします。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/50698_main_600x600.jpg" alt="切手総覧　東海道五十三次 全55種 豪華飾り額入り完結セット" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■東海道五十三次切手（国際文通週間シリーズ）全55種を完全網羅</li>
+                        <li>■すべて完全未使用・極美品</li>
+                        <li>■東海道の絵地図に美しくレイアウト</li>
+                        <li>■豪華美術額装</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <div class="flex flex-col md:flex-row md:items-start gap-2">
+                        <img src="/image/goods/50698_02.jpg" alt="内藤陽介氏による解説小冊子付き" loading="lazy" class="w-full max-w-[350px] mx-auto h-auto p-4">
+                        <img src="/image/goods/50698_03.jpg" alt="切手になった広重の「東海道五十三次」を総覧" loading="lazy" class="w-full max-w-[350px] mx-auto h-auto p-4">
+                    </div>
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        62年もの時をかけて、ついに完結！<br>「東海道五十三次切手」がすべて出揃いました。
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row">
+                        <img src="/image/goods/50698_04.jpg" alt="日本橋・朝之景" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            江戸後期を代表する浮世絵師、歌川広重が描いた風景版画の金字塔「東海道五十三次」。<br>
+                            江戸と京を結ぶ街道に設けられた53の宿場を、自然の景観や旅の風物とともにとらえたこの浮世絵シリーズは、天保4年（1833）に刊行されるや爆発的な人気を博し、ゴッホをはじめとする西洋の画家たちにも大きな影響を与えました。<br>
+                            そして今、広重の出世作となった「東海道五十三次」全55作品を、切手という名の細密アートで鑑賞するユニークなコレクションが誕生しました。<br>
+                            昭和33年から始まった国際文通週間シリーズ切手に、断続的に登場してきた歌川広重の「東海道五拾三次之内」（保永堂版）が、令和元年10月でついに完結。<br>
+                            実に62年がかりで出揃った東海道五十三次切手で広重の名作を味わう旅へ、いざ出立です。
+                        </p>
+                    </div>
+                    <img src="/image/goods/50698_05.jpg" alt="浮世絵の巨匠・歌川広重の最高傑作「東海道五十三次」を切手でめぐるアートな旅へ、いざ出立。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        切手という細密アートでたどる<br>広重の東海道五十三次
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row-reverse">
+                        <img src="/image/goods/50698_06.jpg" alt="丸子・名物茶店" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            大名も、お侍も、そして町人もさかんに往来した江戸時代の大動脈、東海道。<br>
+                            その起点となった「日本橋」の図が登場したのは、昭和37年の切手です。<br>
+                            大名行列のために、魚屋たちが急いで道を開ける早朝の活気に満ちた情景は、広重の真骨頂。<br>
+                            これから始まる旅への期待がふくらむようです。<br>
+                            急峻な山を緻密な構図でとらえた「箱根」、雄大な富士を人物とともに描いた「原・朝の富士」と続く“東海道切手道中”は、やがて、切手愛好家が焦がれてやまない貴重なお宝に到達します。<br>
+                            昭和35年に発行された「蒲原・夜之雪」。<br>
+                            当時の切手には珍しい控えめな色づかいや発行数の少なさが収集熱を刺激し、後に高値で取引されました。<br>
+                            「興津」「丸子」を経ると、旅は物流の一大拠点、「藤枝」宿に。<br>
+                            人足や役人のいきいきとした姿に当時の様子がしのばれ、興趣が尽きません。
+                        </p>
+                    </div>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">歌川広重と「東海道五十三次」</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">切手になった保永堂版「東海道五拾三次之内」は、歌川（安藤）広重（1797〜1858）の最高傑作です。新進気鋭の絵師だった広重が、葛飾北斎に触発されて挑み、当時の旅行ブームを背景に大ヒットを記録。以来、広重は同シリーズを生涯に何種類も制作しています。遠近法を取り入れた大胆な構図で、自然の景観や人々の営みをとらえたその作品は、西洋の画家にも影響を与え、美しい青の発色はヒロシゲブルーと称賛されました。</span>
+                        </p>
+                    </div>
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        飾って眺めて歴史談義に花が咲く…<br>美術ギャラリーさながらの豪華額装
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row">
+                        <img src="/image/goods/50698_07.jpg" alt="庄野・白雨" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            昭和、平成、そして令和と三代にわたり発行されてきた東海道五十三次切手を通して、広重の芸術性に触れる旅は、岡崎、草津、大津を過ぎると、ようやく終点「京師・三條大橋」へ。<br>
+                            橋の向こうに広がる京の町並みを目にした江戸時代の旅人たちと、同じ想いを共有できるのは、広重の巧みな趣向のなせるわざ。<br>
+                            人と人を結ぶ郵便切手が、時代を超えて、現代に生きる私たちと当時の人々を結んでくれる…歴史的にも文化的にもこれほど優れたコレクションがあるでしょうか。<br>
+                            お届けする切手はすべて貴重な未使用極美品で、東海道の絵地図に美しく配置され、美術館級の飾り額に収められています。<br>
+                            さらに監修の内藤陽介氏が書き下ろした解説小冊子も付いて、鑑賞の愉しみも倍増。<br>
+                            ご家族やご来客との歴史談義に花を咲かせる歓びは想像以上です。<br>
+                            62年がかりで完結した人気シリーズをすべて網羅した＜切手総覧 東海道五十三次＞。<br>
+                            この機会をお見逃しなきよう、今すぐお申し込みください。
+                        </p>
+                    </div>
+                    <img src="/image/goods/50698_08.jpg" alt="飾るだけで浮世絵ギャラリーの趣。歌川広重の「東海道五拾三次之内」（保永堂版）全作品を絵地図に並べて一望に――切手だからこそできるユニークな鑑賞法です。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">国際文通週間 東海道五十三次シリーズ　全55枚</h3>
+                        <p class="leading-relaxed p-2 text-sm">
+                            昭和33年（1958）　京師・三條大橋<br>
+                            昭和34年（1959）　桑名・七里渡口<br>
+                            昭和35年（1960）　蒲原・夜之雪<br>
+                            昭和36年（1961）　箱根・湖水圖<br>
+                            昭和37年（1962）　日本橋・朝之景<br>
+                            平成9年（1997）　亀山・雪晴<br>
+                            平成12年（2000）　岡部・宇津之山<br>
+                            平成12年（2000）　舞坂・今切真景<br>
+                            平成12年（2000）　岡崎・矢矧之橋<br>
+                            平成13年（2001）　原・朝之富士<br>
+                            平成13年（2001）　大磯・虎ヶ雨<br>
+                            平成13年（2001）　阪之下・筆捨嶺<br>
+                            平成14年（2002）　由井・薩埵嶺<br>
+                            平成14年（2002）　庄野・白雨<br>
+                            平成14年（2002）　戸塚・元町別道<br>
+                            平成15年（2003）　川崎・六郷渡舟<br>
+                            平成15年（2003）　宮・熱田神事<br>
+                            平成15年（2003）　大津・走井茶店<br>
+                            平成16年（2004）　平塚・縄手道<br>
+                            平成16年（2004）　四日市・三重川<br>
+                            平成16年（2004）　土山・春之雨<br>
+                            平成17年（2005）　丸子・名物茶店<br>
+                            平成17年（2005）　水口・名物干瓢<br>
+                            平成17年（2005）　品川・日之出<br>
+                            平成19年（2007）　保土ヶ谷・新町橋<br>
+                            平成19年（2007）　荒井・渡舟之圖<br>
+                            平成19年（2007）　草津・名物立場<br>
+                            平成20年（2008）　神奈川・台之景<br>
+                            平成20年（2008）　三島・朝霧<br>
+                            平成20年（2008）　石部・目川ノ里<br>
+                            平成21年（2009）　藤澤・遊行寺<br>
+                            平成21年（2009）　奥津・興津川<br>
+                            平成21年（2009）　池鯉鮒・首夏馬市<br>
+                            平成25年（2013）　白須賀・汐見阪圖<br>
+                            平成25年（2013）　小田原・酒匂川<br>
+                            平成25年（2013）　濱松・冬枯ノ圖<br>
+                            平成25年（2013）　石薬師・石薬師寺<br>
+                            平成26年（2014）　江尻・三保遠望<br>
+                            平成26年（2014）　金谷・大井川遠岸<br>
+                            平成26年（2014）　袋井・出茶屋ノ圖<br>
+                            平成27年（2015）　吉原・左富士<br>
+                            平成27年（2015）　吉田・豊川橋<br>
+                            平成27年（2015）　藤川・棒鼻ノ圖<br>
+                            平成28年（2016）　沼津・黄昏圖<br>
+                            平成28年（2016）　藤枝・人馬継立<br>
+                            平成28年（2016）　二川・猿ヶ馬場<br>
+                            平成29年（2017）　府中・安部川<br>
+                            平成29年（2017）　御油・旅人留女<br>
+                            平成29年（2017）　嶋田・大井川駿岸<br>
+                            平成30年（2018）　掛川・秋葉山遠望<br>
+                            平成30年（2018）　見附・天竜川圖<br>
+                            平成30年（2018）　赤阪・旅舎招婦ノ圖<br>
+                            令和元年（2019）　日坂・佐夜ノ中山<br>
+                            令和元年（2019）　鳴海・名物有松絞<br>
+                            令和元年（2019）　関・本陣早立
+                        </p>
+                    </div>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">監修者 内藤陽介</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">昭和42年（1967年）、東京都生まれ。東京大学文学部卒業。切手などの郵便資料から、国家や地域のあり方を読み解く「郵便学」を提唱し、活発な研究・著作活動を展開している。主な著書に、『今日も世界は迷走中』（ワニブックス）、『本当は恐ろしい！こわい切手』（ビジネス社）、『切手でたどる郵便創業150年の歴史』（全3巻、日本郵趣出版）ほか多数。国際郵趣連盟（FIP）、アジア郵趣連盟（FIAP）審査員。日本文芸家協会会員。</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/50698_main_600x600.jpg"
+                            alt="切手総覧　東海道五十三次 全55種 豪華飾り額入り完結セット"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                【飾り額仕様】<br>
+                                ●材質：アクリル、合板、紙、他<br>
+                                ●サイズ（約）：縦48×横65×厚さ3㎝<br>
+                                ●重さ（約）：2.4㎏<br>
+                                ●日本製<br>
+                                <br>
+                                ※複製防止ルールに則って切手に斜線を入れてお見せしています。実際にお届けする切手は未使用品のため斜線は入りません。
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

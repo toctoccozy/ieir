@@ -10,11 +10,11 @@
 
         <!-- パンくずナビ -->
         <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
-            <a href="/{{ $goods->getShowFlagName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">{{ $goods->getShowFlagJpName() }}</a>
-                @if ($goods->getIeiCategory()->isNotEmpty())
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
                     <span class="mx-2">｜</span>
-                    <a href="/collection/{{ $goods->getIeiCategory()->first()->getIeiCategoryName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
-                        {{ $goods->getIeiCategory()->first()->getIeiCategoryJpName() }}
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
                     </a>
                 @endif
         </nav>
@@ -165,6 +165,7 @@
 
                                 <!-- サイズ・カラー選択 -->
 								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
 									@if ($goods->isColor())
                                         <div>
                                             <span class="select">
@@ -226,6 +227,7 @@
                                     @else
                                         <input type="hidden" name="type_code" value="">
                                     @endif
+                                    </div>
                                 @endif
                                 @if (!$goods->isNgCartMessage())
                                     <div class="md:w-[70%] mx-auto mt-4">

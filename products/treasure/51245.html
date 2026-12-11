@@ -1,45 +1,12 @@
 <!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $goods->getTitleTag() }}</title>
-    <meta name="description" content="{{ $goods->getSeoDescription() }}">
-    <meta name="keywords" content="{{ $goods->getSeoKeywords() }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="og:url" content="{{ config('app.url') . '/' . $goods->getM1prgc() }}" />
-	<meta property="og:title" content="{{ $goods->getTitleTag() }}" />
-	<meta property="og:image" content="" />
-	<meta property="og:description" content="{{ $goods->getTwDescription() }}" />
-	<meta property="og:site_name" content="{{ $goods->isPremico() ? 'PREMICO(プレミコ) オンラインショップ' : 'I・E・Iオンラインショップ' }}" />
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/customization.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
 </head>
 
 <body class="bg-white">
     <div class="min-h-screen mx-auto">
-    <?php include public_path() . '/include/header_new.html'; ?>
-
-        <!-- パンくずナビ -->
-        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-6xl mt-4">
-            <a href="/{{ $goods->getShowFlagName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">{{ $goods->getShowFlagJpName() }}</a>
-                @if ($goods->getIeiCategory()->isNotEmpty())
-                    <span class="mx-2">｜</span>
-                    <a href="/collection/{{ $goods->getIeiCategory()->first()->getIeiCategoryName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
-                        {{ $goods->getIeiCategory()->first()->getIeiCategoryJpName() }}
-                    </a>
-                @endif
-        </nav>
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
 
         <!-- メインコンテンツ -->
         <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
@@ -47,65 +14,79 @@
             <section class="mx-auto max-w-3xl">
                 <!-- トップ画像 -->
                 <div class="p-3">
-                    <img src="/image/goods/51306_01.jpg" alt="辰年 開運招福　甲州印伝 瑞祥白龍 長財布／甲州印伝　伝統工芸士 山本裕輔 作" class="w-full mx-auto h-auto">
+                    <img src="/image/goods/51245_01.jpg" alt="クック諸島政府発行　2024年 干支記念貨幣　瑞祥飛龍" class="w-full mx-auto h-auto">
                 </div>
                 <!-- 商品紹介文 -->
                 <div class="p-3">
                     <p class="text-start leading-relaxed font-bold">
-                        2024年「辰年」は龍の勢いを得て万事上向きに──福が福を呼び、富が富を生む白龍づくしのめでたき開運財布。<br>
-                        なめらかな鹿革につややかな白漆で浮かび上がるのは龍の鱗に見立てた魔除けの三角文と、瑞気みなぎる龍の姿。<br>
-                        国指定の伝統的工芸品・甲州印伝の技が光る逸品です。
+                        古より<ruby><rb>崇</rb><rp>（</rp><rt>あが</rt><rp>）</rp></ruby>められる吉祥の神獣「龍」。<br>
+                        飛翔の年「辰年」に運気上昇を力強く祈念する縁起の良い限定発行の小判形法定貨幣。<br>
+                        最高品位.9999の純金と純銀の貨面に浮かぶ雅やかな輝きを放つ「昇龍」と「双龍」が新春を寿ぎ開運へ導きます。
                     </p>
                 </div>
                 <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
                 <div class="flex flex-col md:flex-row p-3">
-                    <img src="/image/goods/51306_main_600x600.jpg" alt="甲州印伝 瑞祥白龍 長財布" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <img src="/image/goods/51245_main_600x600.jpg" alt="2024年 干支記念貨幣　瑞祥飛龍" class="w-full md:w-[50%] mx-auto h-auto p-4">
                     <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
-                        <li>■甲州印伝の伝統工芸士が一点一点手づくり</li>
-                        <li>■2024年の干支「辰」がモチーフ</li>
-                        <li>■なめらかな感触の鹿革に白漆</li>
-                        <li>■たっぷり11ポケット</li>
-                        <li>■本水晶と黄金虎目石の根付が付属（ダイヤモンド入り）</li>
-                        <li>■風水的に好ましい開運カラー 黄色と黒の2色をご用意</li>
+                        <li>■最高品位.9999の純金と純銀製</li>
+                        <li>■珍しい小判形の記念貨幣</li>
+                        <li>■完全未使用</li>
+                        <li>■精緻なレリーフで表現された干支の辰と吉祥の意匠</li>
+                        <li>■コインの発行証明書が付属</li>
+                        <li>■金貨500点、銀貨950点の限定版</li>
+                        <li>■千両箱をイメージした特製ケース</li>
                     </ul>
                 </div>
 
                 <!-- 商品詳細 -->
                 <div class="flex flex-col space-y-3 mt-6">
-                    <img src="/image/goods/51306_02.jpg" alt="継ぎ目のない贅沢な一枚革。印伝の美しさが際立ちます。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
-                    <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        龍、それは森羅万象を操り、五穀豊穣や富貴繁栄を招く伝説の瑞獣。<br>
-                        自然界の気を採り入れて運気向上をめざす風水術においても、万物のエネルギーの源として古来崇められてきました。<br>
-                        ここにご案内するのは、2024年の干支「辰」にちなんで龍の意匠をちりばめた開運財布、その名も＜瑞祥白龍 長財布＞。<br>
-                        漆と鹿革の芸術・甲州印伝の技をいまに受け継ぐ伝統工芸士・山本裕輔氏が、一点一点手づくりする逸品です。
-                    </p>
-                    <img src="/image/goods/51306_03.jpg" alt="一対の双龍を含む９種類の龍。９は陽の極みを意味する最大の奇数であり、久につながる縁起のいい数です。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <img src="/image/goods/51245_02.jpg" alt="千両箱さながらの特製ケースが、金銀小判の趣をいっそう高めます。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
-                        つややかな白漆で浮かび上がる<br>龍のさまざまな姿と龍の鱗の三角文
+                        2024年「<ruby><rb>甲辰</rb><rp>（</rp><rt>きのえたつ</rt><rp>）</rp></ruby>」は活力に満ちた成長の年
                     </h2>
-                    <div class="flex flex-col sm:flex-row">
-                        <img src="/image/goods/51306_04.jpg" alt="本水晶と黄金虎目石の根付" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                    <div class="flex flex-col sm:items-start sm:flex-row">
+                        <img src="/image/goods/51245_03.jpg" alt="精緻なレリーフで浮かぶ龍の姿" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
                         <p class="text-start px-1 sm:p-3 leading-relaxed">
-                            鹿革に漆を置いて文様を摺り出す甲州印伝は、経済産業大臣指定の伝統的工芸品。武田信玄の庇護の下、武将たちの武具甲冑に用いられたのを機に盛んとなり、今日まで脈々と受け継がれてきました。そんな甲州印伝の美しき伝統から生まれたのが、こちらの＜瑞祥白龍 長財布＞です。なめらかな鹿革につややかな白漆で浮かび上がるのは、龍の中でも富や財を素早くもたらすと伝えられる白龍。「再生」「魔除け」の意味をもつ三角文を龍の鱗に見立て白龍のモチーフ九種類を並べたデザインは、日本古来の九頭龍伝説にも通じ、めでたさの極みです。地色は、風水で"財を招く"といわれる黄色と、"財が安定する"とされる黒の2種類。どちらも白漆がひときわ映える精緻な仕上がりで、かすれやムラが出ぬよう一気に漆を摺り込む卓越の妙技の賜物です。印伝の美しさが際立つスリムな薄型の長財布に、合計11のポケットを配置した使いやすさも魅力。新札をきちんと揃えておける、風水的にも望ましい長財布となりました。
+                            古代中国で発祥した「干支」は、季節や天候の移り変わりの目安として利用され、日本でも、12年で一巡する十二支として、暮らしに深く根付いてきました。<br>
+                            2024年は、隆盛と幸運の象徴とされる龍の「辰」年にして、十干（じっかん）は物事のはじまりや芽吹きを表す「甲」であることから、これからの成長や実りに大いに期待が持てる年とされています。<br>
+                            驚異的な力強さを誇る龍にちなんだ活力みなぎる年でもあるので、新たな学びや挑戦にもふさわしい一年といえるでしょう。<br>
+                            そんな希望に満ちた「甲辰」の年によせて、さらなる吉祥を呼ぶ限定版のコインが発行されます。<br>
+                            最高品位.9999の純金と純銀で鋳造された小判形の貨幣に、開運や出世の縁起物とされる龍の姿が浮かび上がる干支記念貨幣〈瑞祥飛龍〉。<br>
+                            重なり合う龍の鱗の立体感にも注目の、クック諸島政府から公式に発行される真正な法定貨幣です。
                         </p>
                     </div>
-                    <img src="/image/goods/51306_05.jpg" alt="ファスナー付き小銭入れ、マチ付き札入れの他、3つの長ポケットを完備。／各種カードをすっきり収納。使い勝手も抜群です。／お札が折れない長財布は、「お金がゆっくり休息でき、出ていきたくなくなる」といわれています。／金龍が刻まれたダイヤモンド入り本水晶と黄金虎目石の根付が付属。／お財布の内側にも印伝革が贅沢に用いられています。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        絢爛豪華な金銀の輝きに、めでたき龍の姿が刻まれて
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row-reverse">
+                        <img src="/image/goods/51245_04.jpg" alt="銀貨には、陰陽を司り幸運を招く双龍が刻まれています" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            異例の大型記念貨幣であり大変珍しい小判形の金貨と銀貨は、それだけでも収集家には見逃せない逸品。<br>
+                            艶やかな貨面には、天高く飛翔する迫力ある龍の姿が精緻な凹凸（レリーフ）で見事に表現されました。<br>
+                            金貨には、霊峰富士を背景に、旭日輝く天空を飛ぶ、吉瑞と福徳をもたらす「昇龍」の姿。<br>
+                            銀貨には、永遠を意味する縁起の良いエ霞の意匠と共に、陰陽を司り幸運を招く「双龍」が旭日の輝きを浴びて並ぶ姿が浮かびます。<br>
+                            さらに貨面には、江戸時代の小判にも刻まれた茣蓙目（ござめ）と呼ばれる横線や、幕府お墨付きの証であった五三桐（ごさんのきり）、辰年の守護本尊を表す梵字も刻印され、コレクター魂をくすぐります。<br>
+                            コインのもう一方の面には、鶴が翔け、富士山がそびえ、めでたさはいっそう高まるばかり。<br>
+                            その中央にはクック諸島の法定貨幣の証として、元首チャールズ3世の公式肖像が刻印されました。
+                        </p>
+                    </div>
+                    <img src="/image/goods/51245_05.jpg" alt="合わせてお求めいただくと、所蔵価値がいちだんと高まります／①金貨：額面100クックアイランド・ドル、品位.9999金、縦約48×横約29ミリ、1／2オンス（約15.5グラム）、限定500点発行／②銀貨：額面20クックアイランド・ドル、品位.9999銀、縦約98×横約60ミリ、3オンス（約93.3グラム）、限定950点発行／鋳造：マイヤーズ鋳造所（ドイツ）。金貨・銀貨とも表面には元首チャールズ3世（英国国王）の肖像が刻まれています。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        格調高い干支の縁起物で、実りある一年に
+                    </h2>
                     <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        甲州印伝＜瑞祥白龍 長財布＞は、富裕層の間で密かに好まれている開運カラーの黄色または黒よりお選びいただけます。<br>
-                        いずれも金龍が刻まれた本水晶の根付が付属します。
+                        2024年 干支記念貨幣〈瑞祥飛龍〉は、最高水準の鋳造技術で打刻された完全未使用のコインで、発行数は金貨500点のみ、銀貨950点のみと高い希少性を誇ります。<br>
+                        コインは風格ある千両箱さながらの特製ケースに収め、正真正銘の法定貨幣であることを示す発行証明書を添えてお届けします。<br>
+                        金銀に輝く開運招福の龍にあやかって、幸せに満ちた飛翔の一年となさるためにも、どうぞこの機会にお申し込みください。
                     </p>
-                    <img src="/image/goods/51306_06.jpg" alt="開運カラーの黄色と黒。風水では、黄色は「金の気」で財をもたらすとされる金運アップに好適なカラー。また、黒い財布は蓄財向きとされ、黒字につながることから縁起のいい色として好まれています。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <img src="/image/goods/51245_06.jpg" alt="千両箱さながらの特製ケースに収めてお届け。金銀小判の趣をいっそう高めます。①金貨：限定500点発行、②銀貨：限定950点発行" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
-                        <h3 class="font-bold p-2">経済産業大臣指定「伝統的工芸品」　甲州印伝</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
-                            <span class="flex-1">きめ細かな天然の鹿革に漆で文様を描く甲州印伝。奈良時代までさかのぼる鹿革工芸の技を受け継ぎ、江戸時代に甲州の革職人が漆づけの技法を発展させました。型紙を乗せて漆を均一に摺り込み、温湿度を調整した室で硬化。昔ながらの手作業で、高度な技を要する多くの工程を経て完成する甲州印伝は、国の伝統的工芸品に指定されています。</span>
-                        </p>
-                    </div>
-                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
-                        <h3 class="font-bold p-2">甲州印伝 伝統工芸士　山本裕輔氏</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
-                            <span class="flex-1">1982年生まれ。父である伝統工芸士・山本誠氏に師事し、若くして甲州印伝の技法を習得。「全国伝統的工芸品公募展」日本伝統工芸士会会長賞受賞をはじめ、「全国伝統的工芸品コンクール」などで数々の賞に輝く。2018年、伝統工芸士に認定。祖父の代から続く「印傳の山本」を継ぎ、古くからの伝統技術を守りつつ、甲州印伝の新たな可能性を追求している。</span>
-                            <img src="/image/goods/51306_07.jpg" alt="山本氏近影" class="w-24 object-contain sm:mt-0 sm:ml-2 mx-auto sm:mx-0">
+                        <h3 class="font-bold p-2 flex items-center gap-2">
+                            <img src="/image/goods/51245_07.jpg" alt="クック諸島　国章" class="max-h-8 max-w-[12rem] w-auto h-auto object-contain">
+                            <span>クック諸島</span>
+                        </h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">南太平洋にある15の島々で構成された自治国家で、総面積は約237平方キロメートル。1770年代にこの島々を発見した英国の探検家、キャプテン・ジェームズ・クックの名にちなみ、クック諸島と名づけられた。元首はイギリスのチャールズ3世。</span>
                         </p>
                     </div>
                 </div>
@@ -125,11 +106,11 @@
                             <!-- 商品番号 -->
                             <div class="flex flex-col md:w-[40%]">
                                 <div class="mb-2 pl-2">
-                                    <span class=" text-gray-900 tracking-wide">商品番号：{{ $connect_goods->getItemNo() }}</span>
+                                    <span class=" text-gray-900 tracking-wide no-underline">商品番号：{{ $connect_goods->getItemNo() }}</span>
                                 </div>
                                 <!-- 商品名 -->
                                 <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
-                                    {{ $connect_goods->getGoodsName() }}
+                                    {!! $connect_goods->getLpGoodsName() !!}
                                 </h3>
 
                                 <!-- 納期・お届け -->
@@ -145,19 +126,19 @@
                                     @endif
                                 @else
                                     <!-- メッセージなし 納期表示 -->
-                                    @if ($goods->getGoodsDeliveryText() !== '')
+                                    @if ($connect_goods->getGoodsDeliveryText() !== '')
                                         <div class="py-2">
                                             <p class="text-blue-700 font-bold text-lg">
-                                                {!! $goods->getGoodsDeliveryText() !!}
+                                                {!! $connect_goods->getGoodsDeliveryText() !!}
                                             </p>
                                         </div>
                                     @endif
                                 @endif
                                 <!-- 価格 -->
                                 <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
-                                    <p class="text-lg">{!! $connect_goods->getSoroM1shsg_0_text() !!}</p>
-                                    <p class="">{!! $connect_goods->getSoroM1shsg_1_text() !!}</p>
-                                    <p class="ml-4">{!! $connect_goods->getSoroM1tsry_text() !!}</p>
+                                    <p class="text-lg">{!! $connect_goods->getSoroM1shsg0Text() !!}</p>
+                                    <p class="">{!! $connect_goods->getSoroM1shsg1Text() !!}</p>
+                                    <p class="ml-4">{!! $connect_goods->getSoroM1tsryText() !!}</p>
                                 </div>
                             </div>
 
@@ -166,14 +147,39 @@
                                 <div class="px-6 pb-3 md:w-[60%]">
                                     <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
                                     <p class="leading-snug text-sm">
-                                        ●材質：財布＝鹿革・漆、牛革、ポリエステル  根付＝本水晶、黄金虎目石、ダイヤモンド1石<br>
-                                        ●サイズ（約）：閉じた状態で縦8.5×横18.5×厚さ2.5cm<br>
-                                        ●重さ（約）：財布＝75ｇ<br>
-                                        ●ポケット仕様：ファスナー付き小銭入れ、札入れ、長ポケット×3、カード入れ×6<br>
-                                        ●日本製<br>
+                                        @if (str_contains($connect_goods->getLpGoodsName(), '金貨'))
+                                        【金貨】<br>
+                                        ●品位：.9999金<br>
+                                        ●サイズ：縦約48×横約29mm<br>
+                                        ●重さ：1/2オンス（約15.5グラム）<br>
+                                        ●発行数：500点<br>
+                                        ●額面：100ドル（クックアイランド・ドル）<br>
                                         <br>
-                                        ※本作品は一点一点手づくり、手仕上げされるため、柄の出方などが写真と多少異なる場合がございます。<br>
-                                        ※天然皮革を使用しているため、多少の傷などがある場合がございます。
+                                        ●品質：プルーフ品質<br>
+                                        ●発行：クック諸島政府<br>
+                                        ●鋳造：マイヤーズ造幣所（ドイツ）<br>
+                                        <br>
+                                        【ケース仕様】<br>
+                                        ●材質：木、ポリウレタン、レーヨン、鉄<br>
+                                        ●サイズ（約）：閉じた状態で縦13.5×横9.7×厚さ4cm<br>
+                                        ●日本製
+                                        @elseif (str_contains($connect_goods->getLpGoodsName(), '銀貨'))
+                                        【銀貨】<br>
+                                        ●品位：.9999銀<br>
+                                        ●サイズ：縦約98×横約60mm<br>
+                                        ●重さ：3オンス（約93.3グラム）<br>
+                                        ●発行数：950点<br>
+                                        ●額面：20ドル（クックアイランド・ドル）<br>
+                                        <br>
+                                        ●品質：プルーフ品質<br>
+                                        ●発行：クック諸島政府<br>
+                                        ●鋳造：マイヤーズ造幣所（ドイツ）<br>
+                                        <br>
+                                        【ケース仕様】<br>
+                                        ●材質：木、ポリウレタン、レーヨン、鉄<br>
+                                        ●サイズ（約）：閉じた状態で縦13.5×横9.7×厚さ4cm<br>
+                                        ●日本製
+                                        @endif
                                     </p>
 
                                     <!-- 購入フォーム -->
@@ -191,6 +197,7 @@
 
                                         <!-- サイズ・カラー選択 -->
                                         @if ($connect_goods->isCosize() && !$connect_goods->isNgCartMessage())
+                                            <div class="mt-4">
                                             @if ($connect_goods->isColor())
                                                 <div>
                                                     <span class="select">
@@ -252,6 +259,7 @@
                                             @else
                                                 <input type="hidden" name="type_code" value="">
                                             @endif
+                                            </div>
                                         @endif
 
                                         <!-- カートにいれるボタン -->
@@ -282,7 +290,7 @@
                         @endforeach
                     @endif
                     <!-- お電話 -->
-                    <div class="flex flex-col items-center">
+                    <div class="flex flex-col items-center mt-2">
                         <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
                         <div class="flex items-center space-x-1 -mt-1">
                             <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">

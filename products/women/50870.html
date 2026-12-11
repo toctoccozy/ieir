@@ -1,42 +1,20 @@
 <!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $goods->getTitleTag() }}</title>
-    <meta name="description" content="{{ $goods->getSeoDescription() }}">
-    <meta name="keywords" content="{{ $goods->getSeoKeywords() }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="format-detection" content="telephone=no">
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="og:url" content="{{ config('app.url') . '/' . $goods->getM1prgc() }}" />
-	<meta property="og:title" content="{{ $goods->getTitleTag() }}" />
-	<meta property="og:image" content="" />
-	<meta property="og:description" content="{{ $goods->getTwDescription() }}" />
-	<meta property="og:site_name" content="{{ $goods->isPremico() ? 'PREMICO(プレミコ) オンラインショップ' : 'I・E・Iオンラインショップ' }}" />
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/customization.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
 </head>
 
 <body class="bg-white">
     <div class="min-h-screen mx-auto">
-    <?php include public_path() . '/include/header_new.html'; ?>
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
 
         <!-- パンくずナビ -->
-        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-6xl mt-4">
-            <a href="/{{ $goods->getShowFlagName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">{{ $goods->getShowFlagJpName() }}</a>
-                @if ($goods->getIeiCategory()->isNotEmpty())
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
                     <span class="mx-2">｜</span>
-                    <a href="/collection/{{ $goods->getIeiCategory()->first()->getIeiCategoryName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
-                        {{ $goods->getIeiCategory()->first()->getIeiCategoryJpName() }}
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
                     </a>
                 @endif
         </nav>
@@ -47,55 +25,77 @@
             <section class="mx-auto max-w-3xl">
                 <!-- トップ画像 -->
                 <div class="p-3">
-                    <img src="/image/goods/51141_01.jpg" alt="月の光をまとった幸運のシンボル＜純金の子猫＞ダイヤモンド入り24金製宝飾ペンダント" class="w-full mx-auto h-auto">
+                    <img src="/image/goods/50870_01.jpg" alt="アンデスのぬくもり＜華やぎのブルーフォンセ＞五泉ニット絣糸編みのAラインあったかチュニック" class="w-full mx-auto h-auto">
                 </div>
                 <!-- 商品紹介文 -->
                 <div class="p-3">
                     <p class="text-start leading-relaxed font-bold">
-                        愛くるしい姿で周りをたちまち笑顔にする幸せの使者「子猫」が純金ペンダントに。<br>
-                        ダイヤモンドの首輪をしたあどけない姿かたちをやわらかな毛並みまでも精緻に立体表現。<br>
-                        ブラックダイヤのつぶらな瞳を輝かせあなたに幸運をはこびます。
+                        それは本場ペルー産高級アルパカの中でもわずか約10％しか採れない、ぬくもりの極み──。<br>
+                        希少な「ベビーアルパカ」を惜しみなく用い日本が誇る「五泉ニット」の熟練職人が丹念に編み上げたあたたかさと美の喜びに満たされる高級チュニック。<br>
+                        一本一本にエレガンスが宿る10色の絣糸で表現した華麗なルネサンス文様に周囲の羨望が降り注いで…。
                     </p>
                 </div>
                 <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
                 <div class="flex flex-col md:flex-row p-3">
-                    <img src="/image/goods/51141_main_600x600.jpg" alt="＜純金の子猫＞ダイヤモンド入り24金製宝飾ペンダント" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <img src="/image/goods/50870_main_600x600.jpg" alt="アンデスのぬくもり＜華やぎのブルーフォンセ＞五泉ニット絣糸編みのAラインあったかチュニック" class="w-full md:w-[50%] mx-auto h-auto p-4">
                     <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
-                        <li>■幸せのシンボル「子猫」を精巧に立体表現したペンダント</li>
-                        <li>■最高品位.999の純金製</li>
-                        <li>■ブラックダイヤモンドの瞳</li>
-                        <li>■首輪に煌めくダイヤモンド</li>
-                        <li>■18金製チェーン</li>
+                        <li>■ペルー産高級ベビーアルパカを贅沢に使用</li>
+                        <li>■世界が称賛する熟練職人の技と感性「本場・五泉ニット」</li>
+                        <li>■宝石さながらの華やぎを演出する絣糸編み</li>
+                        <li>■優しく首回りを包み込むオフタートル</li>
+                        <li>■気になる腰回りをすっきりカバーする絶妙なAライン</li>
+                        <li>■優れた保温性と抜群の耐久性</li>
+                        <li>■日本の匠を着るブランド“一期一衣”のオリジナル</li>
                     </ul>
                 </div>
 
                 <!-- 商品詳細 -->
                 <div class="flex flex-col space-y-3 mt-6">
-                    <img src="/image/goods/51141_02.jpg" alt="着用イメージ" loading="lazy" class="w-full max-w-[350px] mx-auto h-auto p-4">
-                    <img src="/image/goods/51141_03.jpg" alt="その輝きは純粋無垢…幸せを連れてくる純金の子猫" loading="lazy" class="w-full max-w-[350px] mx-auto h-auto p-4">
+                    <img src="/image/goods/50870_02.jpg" alt="寛ぎの時間を「特別な時間」にするベビーアルパカと絣糸のエレガンス" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
-                        純金のピュアな輝きとダイヤモンドの煌めき…<br>幸せを招く愛くるしい子猫をそっと胸に抱きしめて
+                        特別な冬だから、特別な1着を厳選<br>ベビーアルパカで過ごすお洒落な日常
                     </h2>
                     <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        それは、月の光に照らされた幸運の子猫―どんな人もたちまち笑顔にしてしまう愛くるしい子猫が、この上なくリッチなゴールドジュエリーになりました。<br>
-                        幼い福猫に宿る無限の幸せパワーが、限りなくピュアな黄金の月あかりをまとってすくすく育ち、次から次へと福を招いてくれる素敵な純金ペンダントです。
+                        一度身に着ければ忘れられない「ベビーアルパカ」のぬくもりに、エレガントな気品と華やぎを──。<br>
+                        世界が絶賛する高級獣毛、本場ペルー産アルパカ。<br>
+                        その全収穫量の中でわずか約10％しか採れない極細毛「ベビーアルパカ」を惜しみなく使用した贅沢な逸品が発表されました。<br>
+                        日本の匠が息づく高級ブランド“一期一衣”がおくるこの上なくあたたかなチュニック＜アンデスのぬくもり　華やぎのブルーフォンセ＞。<br>
+                        「アンデスの宝石」と称されるベビーアルパカと日本の高度な技術「五泉ニット」との奇跡的な出逢いが生みだした、冬の貴女が輝く服のご案内です。
                     </p>
-                    <img src="/image/goods/51141_04.jpg" alt="子猫の姿をぐるりと360度立体的に表現。ちょこんと座った姿にも心がなごんで…／好奇心いっぱいのつぶらな瞳に輝くのは強い意志を表すブラックダイヤモンド。／ダイヤモンドが燦然と煌めくお洒落な首輪。その輝きは変わらぬ美しさの象徴。／幸せを呼ぶ黄金の子猫：猫は貴重な仏典をネズミの害から守る動物として、奈良時代に日本にもたらされ、やがて商売繁盛の招き猫など、招福の縁起物でおなじみとなりました。特に子猫は、富と幸運を招くといわれ、大切にされてきた歴史があります。黄金の子猫は、月のパワーを表す黄金の輝きと、幼い福猫としての無限の可能性がひとつになった幸運のモチーフです。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <img src="/image/goods/50870_03.jpg" alt="本場ベビーアルパカと10色の絣糸が織りなす、ジャパンメイドの逸品／ふんわり編みのオフタートル。宝石のように華やぐルネサンス文様がお顔周りを麗しく引き立てます。／シルエットをすっきりと美しく見せるAライン。袖口が揺れるたびにルネサンス文様のエレガンスが漂って。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        華麗なルネサンス文様とともに極上のぬくもりを楽しんで
+                    </h2>
                     <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        あどけない表情から、ふんわりと柔らかそうな毛並みまで、精緻な立体造形に表現された子猫のペンダントトップは、贅沢な24金製。<br>
-                        純度99.9％のゴールドならではの輝きが心くすぐります。<br>
-                        あなたをじっと見つめるつぶらな瞳はブラックダイヤモンド。<br>
-                        そして子猫が着けている首輪で燦然と輝くのは、永遠の美の象徴ダイヤモンドという豪華さ。<br>
-                        純金とダイヤモンドという不変の価値と気品ある煌めきの組み合わせが、微笑みを誘う幼い福猫の姿とともに、あふれんばかりの幸せオーラであなたを美しく輝かせることでしょう。<br>
-                        ＜純金の子猫＞ダイヤモンド入り24金製宝飾ペンダントは、近年価格が高騰している純金製。<br>
-                        ころんとした福々しい子猫の姿に心癒され、身に着ける方も周囲の方も幸せに包まれるラッキージュエリーとして、ぜひこの好機にお求めください。
+                        発色よく気品あふれる濃紺（ブルーフォンセ）に染め上げたベビーアルパカ。<br>
+                        本作品はその毛糸を用い、ニットを知りつくした新潟県「五泉ニット」の熟練職人が丹念な手作業でジャカード編み。<br>
+                        10色の絣糸を巧みに交差させて描いたヨーロッパ伝統のルネサンス文様が、虹色の華やぎも見事に裾やオフタートル、袖口にあしらわれました。<br>
+                        身に纏えば、絣糸を美しく編み上げた豊かな感性と高級感に酔いしれて…。<br>
+                        リビングで、お友達とのカフェで、美しい貴女を印象づけることでしょう。<br>
+                        本場高級ベビーアルパカ使用＜アンデスのぬくもり　華やぎのブルーフォンセ＞は、I・E・I社の特別企画商品です。<br>
+                        希少なベビーアルパカを惜しみなく用いた本作品を、この好機にどうぞお求めください。
                     </p>
-                    <img src="/image/goods/51141_05.jpg" alt="ペンダントはギフトケースに収めてお届けします。贈り物にも喜ばれます。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
-                    <!-- box1 -->
                     <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
-                        <h3 class="font-bold p-2">高騰の一途をたどる美しくも価値ある貴金属「純金」</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
-                            <span class="flex-1">眩い黄金の輝きで世界中の人々を魅了する「純金」は、地球上の採掘可能な埋蔵量のうち既に約7割が産出されたといわれています。しかも、埋蔵されている残りの大部分は採掘が困難な場所にあり、近い将来は、地上にある在庫を再利用する以外に手段がなくなる可能性も。希少化が進むことでさらなる高騰が期待されています。</span>
+                        <h3 class="font-bold p-2">収穫は２年に１回。しかも10％しか採れない<br>超希少なペルー産ベビーアルパカ</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">アンデスの高原（海抜4000～5000メートル）に生息するラクダ科の動物アルパカ。1日の気温差が約30度にも達する過酷な自然環境から身を守るため、その体毛は限りなく細く、しなやかに進化を遂げ、保温性に優れています。本作品はその中でもわずか約10％の収穫量である極細0.023ミリ以下のベビーアルパカを贅沢に使用した逸品です。<br>●体温調節が容易<br>繊維が細く空気を多く含むため着心地爽やかで、適度な保温性です。<br>●柔らかな感触<br>0.023ミリ以下の超極細の毛質なので、手触りが柔らかくなめらかです。<br>●軽い着心地<br>繊維自体に微細な空洞があるため、ウールに比べて軽量です。<br>●抜群の耐久性<br>繊維が細くしなやかなため、毛玉が出来にくくウールより丈夫です。<br>●美しい質感<br>天然ならではの落ち着いた光沢に高級感が漂います。</span>
+                            <img src="/image/goods/50870_04.jpg" alt="ペルーのアルパカ" class="w-32 sm:w-36 h-auto object-contain shrink-0 mx-auto sm:mx-0">
+                        </p>
+                    </div>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">熟練職人の技と感性が光る“本場・五泉ニット”</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <img src="/image/goods/50870_05.jpg" alt="五泉ニットの絣糸" class="w-32 sm:w-36 h-auto object-contain shrink-0 mx-auto sm:mx-0">
+                            <span class="flex-1">日本が誇るニットの本場、新潟県五泉市。類い稀な技と感性で編み・仕立てるこの地のニットは国内外の錚々たるブランドの作品にも採用され、その揺るぎないクオリティは世界的な信頼を得ています。本作品は上質な本場ベビーアルパカ糸と絣糸を惜しみなく用い、この地の熟練職人により編み上げたニットの最高峰。豊かな風合いにジャパンメイドの誇りが息づいています。</span>
+                        </p>
+                    </div>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2 flex items-center gap-2">
+                            <img src="/image/goods/50870_06.jpg" alt="一期一衣バナー" class="max-h-8 max-w-[12rem] w-auto h-auto object-contain">
+                            <span>一期一衣</span>
+                        </h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">世界が絶賛する華やぎの「ジャパンメイド」<br>日本のモノづくりが培った高度な技術・和の伝統素材を、現代のスタイルで着こなす高級オリジナルブランド。日本の美意識に貫かれた新鮮なデザインと匠の技が、華のある存在感を演出します。素材選びから染め・織り・縫製にいたるまで、妥協を許さぬ信頼のジャパンクオリティでお届けします。</span>
                         </p>
                     </div>
                 </div>
@@ -108,8 +108,8 @@
                     <!-- 商品画像 -->
                     <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
                         <!-- 拡大画像 -->
-                        <img src="/image/goods/51141_main_600x600.jpg"
-                            alt="＜純金の子猫＞ダイヤモンド入り24金製宝飾ペンダント"
+                        <img src="/image/goods/50870_main_600x600.jpg"
+                            alt="アンデスのぬくもり＜華やぎのブルーフォンセ＞五泉ニット絣糸編みのAラインあったかチュニック"
                             loading="lazy"
                             class="w-full h-auto object-contain">
                     </div>
@@ -122,7 +122,7 @@
                         </div>
                         <!-- 商品名 -->
                         <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
-                            {{ $goods->getGoodsName() }}
+                            {{ $goods->getLpGoodsName() }}
                         </h3>
 
                         <!-- 納期・お届け -->
@@ -136,19 +136,20 @@
 
                         <!-- 価格 -->
                         <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
-                            <p class="text-lg">{!! $goods->getSoroM1shsg_0_text() !!}</p>
-                            <p class="">{!! $goods->getSoroM1shsg_1_text() !!}</p>
-                            <p class="ml-4">{!! $goods->getSoroM1tsry_text() !!}</p>
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
                         </div>
 
                         <!-- 仕様詳細 -->
                         <div class="px-6 border-b border-gray-200 pb-3">
                             <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
                             <p class="leading-snug text-sm">
-                                ●材質：ペンダントトップ＝24金（中空）、ダイヤモンド1石（約0.01ct）、ブラックダイヤモンド2石（計約0.02ct）　チェーン＝18金<br>
-                                ●サイズ（約）：ペンダントトップ＝縦14×横8.2×厚さ10.2mm　チェーン＝最長45cm（フリーアジャスター）<br>
-                                ●重さ（約）：ペンダントトップ＝1.7g<br>
+                                ●材質：<br>
+                                無地部分＝ペルー産ベビーアルパカ100％<br>
+                                柄部分＝ペルー産ベビーアルパカ78％・アクリル22％<br>
                                 ●日本製
+                                <img src="/image/goods/50870_size.jpg" alt="サイズ表" loading="lazy" class="block w-full max-w-xs mt-2 mb-4">
                             </p>
 
                             <!-- 購入フォーム -->
@@ -169,6 +170,7 @@
 
                                 <!-- サイズ・カラー選択 -->
 								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
 									@if ($goods->isColor())
                                         <div>
                                             <span class="select">
@@ -186,7 +188,7 @@
                                         @if ($goods->isSize() || $goods->isType())
                                             <br>
                                         @endif
-    								@else
+                                    @else
 	    								<input type="hidden" name="m5clr" value="">
 		    						@endif
 			    					@if ($goods->isSize())
@@ -230,6 +232,7 @@
                                     @else
                                         <input type="hidden" name="type_code" value="">
                                     @endif
+                                    </div>
                                 @endif
                                 @if (!$goods->isNgCartMessage())
                                     <div class="md:w-[70%] mx-auto mt-4">

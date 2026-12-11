@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- パンくずナビ -->
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/51035_01.jpg" alt="ノワール エ カメリア　あったかビッグボールダウンの軽やか高級リバーシブルコート　デザイン：イヴリーヌ・ポノー" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        冬の装いをひときわ輝かせる、華やぎのカメリア面と凛とした知性が薫り立つクールな<ruby><rb>ノワール</rb><rp>（</rp><rt>ブラック</rt><rp>）</rp></ruby>面。<br>
+                        パリのセンスとこだわりを込めた、ふたつの表情がうれしいクチュール感覚のリバーシブルコート。<br>
+                        わずか800グラムという軽やかさと、厚みを抑えた美しいシルエットでありながら羽織った瞬間にふんわり身体を包み込む、極上の温もり…。<br>
+                        その秘密は高品質な「ビッグボールダウン」を惜しみなく使用しているから。<br>
+                        シルキータッチの優しい手触りとともにどんな寒い日も笑顔が花開く、エレガントな一着です。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/51035_main_600x600.jpg" alt="ノワール エ カメリア　あったかビッグボールダウンの軽やか高級リバーシブルコート" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■フランスの著名デザイナーによるオリジナル</li>
+                        <li>■かさばらず温かい高品質なビッグボールダウン95％</li>
+                        <li>■華やかなカメリア面と知的なノワール（ブラック）面のお洒落なリバーシブル</li>
+                        <li>■上品な光沢感のあるシルキータッチ生地を使用</li>
+                        <li>■腰回りをすっきりカバーするAラインのシルエット</li>
+                        <li>■動きやすいダブルファスナー仕様</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/51035_02.jpg" alt="襟元のロイヤルブルーが効いた知的なノワール（ブラック）面で颯爽と／艶やかなロイヤルブルーに咲くカメリアに包まれて、誰よりも気品溢れるパリの装いが完成" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        至福のぬくもりはもちろん、軽く、かさばらず、リッチなエレガンス…。<br>
+                        全ての女性が待ち望む、パーフェクトなダウンコートが、フランス屈指のデザイナー、イヴリーヌ・ポノーより発表されました。<br>
+                        美しいロイヤルブルーに咲き誇るカメリアとシックな黒──2つの顔を楽しめる一枚二役のリバーシブルに、別格の温もりがうれしい高品質ビッグボールダウンを95％も使用したクチュール感覚の逸品＜ノワール エ カメリア＞。<br>
+                        体型をほっそり見せてくれるロング丈のＡラインとともに、新しい冬のお洒落を教えてくれる、優雅にして贅沢な一着です。
+                    </p>
+                    <img src="/image/goods/51035_03.jpg" alt="軽やかさはそのままに、ぬくもりをグレードアップ。ビッグボールダウン：ダウンとは水鳥の胸のあたりに生えているボール状の綿毛のことですが、ビッグボールダウンはその名の通り、ひとつひとつの綿毛の球が通常よりはるかに大きく、一本一本の毛（羽枝）が長いため、少量でもあたたかく、軽いのが特徴。ダウンジャケット特有のモコモコ感を抑え、すっきりとしたシルエットを可能にします。品質の目安は、羽毛の膨らみ方を数値で表す“フィルパワー”。数値が高いほど空気を多く含み、保温性が高まります。普及品で500程度、高級品で600以上とされますが、本作品で使用しているダウンは、実に720という高い数値。その差は歴然です。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        装うたびにお洒落な感動をはこぶ<br>優雅な大人のリバーシブル
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        視線を惹きつける満開のカメリアと、パリの洗練が薫りたつノワールとの競演。<br>
+                        どちらを表にしても印象的な華やぎに加え、袖を通した瞬間に驚くのは着ぶくれ感ゼロの美しいAライン。<br>
+                        少量でも保温性が高く、たくさん詰め込む必要がない究極の羽毛「ビッグボールダウン」を95％も使用し、片面の縫製をノンステッチで仕立てたスリムなデザインが、まるで空気をまとうように軽やかな着心地を実現しているのです。<br>
+                        さらに風合いと手触りにもこだわり、両面ともに上品な光沢感と滑らかさが魅力の「シルキータッチ生地」を採用。<br>
+                        程よい身幅はゆったりと動きやすく、ふんわり心地よい温かさをどんなシーンもお楽しみいただける、理想のリバーシブルコートが誕生しました。
+                    </p>
+                    <img src="/image/goods/51035_04.jpg" alt="華やぎのカメリア面と知的なノワール面。１着で2着分のお洒落が楽しめるリバーシブル／軽やか約800ぐらむ（Lサイズ）／冷えきった手をやさしく温めてくれるサイドポケットが両側についています。／上からも下からも開けることができる、うれしいダブルファスナー仕様。下に着る服に合わせて、ファスナー開きを美しいバランスに調節できます。／気になる腰回りを美しくカバーするAラインシルエット。着ぶくれ感を抑えているため、一際すっきりとしたラインをお楽しみいただけます。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        何ものにも代えがたいぬくもりとともに<br>冬の視線はあなたのもの…
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        重ね着が多くなる冬の装いを、すっきりと美しく、温かく。<br>
+                        背筋を伸ばして颯爽と歩く姿に羨望の視線が集まる＜ノワール エ カメリア＞あったかビッグボールダウンの軽やか高級リバーシブルコートはI・E・I社の特別企画商品です。<br>
+                        この好機にどうぞお申し込みください。
+                    </p>
+                    <img src="/image/goods/51035_05.jpg" alt="後ろ姿も、こんなにスリムでエレガント。ビッグボールダウンの美しい魔法" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">イヴリーヌ・ポノー</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">ルーブル美術学院卒。ニナリッチ、ジバンシィなどの著名ブランドでデザインを手がけ、注目を浴びる。その後独立し、パリでブティックを経営。女性らしい柔らかなラインを強調するデザインは、世界で多くの人の支持を得ている。</span>
+                            <img src="/image/goods/51035_06.jpg" alt="イヴリーヌ・ポノー近影" class="w-32 sm:w-36 h-auto object-contain shrink-0 mx-auto sm:mx-0">
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/51035_main_600x600.jpg"
+                            alt="ノワール エ カメリア　あったかビッグボールダウンの軽やか高級リバーシブルコート"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                ●材質：表・裏地＝ポリエステル100％　中綿＝ビッグボールダウン95％、フェザー5％　ファスナー＝亜鉛合金（YKK）<br>
+                                ●中国製
+                                <img src="/image/goods/51035_size.jpg" alt="サイズ表" loading="lazy" class="block w-full max-w-xs mt-2 mb-4">
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

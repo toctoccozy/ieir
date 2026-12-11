@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- パンくずナビ -->
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/50759_01.jpg" alt="前田青邨（まえだせいそん） 筆「みやまの四季」特装版" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        豊かに枝を伸ばし今を盛りと咲き誇る四季の花木。<br>
+                        めぐる季節に戯れる<ruby><rb>山雀</rb><rp>（</rp><rt>やまがら</rt><rp>）</rp></ruby>、<ruby><rb>雉子鳩</rb><rp>（</rp><rt>きじばと</rt><rp>）</rp></ruby>、<ruby><rb>栗鼠</rb><rp>（</rp><rt>りす</rt><rp>）</rp></ruby>…。<br>
+                        文化勲章受章に輝く近代日本画壇の巨匠、前田青邨画伯の生誕135周年を記念して復刻された青邨花鳥画の代表作。<br>
+                        <ruby><rb>天禀</rb><rp>（</rp><rt>てんぴん</rt><rp>）</rp></ruby>の感性を尽くし、一枚の絵に謳い上げた匂い立つばかりに瑞々しい春夏秋冬の情景を現代最高度の絵画複製技術により再現。<br>
+                        著作権者の正式認可のもとでおくる特別作品です。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/50759_main_600x600.jpg" alt="文化勲章受章　前田青邨 筆「みやまの四季」特装版" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■前田青邨画伯 生誕135周年特別企画</li>
+                        <li>■著作権者 前田家の正式認可のもとで復刻</li>
+                        <li>■現代最高水準の絵画複製技術と手刷り本金彩を駆使</li>
+                        <li>■高雅な金泥仕上げの高級木枠額装</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/50759_02.jpg" alt="馥郁たる四季の気韻をお部屋に漂わせます。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        仄かに霞む半円に枝を伸ばし、匂やかに花開く春夏秋冬の花木。<br>
+                        枝から幹へと遊ぶ小動物の愛らしい姿。<br>
+                        この一枚に、巡りくる四季のすべてを留めて──。<br>
+                        美術史に輝く数多の傑作を生み出し、文化勲章受章に輝く近代日本画壇の巨匠、前田青邨画伯。<br>
+                        明治・大正・昭和にわたり生み出されたその名画の中でも、青邨芸術の真髄がいかんなく発揮された花鳥画の代表作「みやまの四季」が、著作権者 前田家の正式認可のもと、現代最高度の絵画複製技術により鮮やかに甦りました。<br>
+                        日本画の新たな地平を拓いた前田青邨画伯の輝かしい生誕135周年に寄せておくる、特別な限定美術作品のご案内です。
+                    </p>
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        わが国を代表する日本画の巨匠、前田青邨
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        前田青邨画伯は、日本画の伝統を礎に西洋画の華麗な彩色美を吸収し、独自の清新な画風を築き上げた偉大な画家です。<br>
+                        幼いころより得意であった図画を「画業」と志し、時代の寵児であった梶田半古（かじたはんこ）に入門するため上京したのは16歳のころ。<br>
+                        当時門下生であった小林古径（こけい）、奥村土牛（とぎゅう）など気鋭の青年画家とともに切磋琢磨、秀でた感性を磨きます。<br>
+                        大正三年の日本美術院再興後は、小林古径、安田靫彦（ゆきひこ）とともに院展の三羽烏と呼ばれ、東洋・日本・西洋の古典を客観的に捉えた作風「新古典主義」の黄金期を築き上げました。<br>
+                        晩年には愛弟子の平山郁夫氏とともに、法隆寺金堂壁画再現事業総監修などの文化保護にも尽力。<br>
+                        また、香淳皇后（昭和天皇の皇后）の絵の指導役としても広く知られています。
+                    </p>
+                    <img src="/image/goods/50759_03.jpg" alt="春の山桜、夏の藤花、秋の楓、冬の椿" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        円熟期の代表的花鳥画を原画そのままに復刻
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        春は霞む姿もゆかしき山桜、夏は楚々と咲く藤花。<br>
+                        錦に色づく秋の楓に、凛と花開く冬の椿──。<br>
+                        天稟の筆も伸びやかに描かれたのは、「四季の盛りを一枚の絵に留める」という雄大な構想です。<br>
+                        太い幹から細い枝へと優美な曲線を描き、その生命を無限に広げるかのように咲き誇る四季の花木。<br>
+                        その豊かな曲線美とは好対照に、水平に列をなすシジュウカラの群れ。<br>
+                        枝や地面にはヤマガラやシマリスが季節の実りを喜び、今にも動き出しそうに可憐な姿を覗かせて…。<br>
+                        ここにご紹介する「みやまの四季」が制作されたのは青邨芸術が円熟期を迎える昭和三十二年。<br>
+                        鋭い写生と大和絵風の技法による独自の画風がさらなる声価を呼んだ画伯の作品のなかでも、文化勲章受章に浴した翌々年に完成した代表作です。<br>
+                        その濁りなき賦彩と細謹な運筆を、現代最高水準の絵画複製技術を尽くし原画のままに再現。<br>
+                        手刷り本金彩の背景も華麗に、馥郁たる四季の気韻をお部屋に漂わせます。
+                    </p>
+                    <img src="/image/goods/50759_04.jpg" alt="今を盛りと咲き誇る春夏秋冬の花木、動き出しそうに戯れる鳥や動物たち──。日本人の心を潤す四季のいとなみが、彩りも豊かに息づいています。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        愛好家垂涎の傑作を所蔵するまたとない好機
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        前田青邨画伯 生誕135周年特別企画「みやまの四季」は、500点限りの特装版として発行されます。<br>
+                        作品には真正に複製された美術品であることを証する著作権者 前田家による承認印と制作番号が記された証紙が付属します。<br>
+                        日本美術史に偉大なる足跡を残した前田青邨画伯の美の真髄をこの好機にお求めいただき、お手もとでご堪能ください。
+                    </p>
+                    <img src="/image/goods/50759_05.jpg" alt="作品には著作権者前田家による承認印と制作番号が記された証紙が付属します。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">彩美版®とは</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">画材の質感と豊かな色調を再現するために生み出された新時代の画期的な技法による複製画です。先端のデジタル加工処理技術と高精度なプリントにより、原画の持つ微妙なニュアンスや作家の筆使いといった絵の鼓動までもが表現されています。「彩美版®」は共同印刷株式会社の登録商標です。</span>
+                        </p>
+                    </div>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">前田青邨 略歴</h3>
+                        <p class="leading-relaxed p-2 text-sm">
+                            明治18年　岐阜県中津川村（現中津川市）に生まれる。<br>
+                            明治34年　上京し、尾崎紅葉の勧めで梶田半古の塾に入門。<br>
+                            明治35年　日本絵画協会・日本美術院連合絵画共進会に入選。師半古から「青邨」の雅号を貰う。<br>
+                            明治40年　紅児会に入り、安田靫彦らの俊英とともに研究を続ける。<br>
+                            大正3年　日本美術院同人に推挙される。<br>
+                            大正9年　延暦寺より「根本中堂落慶供養図」を依嘱される。<br>
+                            昭和5年　「洞窟の頼朝」（重要文化財）で第一回朝日文化賞受賞。<br>
+                            昭和12年　帝国芸術院会員となる。<br>
+                            昭和19年　帝室技芸員となる。<br>
+                            昭和26年　東京藝術大学主任教授に就任。翌年より平山郁夫が助手となる。<br>
+                            昭和30年　文化勲章受章。翌年、日本美術家連盟会長に就任。皇居石橋の間「石橋」を制作。<br>
+                            昭和32年　「みやまの四季」を制作。<br>
+                            昭和34年　香淳皇后の絵画の指導をはじめる。<br>
+                            昭和39年　日光二荒山神社宝物館壁画「山霊感應」を奉納する。<br>
+                            昭和41年　中津川市に前田青邨記念館が建設される。<br>
+                            昭和42年　法隆寺壁画再現模写を監修。<br>
+                            昭和45年　皇居石橋の間「紅牡丹」「白牡丹」を加筆・制作。<br>
+                            昭和48年　高松塚古墳壁画模写総監督を務める。<br>
+                            昭和49年　ローマ法王庁からの依頼で「細川ガラシャ夫人像」を完成。バチカン美術館に納める。<br>
+                            昭和52年　逝去
+                        </p>
+                        <img src="/image/goods/50759_06.jpg" alt="前田青邨 近影" loading="lazy" class="w-full max-w-sm mx-auto h-auto p-4">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/50759_main_600x600.jpg"
+                            alt="文化勲章受章　前田青邨 筆「みやまの四季」特装版"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                ●材質：本紙＝版画用紙に彩美版®＋シルクスクリーン手刷り本金彩　額装＝金泥仕上げ木製枠、金襴張りマット、前面アクリル板　吊り下げ紐付き<br>
+                                ●サイズ（約）：画寸＝35×60.6cm、額寸＝52.5×78×厚さ4.5cm<br>
+                                ●重さ（約）：3.4kg<br>
+                                ●日本製
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

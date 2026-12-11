@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- パンくずナビ -->
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/51374_01.jpg" alt="天皇皇后両陛下 英国御訪問記念 ─菊花と薔薇─ 絆の花束 純金コインとダイヤモンドの宝飾ペンダント 限定2024点" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        艶やかな純金.9999に咲き誇る日本と英国の国花、菊花と薔薇──。<br>
+                        天皇皇后両陛下の国賓としてのご訪英を記念して特別に発行された、貴重な純金コインのペンダント。<br>
+                        お互いに敬い、愛し、分かち合う…両国の深い絆を意味する6輪の花束に、ダイヤモンドが煌めくティアラが品格を添えて。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/51374_main_600x600.jpg" alt="天皇皇后両陛下 英国御訪問記念 絆の花束 純金コインとダイヤモンドの宝飾ペンダント" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■日英両国の国花の花束、菊花と薔薇の美しい浮き彫り（レリーフ）</li>
+                        <li>■最高品位.9999の純金コインペンダント</li>
+                        <li>■ティアラにダイヤモンドが煌めくバチカン</li>
+                        <li>■バチカン、フレーム、チェーンは贅沢な18金製</li>
+                        <li>■発行国の発行証明書が付属</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <div class="flex flex-col md:flex-row md:items-start gap-2">
+                        <img src="/image/goods/51374_02.jpg" alt="着用イメージ" loading="lazy" class="w-full max-w-[350px] mx-auto h-auto p-4">
+                        <img src="/image/goods/51374_03.jpg" alt="2つの表情が楽しめるリバーシブル。金貨のどちらの面をおもてにしても素敵です。" loading="lazy" class="w-full max-w-[350px] mx-auto h-auto p-4">
+                    </div>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        菊花と薔薇、6輪の国花が咲き誇る花束に、日英両国の深い絆を込めて…。<br>
+                        天皇皇后両陛下は2024年6月、チャールズ国王より国賓としてのご招待を受けて英国を御訪問。<br>
+                        約150年の長きにわたる皇室と英王室の深い交流に加えて、両陛下にとって英国は、おふたりの留学校であるオックスフォード大学のマートン校、ベリオール校など数多のゆかりがある地。<br>
+                        様々な行事が行われ、日英のさらなる親善が深められました。<br>
+                        私たち国民にとっても喜ばしいこのご訪英に寄せて、美しくも価値ある逸品をご案内いたします。<br>
+                        クック諸島政府から公式に発行される純度99.99％以上の本物の金貨を、ダイヤモンドが煌めくティアラのバチカンで飾ったエレガントな高級ペンダント ―菊花と薔薇―＜絆の花束＞。<br>
+                        清雅なジュエリーとして、また「身に着ける資産」として誇りを持ってお召しいただける、わずか2024点の限定版です。
+                    </p>
+                    <img src="/image/goods/51374_04.jpg" alt="皇室と英王室　麗しき交流の軌跡：150年にわたる皇室と英王室の交流は、1869年（明治2年）ヴィクトリア女王の息子・アルフレッド王子が初来日したことから始まります。なかでも有名なのは1953年（昭和28年）の上皇陛下（当時19歳）のご訪英。エリザベス女王の戴冠式を見守られた上皇陛下は2012年（平成24年）、女王即位60周年を祝う行事に参加なさるため上皇后さまとともにご訪英。一方、英王室からも皇太子時代のチャールズ国王が、天皇陛下の「即位礼正殿の儀」に参列されるため訪日されています。そして2023年（令和5年）、チャールズ国王の戴冠式には秋篠宮ご夫妻が参列されました。国賓として招かれたこのたびのご訪英で天皇皇后両陛下は、バッキンガム宮殿での歓迎行事に出席されるなど、世界から注目を集めています。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        貴重な限定版の記念金貨に、ダイヤモンドが煌めくティアラを添えて
+                    </h2>
+                    <div class="flex flex-col sm:items-start sm:flex-row">
+                        <img src="/image/goods/51374_05.jpg" alt="ティアラをかたどった18金のバチカンには天然ダイヤモンドが燦然と輝きます。" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                        <p class="text-start px-1 sm:p-3 leading-relaxed">
+                            確かな価値を有する純金.9999の貨面に刻まれた6輪の花束には、「お互いに敬い、愛し、分かち合う」というメッセージが込められています。<br>
+                            高度な技術により繊細なレリーフ（凹凸）で花開く菊花と薔薇が、両国の絆を表すリボンで固く結ばれました。<br>
+                            この貴重な金貨は穴を開けたり加工を施すことなく、そのままの状態で18金のフレームにセット。<br>
+                            さらにティアラを象ったエレガントなバチカンには揺るぎない美の象徴、ダイヤモンドが光を躍らせる贅沢さです。<br>
+                            表面には招聘した英王室、チャールズ国王の肖像が浮かび上がり、金貨の両面ともにおしゃれな印象でお召しいただけます。
+                        </p>
+                    </div>
+                    <img src="/image/goods/51374_06.jpg" alt="天皇皇后両陛下ご訪英記念の貴重な金貨をそのまま使用。純金プルーフコイン。品質：プルーフ、品位：.9999金、重さ：1/25オンス（約1.2グラム）、直径：約13.9ミリ、額面：10クックアイランド・ドル、発行：クック諸島政府、発行数：2024点、発行年：2024年。金貨の表面には元首チャールズ3世（英国国王）の肖像が刻まれています。正式な法定貨幣の証として発行証明書が付属します。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        天皇皇后両陛下 英国御訪問記念 ―菊花と薔薇―＜絆の花束＞純金コインとダイヤモンドの宝飾ペンダントは、由緒正しきロイヤルジュエリーとして代々受け継いでいただける特別奉祝作品です。<br>
+                        記念金貨の発行数が2024点と限られているため、ご用意できる数にも限りがございます。<br>
+                        確実にご入手いただくためにも、お早めにお申し込みください。
+                    </p>
+                    <img src="/image/goods/51374_07.jpg" alt="ペンダントはベルベット調のギフトケースに大切に収めてお届けします。贈り物にも最適です。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2 flex items-center gap-2">
+                            <img src="/image/goods/51374_08.jpg" alt="クック諸島　国章" class="max-h-8 max-w-[12rem] w-auto h-auto object-contain">
+                            <span>クック諸島</span>
+                        </h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">南太平洋にある15の島々で構成された自治国家で、総面積は約237平方キロメートル。1770年代にこの島々を発見した英国の探検家、キャプテン・ジェームズ・クックの名にちなみ、クック諸島と名づけられた。元首はイギリスのチャールズ3世。</span>
+                        </p>
+                    </div>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">プルーフコインとは…</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">国賓やVIPに贈る記念品として、各国が特殊な技法を駆使して発行する貨幣。模様を鮮明にするため、鏡のような光沢を背景に、極印（型）を2回以上打ちつけるなどして入念に製造される。発行数が少ないため、収集家の希求の的。</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/51374_main_600x600.jpg"
+                            alt="天皇皇后両陛下 英国御訪問記念 絆の花束 純金コインとダイヤモンドの宝飾ペンダント"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                ●材質：ペンダントトップ＝金貨（品位.9999）　フレーム、バチカン、チェーン＝18金、ダイヤモンド１石（約0.01ct）<br>
+                                ●サイズ（約）：ペンダントトップ＝縦20×横14.5mm（フレーム含む）　チェーン＝最長45cm（フリーアジャスター）<br>
+                                ●日本製
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

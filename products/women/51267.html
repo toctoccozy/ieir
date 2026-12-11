@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- パンくずナビ -->
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/51267_01.jpg" alt="一期一衣（いちごひとえ）　本場高級ベビーアルパカ使用　アンデスのぬくもり＜輝きのペイズリー＞五泉ニット絣糸（かすりいと）編み ゆったりロングジレ" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        アンデスの宝石と称される希少なベビーアルパカと12色に染め上げた絣糸が織りなすのはラメの輝きも見事な社交界の華、ペイズリー文様──。<br>
+                        鮮やかに浮かび上がる美しい色彩と、ふんわり優しい温もりが冬の貴女を抱擁するエレガントなロングジレ。<br>
+                        世界が称賛する「五泉ニット」の技と感性が光る逸品です。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/51267_main_600x600.jpg" alt="アンデスのぬくもり＜輝きのペイズリー＞五泉ニット絣糸編み ゆったりロングジレ" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■ペルー産ベビーアルパカを贅沢に使用</li>
+                        <li>■世界が称賛する熟練職人の技と感性 「本場・五泉ニット」</li>
+                        <li>■宝石さながらの華やぎを演出する絣糸編み</li>
+                        <li>■優れた保温性と抜群の耐久性</li>
+                        <li>■気になる部分をカバーするフレンチスリーブと絶妙な丈</li>
+                        <li>■ゆったり着こなせる16センチのサイドスリット入り</li>
+                        <li>■日本の匠を着る服「一期一衣（いちごひとえ）」のオリジナル</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/51267_02.jpg" alt="フロントボタンを開けてインナーを見せてもお洒落。後ろ身頃全面は贅沢なベビーアルパカ100％。寒さを感じやすい背中を極上の温もりで包みます。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        12色に染め分けた伝統の絣糸に煌めくラメを添えて<br>五泉ニットの粋を尽くした、特別なベビーアルパカ
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        アンデスの宝石と称される希少素材、アルパカ。<br>
+                        その全収穫量の中でわずか約10％しか採れない極細毛「ベビーアルパカ」に美しく浮かぶのは、ヨーロッパ社交界で羨望を集めたペイズリー文様。<br>
+                        極上の温もりと気品漂う華やぎが、冬のお出かけをいきいきと輝かせる逸品が高級ブランド「一期一衣」より発表されました。<br>
+                        ニットを知りつくした新潟県「五泉ニット」の熟練職人が、なんと12色に染め分けた絣糸をベビーアルパカとともに編み上げた＜アンデスのぬくもり 輝きのペイズリー＞。<br>
+                        羽織った瞬間に温かなエレガンスに包まれて、お洒落な重ね着を思いのままにお楽しみいただける軽快なフレンチスリーブのロングジレです。
+                    </p>
+                    <img src="/image/goods/51267_03.jpg" alt="熟練職人が編み上げるニットの最高峰　本場・五泉ニット：日本が誇るニットの本場、新潟県五泉市。類い稀な技と感性で編み・仕立てるこの地のニットは国内外の錚々たるブランドの作品にも採用され、その揺るぎないクオリティは世界的な信頼を得ています。本作品は上質な本場ベビーアルパカを惜しみなく用い、ラメの輝きを湛えるブルー糸を含めた12色にも染め分けた絣糸で高度なジャカード編みを表現。ラメが煌めく繊細なペイズリー文様がネイビー色のベビーアルパカを背景に鮮やかに浮かび上がります。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        ひとめで心奪われるモダンな華やぎ──<br>着る人の品格をランクアップする、ベビーアルパカと絣糸の出逢い
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        パープル、ヴァイオレット、オレンジ、ブルー、イエロー…※。<br>
+                        ラメの輝きが舞う12色の絣糸が描くのは、古の花模様や生命の樹を起源とし、遥かなるカシミールの地で美しく育まれた伝統文様「ペイズリー」。<br>
+                        19世紀にヨーロッパに伝えられ瞬く間に貴婦人たちを虜にしたモチーフが、瑞々しく花開くかのようにネイビー色のベビーアルパカに浮かび上がります。<br>
+                        ゆったり動きやすいフレンチスリーブの袖ぐりはどんな服にも重ねやすく、さらにスリムに見えるよう計算された巧みなロング丈が気になる腰回りをすっきりとカバー。<br>
+                        ベビーアルパカ×絣糸というこの上なくリッチな取り合わせとともに、五泉ニットならではのラグジュアリーな風合いが着る人の美を豊かに薫り立たせるのです。
+                    </p>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        ※パープル、ヴァイオレット、ブラウン、オレンジ、ブルー、サックスブルー、イエロー、カーキ、レンガ、マスタード、ブルーグリーン、グリーンの12色に染め分けた絣糸を使用しています。
+                    </p>
+                    <img src="/image/goods/51267_04.jpg" alt="ふんわり軽やか約285グラム／裾のシルエットを美しく見せるサイドスリット入り。心地よいゆったり感もポイント。／シャツやニットなど、どんなインナーに重ねてもゆったり。二の腕や肩のラインを美しく華奢に見せるフレンチスリーブ。／ネックや前立ての編地にも美しい絣糸のラインをあしらって。ディテールにも手を抜かないのがジャパンメイドの魅力。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        一枚あれば肌寒い日も安心の温かさ。<br>
+                        ＜アンデスのぬくもり 輝きのペイズリー＞五泉ニット絣糸編み　ゆったりロングジレは、I・E・I社の特別企画商品です。<br>
+                        この好機にどうぞご入手いただき、寒い季節ならではの贅沢な着こなしをお楽しみください。
+                    </p>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">収穫は2年に1回　しかも10％しか採れない<br>超希少なペルー産ベビーアルパカ</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">アンデス高原（海抜4,000～5,000メートル）に生息するラクダ科の動物アルパカ。1日の気温差が約30度にも達する過酷な自然環境から身を守るため、その体毛は限りなく細く、しなやかに進化を遂げ、保温性にも優れています。本作品はその中でもわずか約10％の収穫量である極細0.023ミリ以下のベビーアルパカを贅沢に使用した逸品です。<br>●体温調節が容易<br>繊維が細く空気を多く含むため着心地爽やかで、適度な保温性です。<br>●柔らかな感触<br>0.023ミリ以下の超極細の毛質なので、手触りが柔らかくなめらかです。<br>●軽い着心地<br>繊維自体に微細な空洞があるため、ウールに比べて軽量です。<br>●抜群の耐久性<br>繊維が細くしなやかなため、毛玉ができにくくウールより丈夫です。<br>●美しい質感<br>天然ならではの落ち着いた光沢に高級感が漂います。</span>
+                            <img src="/image/goods/51267_05.jpg" alt="アンデスのアルパカ" class="w-32 sm:w-36 h-auto object-contain shrink-0 mx-auto sm:mx-0">
+                        </p>
+                    </div>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2">一期一衣</h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <img src="/image/goods/51267_06.jpg" alt="ブランドタグ" class="w-32 sm:w-36 h-auto object-contain shrink-0 mx-auto sm:mx-0">
+                            <span class="flex-1">世界が絶賛する華やぎの「ジャパンメイド」<br>日本のモノづくりが培った高度な技術・和の伝統素材を、現代のスタイルで着こなす高級オリジナルブランド。日本の美意識に貫かれた新鮮なデザインと匠の技が、華のある存在感を演出します。素材選びから染め・織り・縫製にいたるまで、妥協を許さぬ信頼のジャパンクオリティでお届けします。メイド・イン・ジャパンへのこだわりの証「一期一衣」のブランドタグ。</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/51267_main_600x600.jpg"
+                            alt="アンデスのぬくもり＜輝きのペイズリー＞五泉ニット絣糸編み ゆったりロングジレ"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                ●材質：配色部分＝ペルー産ベビーアルパカ35％、アクリル49％、ポリエステル16％、無地部分＝ペルー産ベビーアルパカ100％<br>
+                                ●重さ（約）：285g<br>
+                                ●日本製<br>
+                                ※絣糸の特性上、色の出方が写真と異なる場合があります。
+                                <img src="/image/goods/51267_size.jpg" alt="サイズ表" loading="lazy" class="block w-full max-w-xs mt-2 mb-4">
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

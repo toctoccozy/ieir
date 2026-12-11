@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
+
+        <!-- パンくずナビ -->
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
+        </nav>
+
+        <!-- メインコンテンツ -->
+        <main class="pt-4 pb-2 px-1 mx-auto max-w-5xl">
+            <!-- 商品説明 -->
+            <section class="mx-auto max-w-3xl">
+                <!-- トップ画像 -->
+                <div class="p-3">
+                    <img src="/image/goods/51392_01.jpg" alt="最古の名門カッコウ時計工房、アントン・シュナイダー社創立175周年記念　森の音色と憩いの時間　オルゴールとからくり仕掛けのカッコウ時計／制作ドイツ アントン・シュナイダー社、認定シュヴァルツヴァルト時計協会" class="w-full mx-auto h-auto">
+                </div>
+                <!-- 商品紹介文 -->
+                <div class="p-3">
+                    <p class="text-start leading-relaxed font-bold">
+                        カッコウ時計発祥の地、ドイツで最古の歴史を誇る名門工房が輝かしき創立175周年によせて完全手作りで制作する伝統技の粋を込めた、豊かな時を紡ぐ美術品級の逸品。<br>
+                        美しい山小屋の小窓が開いてカッコウが時を告げれば木こりが奏でるアコーディオンのメロディに合わせて4組の男女が優雅に踊り、森の小鹿や野ウサギたちが集まるからくり仕掛け。<br>
+                        西洋菩提樹のぬくもりあふれる風合いと手彩色の彩りも見事に昔ながらの「ふいご」と、オルゴールのやさしい音色に癒されて…。<br>
+                        ドイツ本国でも手に入らない、わずか500点のみの特別限定版です。
+                    </p>
+                </div>
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
+                <div class="flex flex-col md:flex-row p-3">
+                    <img src="/image/goods/51392_main_600x600.jpg" alt="森の音色と憩いの時間　オルゴールとからくり仕掛けのカッコウ時計" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■最古の老舗工房アントン・シュナイダー社の創立175周年記念</li>
+                        <li>■本場ドイツ伝統の職人技による完全手作り</li>
+                        <li>■しあわせを告げるカッコウの時報</li>
+                        <li>■オルゴールに合わせて動き出す楽しいからくり仕掛け</li>
+                        <li>■西洋菩提樹のぬくもりあふれる風合い</li>
+                        <li>■時計本体には響きの良い天然スプルース材を使用</li>
+                        <li>■ドイツ本国でも手に入らない限定作品</li>
+                    </ul>
+                </div>
+
+                <!-- 商品詳細 -->
+                <div class="flex flex-col space-y-3 mt-6">
+                    <img src="/image/goods/51392_02.jpg" alt="楽しくも華やかな「時の芸術品」" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="w-full max-w-2xl mx-auto p-4">
+                        <iframe src="https://www.youtube.com/embed/CYHUZmG6s_I?si=31NNkyZm_eMOkqfC" class="w-full aspect-video" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        豊かな風合いも心なごむ西洋菩提樹の細工に、のどかなふいごとオルゴールの響き、そして精緻に作られたからくり仕掛け――。<br>
+                        時代も国境も超えて広く愛されているカッコウ時計。<br>
+                        その故郷は、ドイツ南西部のシュヴァルツヴァルトにあります。<br>
+                        人々が「黒い森地方」と呼ぶ美しくも豊かな森林に恵まれたこの地では「森の芸術家」と称される優秀な木工職人たちによって、手工芸の粋を極めた美術工芸品が作られてきました。<br>
+                        特に盛んであった木彫細工と時計づくりを融合させ、教会のパイプオルガンの原理から考案された「カッコウ時計」は世界中から希求され不動の人気を誇っています。<br>
+                        このたびシュヴァルツヴァルト時計協会の認定のもと、現存するドイツの工房で最古の歴史を誇るアントン・シュナイダー社が創立175周年を迎え、脈々と伝えられてきた伝統技の集大成ともいうべき特別作品を制作しました。<br>
+                        絵本から抜け出したかのような山小屋を舞台に、心あたたまる時が紡がれるオルゴールとからくり仕掛けのカッコウ時計＜森の音色と憩いの時間＞。<br>
+                        愛らしくも素朴な中世の雰囲気とともに、空間にやすらぎの気韻を広げる逸品のご案内です。
+                    </p>
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        昔ながらの「ふいご」と「オルゴール」の二重奏<br>やさしい音色とからくり仕掛けが彩る、特別な時間
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        一点一点、丹念に手づくりされたのは、メルヘンの世界を思わせる森の情景…。<br>
+                        黒い森地方ならではの切妻屋根に彫刻も見事な壁の意匠。<br>
+                        屋根裏部屋の小窓が開いてカッコウが時を告げれば、小屋の前に座る木こりが得意のアコーディオンを奏で、楽しい音色に誘われて小鹿や野ウサギ、小鳥たちが集まります。<br>
+                        時報に次いで動き始めた水車のコトコトと素朴な回転を合図に、民族衣装をまとった4組の男女がコテージでダンスを披露する巧みな「時間差のからくり仕掛け」は高度な職人技の証です。
+                    </p>
+                    <img src="/image/goods/51392_03.jpg" alt="西洋菩提樹を使用した伝統の手彫りと、手彩色によるあたたかな風合い。正時になると動き出す「音色」と「からくり仕掛け」。毎日の節目を、なごみと楽しさで飾ります。／屋根裏部屋の小窓から顔を出す愛らしいカッコウ。黄色いくちばしや羽の模様が愛らしい。／チロリアン風の衣装の鮮やかな色合いは、丁寧な手彩色だからこその美しさ。民族衣装を着た村の男女がオルゴールに合わせて踊ります。／椅子に座る木こりが時報に合わせて得意のアコーディオンを奏でます。蛇腹の繊細な作りも見事なアコーディオン。髭をたくわえた得意げな表情にも注目。／コトコトと音を立てて回る水車のそばに、小鹿や小鳥が集まって。小屋の横の水車がコトコトと回り、水車に合わせて小鹿が楽しげに前足を上げます。／山小屋の向かって右では、音楽に耳を傾ける愛らしい野ウサギが。／振り子は風合いあふれる西洋菩提樹。鉄製の錘は松ぼっくりをかたどった昔ながらのスタイルです。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        制作にあたり特に大切にされたのは、のどかな森のひとときに誘う牧歌的な演出。<br>
+                        オルガン同様に、内蔵の「ふいご」で小鳥がさえずる昔ながらのしくみと、本体に使用された天然スプルース材（マツ科の針葉樹）の音響効果が相まって、時報もオルゴールの音色も心地よくやわらか。<br>
+                        文字盤や針もすべて天然木で、振り子には木肌の美しい西洋菩提樹が使用されました。<br>
+                        ムーブメントは鎖を引いて松ぼっくり形の錘（おもり）を巻き上げる丈夫で精緻な機械式で、週に一度の巻き上げと時刻合わせも楽しみのひとつ。<br>
+                        暮らしに規則正しいリズムが生まれ、豊かな潤いに満たされることでしょう。
+                    </p>
+                    <img src="/image/goods/51392_04.jpg" alt="精巧な機械式ムーブメントを時計内部に格納。心地よいカッコウ音は昔ながらのふいごで風を送って鳴らす方式です。※消音機能付き" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
+                        本場ドイツでも手に入らない、特別な限定作品
+                    </h2>
+                    <p class="text-start px-1 sm:p-3 leading-relaxed">
+                        まさにヨーロッパ伝統の技術が息づく時の芸術品、名門アントン･シュナイダー社の創立175周年を飾る記念作品＜森の音色と憩いの時間＞オルゴールとからくり仕掛けのカッコウ時計は、制作数わずか500点の限定版。<br>
+                        昔かたぎの職人による手づくりのぬくもりと楽しいからくり仕掛けは、わが家で過ごす何気ないひとときを満ち足りた時間に変えてくれることでしょう。
+                    </p>
+                    <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
+                        <h3 class="font-bold p-2 flex items-center gap-2">
+                            <img src="/image/goods/50490_07.jpg" alt="シュナイダー社ロゴ" class="max-h-8 max-w-[12rem] w-auto h-auto object-contain">
+                            <span>アントン・シュナイダー社</span>
+                        </h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">1848年、カッコウ時計発祥の地であるドイツ南西部・黒い森地方のショーナックに創立。長い歴史によって培われた高度の技法を駆使して、高品質のカッコウ時計を手作りしている。現在6代目を迎えたシュナイダー社では、若い彫り師たちの育成も行われ、伝統の木工技術を大切に守り続けている。</span>
+                            <img src="/image/goods/50490_08.jpg" alt="シュナイダー社外観と作業風景" class="w-32 sm:w-36 h-auto object-contain shrink-0 mx-auto sm:mx-0">
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 価格・購入エリア -->
+            <section id="price_area" class="my-8 w-full mx-auto">
+                <!-- 商品画像以下 -->
+                <div class="flex flex-col md:flex-row">
+                    <!-- 商品画像 -->
+                    <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
+                        <!-- 拡大画像 -->
+                        <img src="/image/goods/51392_main_600x600.jpg"
+                            alt="森の音色と憩いの時間　オルゴールとからくり仕掛けのカッコウ時計"
+                            loading="lazy"
+                            class="w-full h-auto object-contain">
+                    </div>
+
+                    <!-- 価格・購入情報 -->
+                    <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
+                        <!-- 商品番号 -->
+                        <div class="mb-2 pl-2">
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                        </div>
+                        <!-- 商品名 -->
+                        <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
+                            {{ $goods->getLpGoodsName() }}
+                        </h3>
+
+                        <!-- 納期・お届け -->
+						@if ($goods->isNgCartMessage() || $goods->isOkCartMessage())
+							<!-- メッセージあり 受注NG or OK -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getMessage() !!}</p></div>
+						@else
+							<!-- メッセージなし 納期表示 -->
+							<div class="py-2"><p class="text-blue-700 font-bold text-lg">{!! $goods->getGoodsDeliveryText() !!}</p></div>
+						@endif
+
+                        <!-- 価格 -->
+                        <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
+                        </div>
+
+                        <!-- 仕様詳細 -->
+                        <div class="px-6 border-b border-gray-200 pb-3">
+                            <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
+                            <p class="leading-snug text-sm">
+                                ●材質：時計筐体＝天然スプルース（松の一種）、彫刻部･振り子＝西洋菩提樹、分銅（錘）＝鉄<br>
+                                ●サイズ（約）：時計本体＝幅32.5×奥行き21.5×高さ31cm、振り子＝長さ17×幅6.5×厚さ1.5cm、分銅＝各直径4.3×長さ17cm<br>
+                                ●総重量（約）：5.7kg<br>
+                                ●ムーブメント：分銅巻き上げ8日巻き･機械式<br>
+                                ●消音機能付き<br>
+                                ●ドイツ製、オルゴールはスイス･ジョバン（JOBIN）社製<br>
+                                <br>
+                                ♪オルゴールのメロディは「エーデルワイス」と「ハッピーワンダラー」の2曲で、1時間おきに交互に流れます（約10秒間）。音をスイッチで自由に止めることのできる消音機能付き。<br>
+                                ※作品は一点一点手づくりされるため、形状や色合い等が写真と多少異なる場合がございます。
+                            </p>
+
+                            <!-- 購入フォーム -->
+                            <!-- 紐づけコードなし カート -->
+                            <!-- 表示のみ 以外 -->
+                            @if ($goods->isDisplayOnly() === false && !$goods->isNgCartMessage())
+                                <form method="post" action="/cart" name="cartForm{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="item_no" value="{{ $goods->getItemNo() }}">
+                                <input type="hidden" name="medium_code" value="{{ $goods->getMediumCode() }}">
+                                <input type="hidden" name="amount1" value="1">
+                                <input type="hidden" name="ex_volume" value="{{ $goods->isVolume() }}">
+
+								<!-- イニシャルの指定あり -->
+                                @if ($goods->isInitial() && !$goods->isNgCartMessage())
+									<span class="atn">{!! $goods->getInitialTitle() !!}</span><br>
+									<input type="text" name="initial" value=""><br>
+								@endif
+
+                                <!-- サイズ・カラー選択 -->
+								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
+									@if ($goods->isColor())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5clr" class="m5clr{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5clr">
+                                                    <option value="">▼お選びください</option>
+                                                    @foreach ($goods->getColorArray() as $key => $color)
+                                                        <option value="{{ $color->m5clr }}">
+                                                            {{ $color->color_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isSize() || $goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+	    								<input type="hidden" name="m5clr" value="">
+		    						@endif
+			    					@if ($goods->isSize())
+                                        <div>
+                                            <span class="select">
+                                                <select name="m5siz" class="m5siz{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="m5siz">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor())
+                                                        @foreach ($goods->getSizeArray() as $size)
+                                                            <option value="{{ $size->m5siz }}">
+                                                                {{ $size->size_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                        @if ($goods->isType())
+                                            <br>
+                                        @endif
+                                    @else
+                                        <input type="hidden" name="m5siz" value="">
+                                    @endif
+                                    @if ($goods->isType())
+                                        <div>
+                                            <span class="select">
+                                                <select name="type_code" class="type_code{{ $goods->getItemNo() }} w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                                                    data-item_no="{{ $goods->getItemNo() }}" data-data_type="type_code">
+                                                    <option value="">▼お選びください</option>
+                                                    @if (!$goods->isColor() && !$goods->isSize())
+                                                        @foreach ($goods->getTypeArray() as $type)
+                                                            <option value="{{ $type->type_code }}">
+                                                                {{ $type->type_name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <input type="hidden" name="type_code" value="">
+                                    @endif
+                                    </div>
+                                @endif
+                                @if (!$goods->isNgCartMessage())
+                                    <div class="md:w-[70%] mx-auto mt-4">
+                                        <button type="button" data-item_no="{{ $goods->getItemNo() }}" class="add-cart w-full c-btn-amber-gradient py-4 px-6 rounded-lg flex items-center justify-between transition-all duration-200 shadow-md hover:shadow-lg">
+                                            <?xml version="1.0" encoding="utf-8"?>
+                                            <svg width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="pointer-events: none;">
+                                                <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                            <span class="flex-1 text-center text-lg font-bold" style="pointer-events: none;">カートに入れる</span>
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="pointer-events: none;">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
+    					        </form>
+                            @endif
+                            <div class="flex flex-col lg:flex-row lg:justify-between space-y-3 pt-3">
+                            <!-- お電話 -->
+                            <div class="flex flex-col items-center mt-2">
+                                <div class="text-sm md:text-base text-gray-600 tracking-tighter leading-none">お申込・お問い合わせ 6:00〜21:00</div>
+                                    <div class="flex items-center space-x-1 -mt-1">
+                                        <div class="w-5 h-5 md:w-8 md:h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                                            <svg class="w-3 h-3 md:w-5 md:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0120-247-417" class="text-2xl md:text-3xl text-gray-600 hover:opacity-80 duration-200">0120-247-417</a>
+                                    </div>
+                                </div>
+                                <!-- お問い合わせ -->
+                                <div class="text-center">
+                                    <a href="/inquiry/index?item_no={{ $goods->getItemNo() }}" class="text-iei-primary hover:text-iei-secondary underline transition-colors sm:text-base">この商品をメールで問い合わせ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- <div class="border-t border-gray-300 mb-4 xl:w-[80%] mx-auto"></div> -->
+        <!-- 案内セクション -->
+        <?php include public_path() . '/include/footer_guidance.html'; ?>
+
+        <!-- ページトップボタン -->
+        <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+            <a href="#" class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- フッターコンポーネント -->
+    <?php include public_path() . '/include/footer_new.html'; ?>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/product.js"></script>
+    <script src="{{ asset('/sys/js/goods.js') }}"></script>
+    <script src="{{ asset('/sys/js/common.js') }}"></script>
+</body>
+</html>

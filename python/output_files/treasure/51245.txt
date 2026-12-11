@@ -3,7 +3,7 @@
 <p id="genl_tit">I･E･I アートギャラリー</p>
 <h1>2024年 干支記念貨幣　瑞祥飛龍</h1>
 <div id="item-product">
-<p class="photo"><a href="/cgi-bin/image/index.cgi?image=51245503" target="_self"><img alt="2024年 干支記念貨幣　瑞祥飛龍" src="/image/goods/51245_main_600x600.jpg"/></a><br/>
+<p class="photo"><a href="/cgi-bin/image/index.cgi?image=51245504" target="_self"><img alt="2024年 干支記念貨幣　瑞祥飛龍" src="/image/goods/51245_main_600x600.jpg"/></a><br/>
 <span class="moresmall">クリックすると拡大画像がご覧になれます。</span></p>
 <dl>
 <dt>仕 様</dt>
@@ -32,7 +32,7 @@
 </dl>
 </div>
 <div class="cart_area">
-<h3>2024年 干支記念貨幣　瑞祥飛龍【金貨】　　　　　　　　　　</h3>
+<h3>2024年 干支記念貨幣　瑞祥飛龍【金貨】</h3>
 <div class="price_area">
                 
 
@@ -44,16 +44,16 @@
 
                         
                           
-                            月々 <span>19,800円（税込21,780円）×30回払い</span><br/>
+                            月々 <span>23,800円（税込26,180円）×30回払い</span><br/>
                           
                           
-                            一括価格 <span>499,800円（税込549,780円）</span><br/>
+                            一括価格 <span>599,800円（税込659,780円）</span><br/>
                           
                           
                             発送手数料 <span>700円（税込770円）</span><br/>
 </div>
 <form method="post" name="form_cart1">
-<input name="item_no" type="hidden" value="51245503"/>
+<input name="item_no" type="hidden" value="51245504"/>
 <input name="medium_code" type="hidden" value="245401"/>
 <input name="url" type="hidden" value="51245"/>
 <div class="select_area">
@@ -64,8 +64,8 @@
 </input></div>
 </form>
 <ul class="fav">
-<li><a href="javascript:inquiry('51245503');">この商品のお問い合わせ</a></li>
-<li><a href="javascript:favorite('51245503');">お気に入りに入れる</a></li>
+<li><a href="javascript:inquiry('51245504');">この商品のお問い合わせ</a></li>
+<li><a href="javascript:favorite('51245504');">お気に入りに入れる</a></li>
 </ul>
 </div>
 <div class="cart_area">

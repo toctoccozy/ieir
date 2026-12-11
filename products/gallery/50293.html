@@ -10,13 +10,13 @@
 
         <!-- パンくずナビ -->
         <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
-            <a href="/{{ $goods->getShowFlagName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">{{ $goods->getShowFlagJpName() }}</a>
-            @if ($goods->getIeiCategory()->isNotEmpty())
-                <span class="mx-2">｜</span>
-                <a href="/collection/{{ $goods->getIeiCategory()->first()->getIeiCategoryName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
-                    {{ $goods->getIeiCategory()->first()->getIeiCategoryJpName() }}
-                </a>
-            @endif
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
+                    <span class="mx-2">｜</span>
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
+                    </a>
+                @endif
         </nav>
 
         <!-- メインコンテンツ -->
@@ -148,7 +148,7 @@
                                 <div class="px-6 pb-3 md:w-[60%]">
                                     <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
                                     <p class="leading-snug text-sm">
-                                        @if ($connect_goods->getItemNo() == '50293501')
+                                        @if (str_contains($connect_goods->getLpGoodsName(), '軸'))
                                         ●材質：本紙＝絹本　天地＝綿紬パー　中廻し＝小市松地に菱花紋平安緞子　一文字・風帯＝金襴市松華紋　軸先＝新牙<br>
                                         ●サイズ（約）：画寸＝46.5×52cm　軸寸＝138×68cm（軸先寸＝73.5cm）<br>
                                         ●重さ（約）：550g<br>
@@ -157,7 +157,7 @@
                                         ●日本製<br>
                                         <br>
                                         ※肉筆画のため一点一点色合いなどが異なる場合があります。
-                                        @elseif ($connect_goods->getItemNo() == '50293502')
+                                        @elseif (str_contains($connect_goods->getLpGoodsName(), '額'))
                                         ●材質：本紙＝絹本　額＝木製金箔仕上げ　銀襴張りマット　前面アクリル板<br>
                                         ●サイズ（約）：画寸＝45×53cm　額寸＝64×73.5×厚さ2.8cm<br>
                                         ●重さ（約）：3.6kg<br>
@@ -184,6 +184,7 @@
 
                                         <!-- サイズ・カラー選択 -->
                                         @if ($connect_goods->isCosize() && !$connect_goods->isNgCartMessage())
+                                            <div class="mt-4">
                                             @if ($connect_goods->isColor())
                                                 <div>
                                                     <span class="select">
@@ -245,6 +246,7 @@
                                             @else
                                                 <input type="hidden" name="type_code" value="">
                                             @endif
+                                            </div>
                                         @endif
 
                                         <!-- カートにいれるボタン -->

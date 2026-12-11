@@ -1,43 +1,20 @@
 <!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $goods->getTitleTag() }}</title>
-    <meta name="description" content="{{ $goods->getSeoDescription() }}">
-    <meta name="keywords" content="{{ $goods->getSeoKeywords() }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="format-detection" content="telephone=no">
-
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="og:url" content="{{ config('app.url') . '/' . $goods->getM1prgc() }}" />
-	<meta property="og:title" content="{{ $goods->getTitleTag() }}" />
-	<meta property="og:image" content="" />
-	<meta property="og:description" content="{{ $goods->getTwDescription() }}" />
-	<meta property="og:site_name" content="{{ $goods->isPremico() ? 'PREMICO(プレミコ) オンラインショップ' : 'I・E・Iオンラインショップ' }}" />
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/customization.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
 </head>
 
 <body class="bg-white">
     <div class="min-h-screen mx-auto">
-    <?php include public_path() . '/include/header_new.html'; ?>
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
 
         <!-- パンくずナビ -->
-        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-6xl mt-4">
-            <a href="/{{ $goods->getShowFlagName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">{{ $goods->getShowFlagJpName() }}</a>
-                @if ($goods->getIeiCategory()->isNotEmpty())
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
                     <span class="mx-2">｜</span>
-                    <a href="/collection/{{ $goods->getIeiCategory()->first()->getIeiCategoryName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
-                        {{ $goods->getIeiCategory()->first()->getIeiCategoryJpName() }}
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
                     </a>
                 @endif
         </nav>
@@ -48,82 +25,75 @@
             <section class="mx-auto max-w-3xl">
                 <!-- トップ画像 -->
                 <div class="p-3">
-                    <img src="/image/goods/51355_01.jpg" alt="上皇上皇后両陛下御成婚65周年記念 特別奉祝大型カラー金貨" class="w-full mx-auto h-auto">
+                    <img src="/image/goods/51400_01.jpg" alt="パラオ共和国政府発行「天空のペガサス金貨」純金コインの宝飾ペンダント" class="w-full mx-auto h-auto">
                 </div>
                 <!-- 商品紹介文 -->
                 <div class="p-3">
                     <p class="text-start leading-relaxed font-bold">
-                        手に手を携え、私たち国民を希望の光で照らし続けて65年──。<br>
-                        <br>
-                        上皇上皇后両陛下の輝かしき「ブルースターサファイヤ婚※」をお祝いして<br>
-                        特別に限定発行される、美しくも典雅な大型金貨。<br>
-                        典雅に艶めく純金（.9999）に浮かぶのは、<br>
-                        満開の桜花を愛で、睦まじく寄り添う長寿の瑞鳥、双鶴。<br>
-                        めでたくも鮮やかな旭日に、瑞々しくも雅な常盤松。<br>
-                        花吹雪舞う御成婚パレードの情景が、眺めるたびによみがえる逸品です。
+                        ギリシャ神話の美しき翼を持つ天空のペガサス。<br>
+                        幸せをはこぶ高貴なその姿が映された最高品位の法定貨幣を胸元に。<br>
+                        バチカンは三日月と星をモチーフにしたエレガントなデザイン。<br>
+                        星の中央で煌めくダイヤモンドが永遠の美しさをもたらす希少な純金コインペンダントです。
                     </p>
-                    <p class="text-xs mt-2">※ブルースターサファイヤ婚：硬く傷つきにくく「夫婦和合」の意味がある宝石、ブルースターサファイヤにちなみ、65年もの長い歳月を夫婦で乗り越えいつまでも仲睦まじい関係がつづけられることを願う記念の祝い。</p>
                 </div>
                 <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
                 <div class="flex flex-col md:flex-row p-3">
-                    <img src="/image/goods/51355_main_600x600.jpg" alt="上皇上皇后両陛下御成婚65周年記念 特別奉祝大型カラー金貨" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <img src="/image/goods/51400_main_600x600.jpg" alt="天空のペガサス金貨　純金コインの宝飾ペンダント" class="w-full md:w-[50%] mx-auto h-auto p-4">
                     <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
-                        <li>■上皇上皇后両陛下の御成婚65周年を祝う美しくも華麗な意匠</li>
-                        <li>■最高品位の純金（.9999）で鋳造</li>
-                        <li>■完全未使用のプルーフ品質</li>
-                        <li>■丹頂鶴に桜、松、旭日を最新技術によるレリーフ（凹凸）とフルカラーで彩り豊かに表現</li>
-                        <li>■発行証明書付き</li>
-                        <li>■格調高い桐製の特製ケースに収めてお届け</li>
+                        <li>■パラオ共和国政府が発行する真正な法定金貨を使用</li>
+                        <li>■最高品位.9999の純金製</li>
+                        <li>■三日月と星のモチーフにダイヤモンドが煌めく18金製のバチカンとフレーム</li>
+                        <li>■裏表2つの表情が楽しめるリバーシブルタイプ</li>
+                        <li>■チェーンはSV925に純金仕上げ</li>
+                        <li>■発行国の発行証明書が付属</li>
                     </ul>
                 </div>
 
                 <!-- 商品詳細 -->
                 <div class="flex flex-col space-y-3 mt-6">
-                    <img src="/image/goods/51355_02.jpg" alt="上皇上皇后両陛下の慶びの記念碑たる歴史的な大型金貨を大切にご愛蔵いただけるよう、格調高い桐製の展示ケースに収めてお届けします" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <div class="flex flex-col md:flex-row md:items-start gap-2">
+                        <img src="/image/goods/51400_02.jpg" alt="純金とダイヤモンド、２つの輝きが胸元にラグジュアリーな華やぎを添えて…" loading="lazy" class="w-full max-w-[350px] mx-auto h-auto p-4">
+                        <img src="/image/goods/51400_03.jpg" alt="２つの表情が楽しめるリバーシブル。金貨のどちらをおもてにしても素敵です。" loading="lazy" class="w-full max-w-[350px] mx-auto h-auto p-4">
+                    </div>
                     <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        昭和34年4月10日。<br>
-                        二重橋から東宮仮御所へと向かうお馬車の列を、国旗をはためかせる53万人の観客と満開の桜が祝福した華麗なる御成婚パレード。<br>
-                        わが国の歴史に鮮やかに刻まれた、輝かしきあの日より65年──。<br>
-                        昭和、平成、そして令和と睦まじく寄り添い、手に手を携えて歩まれてきた上皇上皇后両陛下は2024年、記念すべきブルースターサファイヤ婚をお迎えになられました。<br>
-                        この輝かしき皇室のご慶事を奉祝して、美術品級の法定貨幣が限定発行される運びとなりました。<br>
-                        皇室と深い交流で知られる英国・チャールズ三世を国王に戴くクック諸島政府が、両陛下の65年の歩みに賛辞を込めて発行する華麗にして価値ある大型金貨のご案内です。
+                        ギリシャ神話に語られる翼を持つ馬、ペガサス。<br>
+                        神々の使者として天空を飛翔することから自由を象徴し、幸福をはこぶと信じられています。<br>
+                        そんな気高いペガサスが浮かび上がる特別な金貨が、胸元を華やかに彩るコインペンダントになりました。<br>
+                        あでやかな純金と神々しいペガサス、三日月と星のラッキーシンボルが幸せの訪れを予感させる宝飾ペンダント＜天空のペガサス金貨＞のご案内です。
                     </p>
+                    <img src="/image/goods/51400_04.jpg" alt="天空を駆ける馬 ペガサス：ギリシャ神話に登場する伝説上の生物で、背中に大きな鳥の翼を持つ空飛ぶ馬。コリントスの英雄、ベレロフォンを乗せて怪物退治に力を貸し活躍した。天に昇りペガサス座になったとされる。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
-                        睦まじき瑞鶴が愛でる満開の桜<br>
-                        上皇上皇后両陛下の歩みを永劫に語り継ぐ
+                        かつてないよろこびと自信をもたらす純金の輝き。幸せをはこぶペガサスをどんな時も身に着けて
                     </h2>
-                    <div class="flex flex-col sm:flex-row">
-                        <img src="/image/goods/51355_03.jpg" alt="精緻なレリーフ" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
+                    <div class="flex flex-col sm:items-start sm:flex-row">
+                        <img src="/image/goods/51400_05.jpg" alt="バチカンできらめくダイヤモンド" loading="lazy" class="mx-auto max-w-[10rem] p-3 sm:m-3 object-contain">
                         <p class="text-start px-1 sm:p-3 leading-relaxed">
-                            両陛下の幾久しいご健勝とご長寿を願う、黄金の記念碑…。<br>
-                            このたび発行されるのは、最高品位の純金（.9999）に精妙なレリーフ（凹凸）と最新のカラー技術を尽くした直径五センチもの大型金貨。<br>
-                            鏡のように艶やかな貨面の中央には、長寿の瑞鳥、丹頂鶴が青々と葉を茂らせる生命力の象徴、常盤松にとまって寄り添います。<br>
-                            睦まじく満開の桜を愛でるその姿は、上皇上皇后両陛下を想わせるかのように気高くも柔和。<br>
-                            背景には昇る旭日に吉祥のヱ霞がたなびき、随所にわたって御成婚65周年にふさわしい慶祝の意が込められました。<br>
-                            手のひらにとり眺めれば、桜舞うあの御成婚の日がいつまでも変わらぬ純金の美とともに目前に浮かび上がって。<br>
-                            さらにコインの表面には、皇室と深い交流で知られる英国国王・チャールズ三世の肖像、額面、発行年が刻印されました。
+                            パラオ共和国政府より公式に発行された純度99.99%以上の本物の金貨に浮かび上がるのは、三日月と星が輝く夜空。<br>
+                            豊かな光で満ちた空にペガサスが翼を広げ、天高く自由に駆けていく──そんな幻想的で美しい情景が、高度な鋳造技術と精緻な凹凸（レリーフ）で立体的に表現されました。<br>
+                            金貨は穴を開けるなどの加工を施すことなく、そのままの状態でフレームにセット。<br>
+                            バチカンには、古来より願いを叶える力があるとされる神秘的な三日月と、希望を意味する星のモチーフをデザインしています。<br>
+                            さらに、永遠の美を象徴するダイヤモンドが煌めきを添え、美しさをいっそう引き立ててくれることでしょう。
                         </p>
                     </div>
-                    <img src="/image/goods/51355_04.jpg" alt="品位.9999金、完全未使用　プルーフ品質、直径約50ミリ 1/2オンス（約15.5グラム）、額面100クックアイランド・ドル、発行限定500点" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
-                    <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
-                        金貨の美しさをいっそう際立たせる<br>
-                        格調高い桐製の特製ケースに収めてお届け
-                    </h2>
+                    <img src="/image/goods/51400_06.jpg" alt="純金のプルーフコインを贅沢にそのまま使用／品質：プルーフ、品位：.9999金、重さ：1/25オンス（約1.2グラム）、直径：約13.92ミリ、額面：1パラオ・ドル、発行：パラオ共和国、発行年：2024年　発行数：限定2024点／本物の法定貨幣の証として発行証明書が付属します。／＊コイン表側にはパラオ共和国の盾形紋章が描かれています。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        ＜上皇上皇后御成婚65周年記念　特別奉祝カラー金貨＞は完全未使用の価値あるプルーフ品質で、紛れもない法定貨幣の証となる発行国の発行証明書を添えてお届けいたします。<br>
-                        さらに金貨の意匠をいっそう際立て末長く大切にご所蔵いただけるよう、桜色の意匠も晴れやかな桐製の特製ケースに収めてお届けいたしますので、ご鑑賞の喜びもいっそう高まることでしょう。<br>
-                        発行数が極めて少なく、お求めの機会も限られておりますので、確実にご入手いただくためにもお早めにお求めください。
+                        ＜天空のペガサス金貨＞純金コインの宝飾ペンダントは、2024点のみ発行される貴重な法定貨幣を用いたジュエリー。<br>
+                        正真正銘の法定貨幣であることを証する、コインの発行証明書を添えてお届けいたします。<br>
+                        「身に着ける資産」として確かな価値を有し、末永い幸せを願うお守りのようにもお楽しみいただける品格ある逸品を、ぜひこの好機にお申し込みください。
                     </p>
-                    <img src="/image/goods/51355_05.jpg" alt="上皇上皇后両陛下の歩み" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <img src="/image/goods/51400_07.jpg" alt="ペンダントはギフトケースに収めてお届けします。贈り物にも最適です。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
-                        <h3 class="font-bold p-2 flex items-center"><img src="/image/goods/51355_06.jpg" alt="クック諸島　国章" class="w-10 h-auto mr-2">クック諸島</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
-                            <span class="flex-1">南太平洋にある15の島々で構成された自治国家で、総面積は約237平方キロメートル。1770年代にこの島々を発見した英国の探検家、キャプテン・ジェームズ・クックの名にちなみ、クック諸島と名づけられた。元首はイギリスのチャールズ3世。</span>
+                        <h3 class="font-bold p-2 flex items-center gap-2">
+                            <img src="/image/goods/51400_08.jpg" alt="パラオ共和国　国旗" class="max-h-8 max-w-[12rem] w-auto h-auto object-contain">
+                            <span>パラオ共和国　Republic of Palau</span>
+                        </h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">太平洋中部、ミクロネシア西端に点在する島々からなる共和国。陸地面積は約488平方キロメートル。首都はマルキョク。1994年に独立。政治形態は大統領制。主要産業は観光業で、日本からの観光客も多い。</span>
                         </p>
                     </div>
                     <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
                         <h3 class="font-bold p-2">プルーフコインとは…</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
                             <span class="flex-1">国賓やVIPに贈る記念品として、各国が特殊な技法を駆使して発行する貨幣。模様を鮮明にするため、極印（型）を2回以上打ちつけるなどして入念に製造される。発行数が少ないため、収集家の希求の的。</span>
                         </p>
                     </div>
@@ -137,8 +107,8 @@
                     <!-- 商品画像 -->
                     <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
                         <!-- 拡大画像 -->
-                        <img src="/image/goods/51355_main_600x600.jpg"
-                            alt="商品詳細画像"
+                        <img src="/image/goods/51400_main_600x600.jpg"
+                            alt="天空のペガサス金貨　純金コインの宝飾ペンダント"
                             loading="lazy"
                             class="w-full h-auto object-contain">
                     </div>
@@ -147,11 +117,11 @@
                     <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
                         <!-- 商品番号 -->
                         <div class="mb-2 pl-2">
-                            <span class=" text-gray-900 tracking-wide no-underline">商品番号：{{ $goods->getItemNo() }}</span>
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
                         </div>
                         <!-- 商品名 -->
                         <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
-                            {{ $goods->getGoodsName() }}
+                            {{ $goods->getLpGoodsName() }}
                         </h3>
 
                         <!-- 納期・お届け -->
@@ -165,28 +135,18 @@
 
                         <!-- 価格 -->
                         <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
-                            <p class="text-lg">{!! $goods->getSoroM1shsg_0_text() !!}</p>
-                            <p class="">{!! $goods->getSoroM1shsg_1_text() !!}</p>
-                            <p class="ml-4">{!! $goods->getSoroM1tsry_text() !!}</p>
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
                         </div>
 
                         <!-- 仕様詳細 -->
                         <div class="px-6 border-b border-gray-200 pb-3">
                             <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
                             <p class="leading-snug text-sm">
-                                【金貨 仕様】<br>
-                                ●品位：.9999金<br>
-                                ●直径：約50mm<br>
-                                ●重さ：1/2オンス（約15.5グラム）<br>
-                                ●発行数：500点<br>
-                                ●額面：100ドル（クックアイランド・ドル）<br>
-                                ●品質：プルーフ品質<br>
-                                ●発行：クック諸島政府<br>
+                                ●材質：ペンダントトップ＝金貨（品位.9999）　フレーム・バチカン＝18金、ダイヤモンド1石（約0.01ct）　チェーン＝24金仕上げスターリング・シルバー（925銀）<br>
+                                ●サイズ（約）：ペンダントトップ＝縦25×横14.5×厚さ4.1mm（フレーム含む）　チェーン＝最長45cm（フリーアジャスター）<br>
                                 ●鋳造：マイヤーズ造幣所（ドイツ）<br>
-                                <br>
-                                【ケース 仕様】<br>
-                                ●材質：桐、ポリエステル、ポリウレタン<br>
-                                ●サイズ（約）：縦12×横12×厚さ4cm<br>
                                 ●日本製
                             </p>
 
@@ -208,6 +168,7 @@
 
                                 <!-- サイズ・カラー選択 -->
 								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
 									@if ($goods->isColor())
                                         <div>
                                             <span class="select">
@@ -225,7 +186,7 @@
                                         @if ($goods->isSize() || $goods->isType())
                                             <br>
                                         @endif
-    								@else
+                                    @else
 	    								<input type="hidden" name="m5clr" value="">
 		    						@endif
 			    					@if ($goods->isSize())
@@ -269,6 +230,7 @@
                                     @else
                                         <input type="hidden" name="type_code" value="">
                                     @endif
+                                    </div>
                                 @endif
                                 @if (!$goods->isNgCartMessage())
                                     <div class="md:w-[70%] mx-auto mt-4">

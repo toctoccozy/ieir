@@ -1,42 +1,20 @@
 <!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $goods->getTitleTag() }}</title>
-    <meta name="description" content="{{ $goods->getSeoDescription() }}">
-    <meta name="keywords" content="{{ $goods->getSeoKeywords() }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="format-detection" content="telephone=no">
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="og:url" content="{{ config('app.url') . '/' . $goods->getM1prgc() }}" />
-	<meta property="og:title" content="{{ $goods->getTitleTag() }}" />
-	<meta property="og:image" content="" />
-	<meta property="og:description" content="{{ $goods->getTwDescription() }}" />
-	<meta property="og:site_name" content="{{ $goods->isPremico() ? 'PREMICO(プレミコ) オンラインショップ' : 'I・E・Iオンラインショップ' }}" />
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/customization.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+    @include('iei.includes.head_component_goods', ['goods' => $goods])
 </head>
 
 <body class="bg-white">
     <div class="min-h-screen mx-auto">
-    <?php include public_path() . '/include/header_new.html'; ?>
+    @include('iei.components.header_by_show_flag', ['goods' => $goods])
 
         <!-- パンくずナビ -->
-        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-6xl mt-4">
-            <a href="/{{ $goods->getShowFlagName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">{{ $goods->getShowFlagJpName() }}</a>
-                @if ($goods->getIeiCategory()->isNotEmpty())
+        <nav class="bread-clumbs text-sm sm:text-base text-gray-600 mx-auto pl-3 leading-snug tracking-tighter max-w-5xl">
+            <a href="/collection" class="text-blue-800 hover:text-blue-400 transition-colors">コレクション</a>
+                @if ($goods->getCollectionCategoryUrl())
                     <span class="mx-2">｜</span>
-                    <a href="/collection/{{ $goods->getIeiCategory()->first()->getIeiCategoryName() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
-                        {{ $goods->getIeiCategory()->first()->getIeiCategoryJpName() }}
+                    <a href="{{ $goods->getCollectionCategoryUrl() }}" class="text-blue-800 hover:text-blue-400 transition-colors">
+                        {{ $goods->getCollectionCategoryName() }}
                     </a>
                 @endif
         </nav>
@@ -47,64 +25,59 @@
             <section class="mx-auto max-w-3xl">
                 <!-- トップ画像 -->
                 <div class="p-3">
-                    <img src="/image/goods/51495_01.jpg" alt="ギ・ラロッシュ　ノワール エレガンス　優雅なタックですっきりきれいなセレモニーワンピース" class="w-full mx-auto h-auto">
+                    <img src="/image/goods/51077_01.jpg" alt="一期一衣（いちごひとえ）本場 神戸シューズ 散策の達人 デニム仕上げの高級ゴートレザー4E紳士靴" class="w-full mx-auto h-auto">
                 </div>
                 <!-- 商品紹介文 -->
                 <div class="p-3">
                     <p class="text-start leading-relaxed font-bold">
-                        パリのエレガンスが薫るこだわりのディテールと<br>
-                        フォーマルシーンに求められる品格。<br>
-                        サイドからバックにあしらわれたタックが揺れて<br>
-                        凛と美しい佇まいを演出します。<br>
-                        <br>
-                        動きやすく締め付け感の少ない、ゆったりとした着心地なのに<br>
-                        スリムに見えるシルエットもうれしい仕上がり。<br>
-                        名門「ギ・ラロッシュ」がおくる洗練のブラックフォーマルです。
+                        正統派トラッドもジーンズも粋にこなせる一足──メイド・イン神戸のプライドをかけて本場 神戸シューズが匠の技とセンスを注ぎ込んだ贅沢なゴートレザーのメンズシューズ。<br>
+                        軽くて強靭な<ruby><rb>山羊革</rb><rp>（</rp><rt>ゴートレザー</rt><rp>）</rp></ruby>をブルーデニムに見立て「一期一衣」のイニシャルを大胆にデザイン。<br>
+                        超軽量ASWソールの採用で、スニーカーを超える履き心地を実感。
                     </p>
                 </div>
-                <!-- B:商品メイン画像＆箇条書き(main_600x600画像がない場合) -->
+                <!-- A:商品メイン画像＆箇条書き(main_600x600画像がある場合) -->
                 <div class="flex flex-col md:flex-row p-3">
-                    <ul class="border-l-4 pl-2 c-border-collection-gradient text-start w-full md:p-3 leading-relaxed">
-                        <li>■フランスの名門ブランド「ギ・ラロッシュ」のオリジナル</li>
-                        <li>■品格のある漆黒の上質生地を使用</li>
-                        <li>■ストレッチが効いてシワになりにくい素材</li>
-                        <li>■ご家庭で洗濯可能</li>
+                    <img src="/image/goods/51077_main_600x600.jpg" alt="神戸シューズ　散策の達人　ゴートレザー4E紳士靴" class="w-full md:w-[50%] mx-auto h-auto p-4">
+                    <ul class="text-start w-full md:w-[50%] md:p-3 leading-relaxed">
+                        <li>■柔軟にして軽量強靭なゴートレザーにデニム仕上げ</li>
+                        <li>■本場 神戸シューズの職人魂が息づく自信の逸品</li>
+                        <li>■日本の匠と出会う「一期一衣」のオリジナル</li>
+                        <li>■信頼の純国産</li>
                     </ul>
                 </div>
 
                 <!-- 商品詳細 -->
                 <div class="flex flex-col space-y-3 mt-6">
-                    <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        正統派のスタイルに、奥ゆかしくも優雅なタック使い——フランスを代表する高級ブランド「ギ・ラロッシュ」から、あらたまった席にふさわしい品格と着心地の良さを両立したブラックフォーマルが誕生しました。<br>
-                        揺れるドレープがどこから見ても美しく、体のラインが出にくいシルエットがうれしい仕上がり。<br>
-                        礼節を伝える奥深い漆黒の色合いで、慶弔どちらのシーンでも自信をもってお召しいただけるセレモニーワンピースです。
-                    </p>
-                    <img src="/image/goods/51495_02.jpg" alt="軽やかに揺れるタックがエレガント。すっきり見えてらくらく着こなせるブラックフォーマル" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <img src="/image/goods/51077_02.jpg" alt="気分上々、足どり軽快─空の青を履きこなすデニム感覚のレザーシューズ。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <h2 class="text-white rounded-md font-bold text-lg c-bg-collection-gradient text-center sm:p-3 py-2 mx-1">
-                        ゆとりのある着心地と動きやすさで<br>
-                        長時間の式典でも楽に美しく
+                        贅沢な<ruby><rb>山羊革</rb><rp>（</rp><rt>ゴートレザー</rt><rp>）</rp></ruby>を、あえてブルージーンズのテイストで<br>凝ったデニム仕上げのヌバックに、神戸生まれのセンスが光る
                     </h2>
                     <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        素材には、シワになりにくく、しなやかな風合いの高品質な生地を使用。<br>
-                        フェミニンなAラインが気になる腰回りを自然にカバーするだけでなく、一日中着用しても疲れにくい、ゆったり楽な着心地を実現しています。<br>
-                        窮屈さや服のシワにとらわれることなく、穏やかに想いに寄り添うための心づくしです。<br>
-                        さらに、サイドからバックにかけてあしらわれたタックもポイント。<br>
-                        縦のラインを強調することで、すっきりとしたスタイルに見せてくれます。<br>
-                        袖口のスリットなど細部のディテールにも、真のエレガンスを追求するギ・ラロッシュならではのこだわりが込められました。
+                        青空のように爽やかな気分で、いつもの散歩道へ、あるいは見知らぬ街へ―。<br>
+                        歩く歓びを存分に味わうなら、まず靴を見直すのが近道です。<br>
+                        日本の匠と出会う高級ブランド「一期一衣」がここにご用意したのは、靴づくりの本場 神戸シューズの比類ない職人技とセンスが随所に光る軽快・アクティブなメンズシューズ、その名も＜散策の達人＞。<br>
+                        高級レザーの代名詞、ゴートレザーをあえてデニム調に仕上げた心憎いデザインと、弾むように軽い履き心地を、歩くたびに実感する逸品です。
                     </p>
-                    <img src="/image/goods/51495_03.jpg" alt="念珠やブレスレットが持ちやすく、手首が華奢に見えるスリット入りの袖口。スリムに見えて優雅な印象のサイドのタック使い。Aラインのシルエットで体型カバーも。脱ぎ着しやすく動きやすい、程よく伸縮性のある生地を使用。シワになりにくいので畳んで持ち運ぶ際も安心。すっきりした見た目に見える後ろファスナー。繊細なタックと豊かなドレープで後ろ姿も美しく。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <img src="/image/goods/51077_03.jpg" alt="一歩一歩が劇的に変わる、スニーカーを超えた快適設計。／デニム仕上げのゴートレザー：起毛感のあるヌバック加工と特殊な仕上げで、あえてデニムのような色と風合いに。／日本の匠と出会う一期一衣のシンボル：紺碧のラインは「ICHIGO HITOE 一期一衣」のイニシャルIhのデザイン。匠マークが浮かび上がります。／指先を圧迫せず履き心地ゆったり。疲れ知らずの４E仕様。／靴ひもはグーンと伸びるストレッチ。着脱のしやすさにこだわりました。／足を優しく包み込み、しなやかで屈曲性の高いステッチダウン製法。／急な雨にも安心の撥水加工。／超軽量ASWソール：空気のように軽い軽量ソールに低反発ウレタンを組み合わせた、歩きやすい三層構造。／外側と内側の溝の深さを変え、滑りにくさを高めた靴底。／衝撃吸収ミッドソールはふかふかの低反発クッション。" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <p class="text-start px-1 sm:p-3 leading-relaxed">
-                        ギ・ラロッシュ＜ノワール エレガンス＞優雅なタックですっきりきれいなセレモニーワンピースは、ご家庭でお洗濯ができるウォッシャブルでお手入れもしやすく、いつでも清潔にお召しいただけます。<br>
-                        いざという時の一着として、ぜひこの機会にお申し込みください。
+                        神戸シューズは、明治の産業革命をルーツに、戦後大きく発展した神戸の一大ブランド。<br>
+                        伝統の職人技と最先端の技術が融合した高品質の靴で、全国シェアの８割を占めています。<br>
+                        ご覧のシューズは、軽くて丈夫なゴートレザー（山羊革）を、あえてデニム調のヌバックに仕上げ、紺碧の力強いラインをあしらった粋なデザイン。<br>
+                        履き心地の良さは絶品で、三層構造の超軽量ASWソールや靴下感覚が心地よいステッチダウン製法など、メイド・イン神戸のこだわりが随所に貫かれた理想の一足が誕生しました。<br>
+                        空気のように軽いフィット感と疲れを軽減するこだわりの快適設計、上質の山羊革を贅沢に使用したオールレザー、そして神戸生まれの洒落たデザイン──デニム仕上げの高級ゴートレザー4E紳士靴＜散策の達人＞は、「一期一衣」がおくる神戸シューズの特別企画商品です。<br>
+                        ぜひ今すぐお求めになり、自由でアクティブな街歩きへ颯爽とお出かけください。
                     </p>
-                    <img src="/image/goods/51495_04.jpg" alt="お手持ちの服とのコーディネートで特別なお出かけにも。季節を問わず幅広いシーンで活躍します" loading="lazy" class="w-full max-w-lg mx-auto h-auto p-4">
+                    <img src="/image/goods/51077_04.jpg" alt="“とことん快適”を実現した10大ポイント：①丈夫で柔らかい高級ゴートレザーにデニム仕上げ、②靴下のようにフィットするステッチダウン製法、③感触やわらかトリコットウレタンの内装、④疲れにくい低反発クッション内蔵の超軽量ASWソール、⑤脱ぎ履き簡単でピタッとフィットするストレッチ靴ひも、⑥足運びをサポートする屈曲性の高い特殊ソール、⑦靴の中を爽やかに保つ抗菌防臭加工、⑧汚れにくく突然の雨にも安心の撥水加工、⑨つま先をしめつけない幅広4E設計、⑩超軽量 約235グラム" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
+                    <img src="/image/goods/51077_05.jpg" alt="日本が誇るメイド・イン神戸のシューズを、粋な紳士にお届けします／私共エルフシューズの靴は、革作りから縫製、仕上げまで自社工場にて、履く人を思い浮かべて制作しています。職人は、甲部分、靴底部分、最後の仕上げなどパーツごとに分かれており、一足の中にそれぞれの熟練技が活かされているのも、神戸シューズの特徴です。本作品は、歩きやすさと履き心地にこだわり、木型から仕上げまで10の工程を経た、私共の自信作です。まるで空気を履いているかのように─。神戸シューズならではの心地よい履き心地とともに、洒落た外出をお楽しみいただけましたら、これに勝る幸せはありません。／神戸　エルフシューズ　古江貴宏" loading="lazy" class="w-full max-w-2xl mx-auto h-auto p-4">
                     <div class="p-3 m-1 border c-border-collection-gradient border-1 rounded-md">
-                        <h3 class="font-bold p-2">ギ・ラロッシュ</h3>
-                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row">
-                            <span class="flex-1">1957年、ギ・ラロッシュによって創設されたフランスを代表する高級ブランド。コレクションにデビューすると同時に、瞬く間に上流階級の人々の絶大なる支持を獲得。「唯一無二でありながら典型的たるべし」という創業者のブランド哲学のもと、世界のモードをリードしつづけ、高級プレタポルテやブランドフレグランスなどの先駆けとなる。1985年と89年にデ・ドール賞を受賞、また87年には、文化勲章にあたるレジオン・ドヌール勲章が贈られる。"知的で上質な真のエレガンス"で世界中の人々を魅了している。</span>
+                        <h3 class="font-bold p-2 flex items-center gap-2">
+                            <img src="/image/goods/51077_06.jpg" alt="一期一衣ロゴ" class="max-h-8 max-w-[12rem] w-auto h-auto object-contain">
+                            <span>日本の匠と出会うメンズブランド</span>
+                        </h3>
+                        <p class="leading-relaxed flex p-2 flex-col sm:flex-row sm:items-start gap-3">
+                            <span class="flex-1">世界に誇る日本の職人気質に貫かれた和の伝統素材を用い、現代のスタイルにマッチした新鮮なデザインでおくる高級オリジナルメンズブランド。日本のモノづくりの伝統が息づくこだわりの素材、洗練のスタイルとの出会いをご提供いたします。</span>
                         </p>
                     </div>
-                    <img src="/image/goods/51495_size.jpg" alt="サイズ表" loading="lazy" class="w-full max-w-md mx-auto h-auto p-4">
                 </div>
             </section>
 
@@ -115,8 +88,8 @@
                     <!-- 商品画像 -->
                     <div class="flex justify-center p-12 sm:px-32 md:p-4 md:w-[40%] md:items-start">
                         <!-- 拡大画像 -->
-                        <img src="/image/goods/51495_01.jpg"
-                            alt="商品詳細画像"
+                        <img src="/image/goods/51077_main_600x600.jpg"
+                            alt="神戸シューズ　散策の達人　ゴートレザー4E紳士靴"
                             loading="lazy"
                             class="w-full h-auto object-contain">
                     </div>
@@ -125,11 +98,11 @@
                     <div class="p-4 md:w-[60%] md:p-2 md:ml-8">
                         <!-- 商品番号 -->
                         <div class="mb-2 pl-2">
-                            <span class="text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
+                            <span class=" text-gray-900 tracking-wide">商品番号：{{ $goods->getItemNo() }}</span>
                         </div>
                         <!-- 商品名 -->
                         <h3 class="border-l-8 border-gray-800 pl-2 text-xl font-bold text-gray-800 mb-4 md:mb-1 tracking-tighter">
-                            {{ $goods->getGoodsName() }}
+                            {{ $goods->getLpGoodsName() }}
                         </h3>
 
                         <!-- 納期・お届け -->
@@ -143,18 +116,19 @@
 
                         <!-- 価格 -->
                         <div class="space-y-2 md:space-y-1 mb-6 text-gray-600">
-                            <p class="text-lg">{!! $goods->getSoroM1shsg_0_text() !!}</p>
-                            <p class="">{!! $goods->getSoroM1shsg_1_text() !!}</p>
-                            <p class="ml-4">{!! $goods->getSoroM1tsry_text() !!}</p>
+                            <p class="text-lg">{!! $goods->getSoroM1shsg0Text() !!}</p>
+                            <p class="">{!! $goods->getSoroM1shsg1Text() !!}</p>
+                            <p class="ml-4">{!! $goods->getSoroM1tsryText() !!}</p>
                         </div>
 
                         <!-- 仕様詳細 -->
                         <div class="px-6 border-b border-gray-200 pb-3">
                             <h4 class="font-bold text-gray-800 mb-3">仕　様</h4>
                             <p class="leading-snug text-sm">
-                                ●材質：表地＝ポリエステル93％、ポリウレタン7％　裏地＝ポリエステル100％<br>
-                                ●袖スリット（約）：6cm<br>
-                                ●中国製
+                                ●材質：アッパー＝山羊革にデニム調仕上げ　中敷き＝合成皮革　内部＝EVA（軟質）、トリコットウレタン　底材＝インジェクションパイロン材（樹脂）　靴ひも＝ポリエステル、ゴム<br>
+                                ●重さ（約）：235g（25.5cm・片足）<br>
+                                ●サイズ（約）：24.0～27.5cm（0.5cm刻み）　ワイズ：4E<br>
+                                ●日本製
                             </p>
 
                             <!-- 購入フォーム -->
@@ -175,6 +149,7 @@
 
                                 <!-- サイズ・カラー選択 -->
 								@if ($goods->isCosize() && !$goods->isNgCartMessage())
+                                    <div class="mt-4">
 									@if ($goods->isColor())
                                         <div>
                                             <span class="select">
@@ -192,7 +167,7 @@
                                         @if ($goods->isSize() || $goods->isType())
                                             <br>
                                         @endif
-    								@else
+                                    @else
 	    								<input type="hidden" name="m5clr" value="">
 		    						@endif
 			    					@if ($goods->isSize())
@@ -236,6 +211,7 @@
                                     @else
                                         <input type="hidden" name="type_code" value="">
                                     @endif
+                                    </div>
                                 @endif
                                 @if (!$goods->isNgCartMessage())
                                     <div class="md:w-[70%] mx-auto mt-4">

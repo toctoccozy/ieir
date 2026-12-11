@@ -51,22 +51,6 @@
 <p class="select">
 <select class="top_select" disabled="disabled" id="lv2" name="m5siz">
 <option selected="selected" value="0">▼お選びください。</option>
-<option class="pBLU" value="BLU-215">２１．５ｃｍ</option>
-<option class="pBLU" value="BLU-220">２２．０ｃｍ</option>
-<option class="pBLU" value="BLU-225">２２．５ｃｍ</option>
-<option class="pBLU" value="BLU-230">２３．０ｃｍ</option>
-<option class="pBLU" value="BLU-235">２３．５ｃｍ</option>
-<option class="pBLU" value="BLU-240">２４．０ｃｍ</option>
-<option class="pBLU" value="BLU-245">２４．５ｃｍ</option>
-<option class="pBLU" value="BLU-250">２５．０ｃｍ</option>
-<option class="pWHT" value="WHT-215">２１．５ｃｍ</option>
-<option class="pWHT" value="WHT-220">２２．０ｃｍ</option>
-<option class="pWHT" value="WHT-225">２２．５ｃｍ</option>
-<option class="pWHT" value="WHT-230">２３．０ｃｍ</option>
-<option class="pWHT" value="WHT-235">２３．５ｃｍ</option>
-<option class="pWHT" value="WHT-240">２４．０ｃｍ</option>
-<option class="pWHT" value="WHT-245">２４．５ｃｍ</option>
-<option class="pWHT" value="WHT-250">２５．０ｃｍ</option>
 <option class="pLVN" value="LVN-215">２１．５ｃｍ</option>
 <option class="pLVN" value="LVN-220">２２．０ｃｍ</option>
 <option class="pLVN" value="LVN-225">２２．５ｃｍ</option>
@@ -83,6 +67,22 @@
 <option class="pBLK" value="BLK-240">２４．０ｃｍ</option>
 <option class="pBLK" value="BLK-245">２４．５ｃｍ</option>
 <option class="pBLK" value="BLK-250">２５．０ｃｍ</option>
+<option class="pWHT" value="WHT-215">２１．５ｃｍ</option>
+<option class="pWHT" value="WHT-220">２２．０ｃｍ</option>
+<option class="pWHT" value="WHT-225">２２．５ｃｍ</option>
+<option class="pWHT" value="WHT-230">２３．０ｃｍ</option>
+<option class="pWHT" value="WHT-235">２３．５ｃｍ</option>
+<option class="pWHT" value="WHT-240">２４．０ｃｍ</option>
+<option class="pWHT" value="WHT-245">２４．５ｃｍ</option>
+<option class="pWHT" value="WHT-250">２５．０ｃｍ</option>
+<option class="pBLU" value="BLU-215">２１．５ｃｍ</option>
+<option class="pBLU" value="BLU-220">２２．０ｃｍ</option>
+<option class="pBLU" value="BLU-225">２２．５ｃｍ</option>
+<option class="pBLU" value="BLU-230">２３．０ｃｍ</option>
+<option class="pBLU" value="BLU-235">２３．５ｃｍ</option>
+<option class="pBLU" value="BLU-240">２４．０ｃｍ</option>
+<option class="pBLU" value="BLU-245">２４．５ｃｍ</option>
+<option class="pBLU" value="BLU-250">２５．０ｃｍ</option>
 <option class="pBRZ" value="BRZ-215">２１．５ｃｍ</option>
 <option class="pBRZ" value="BRZ-220">２２．０ｃｍ</option>
 <option class="pBRZ" value="BRZ-225">２２．５ｃｍ</option>
