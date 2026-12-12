@@ -118,20 +118,20 @@
 }
 
 
-
 /* コレクション設定 */
 .c-bg-collection { /* コレクション以下の詳細ボタン */
-  background: linear-gradient(to right, #f15438, #eb6d57);
+  background: linear-gradient(to right, #b5233e, #ee4060);
 }
 .c-border-collection { /* コレクション以下の商品の囲み */
- border-color : #f15438;
+ border-color : #b5233e;
 }
-.c-bg-collection-gradient { /*詳細ページのh2など */
- background: linear-gradient(135deg, #561408 0%, #a15244 50%, #561408 100%);
+.c-bg-collection-gradient {
+ background: linear-gradient(135deg, #b5233e 0%, #b5233e 50%, #b5233e 100%);
 }
-.c-border-collection-gradient { /*詳細ページ内の囲み */
- border-color: #561408;
-}
+/* .c-border-collection-gradient {
+ border-color: #b5233e;
+} */
+
 
 /* アクションボタン */
 /* カード内の主要ボタン（ご注文はこちらから・商品を見る） */

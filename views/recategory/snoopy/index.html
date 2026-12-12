@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スヌーピー｜インペリアル・エンタープライズ株式会社 I･E･I</title>
+    <meta name="description" content="xxxxxxxx">
+    <meta name="keywords" content="xxxxxxxx">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/customization.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+
+</head>
+
+<body class="bg-white">
+    <div class="min-h-screen mx-auto">
+
+        <!--#include virtual="/include/header_snoopy.html" -->
+
+        <div class="main-content">
+            <main class="py-8 px-1 mx-auto max-w-5xl">
+                <section>
+                    <h2 class="mb-6 flex items-center overflow-hidden px-4">
+                        <div class="flex flex-col md:flex-row md:items-center flex-shrink-0">
+                            <span
+                                class="text-4xl py-2 font-bold text-gray-800 c-font-family-title md:text-5xl whitespace-nowrap">SNOOPY</span>
+                            <span class="text-xs c-text-xxs font-normal text-gray-600 ml-4 md:ml-3">スヌーピー グッズ一覧</span>
+                        </div>
+                        <!-- 装飾ライン -->
+                        <div class="flex flex-1 items-center ml-4 min-w-0">
+                            <svg class="flex-1 h-1.5 min-w-0" viewBox="0 0 300 6" preserveAspectRatio="none">
+                                <!-- 濃いライン（台形） -->
+                                <polygon points="4,0 104,0 100,6 0,6" fill="#a680a8" />
+                                <!-- 中間ライン（台形） -->
+                                <polygon points="104,0 204,0 200,6 100,6" fill="#a680a8" fill-opacity="0.5" />
+                                <!-- 薄いライン（台形） -->
+                                <polygon points="204,0 300,0 296,6 200,6" fill="#a680a8" fill-opacity="0.25" />
+                            </svg>
+                        </div>
+                    </h2>
+                    <div
+                        class="relative bg-white flex items-center justify-center my-5 mx-3 md:mx-10 border rounded-lg border-gray-300">
+                        <div class="absolute -top-1.5 left-4 z-10">
+                            <svg width="72" height="12" viewBox="0 0 72 12">
+                                <polygon points="6,0 18,0 12,12 0,12" fill="#2C5282" />
+                                <polygon points="26,0 38,0 32,12 20,12" fill="#2C5282" />
+                                <polygon points="46,0 58,0 52,12 40,12" fill="#2C5282" />
+                            </svg>
+                        </div>
+                        <div class="mt-1 ml-2 flex-col items-center p-1 md:px-8">
+                            <img class="h-auto w-16 max-w-48" src="/img/parts/logo/logo_iei.jpg" alt="I･E･I">
+                        </div>
+                        <p class="text-base text-gray-700 leading-tight p-4">
+                            ピーナッツの物語から飛び出したような、遊び心あふれるデザイン。<br>靴やバッグ、財布をはじめとした雑貨まで、大人の毎日を彩るオフィシャルライセンス商品を揃えました。
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 商品リストエリア -->
+                <section class="px-2 sm:px-4">
+
+                    <ul class="space-y-4">
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/51645_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピー しあわせきらめく江戸切子グラス" class="w-full h-auto mx-auto"
+                                        fetchpriority="high">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピー しあわせきらめく江戸切子グラス
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            「ピーナッツ」コミックに初めて登場した頃のスヌーピーが愛らしい琥珀色のグラスと、ダイヤモンドの意匠とともに各年代のスヌーピーが勢ぞろいした若草色のグラス。<br>匠の技が息づく日本の伝統工芸「江戸切子」のグラスで輝かしきアニバーサリーをお祝い！澄んだ煌めきによろこびと幸せを映します。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/51645"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/51642_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピー ベビーアルパカの陽だまりポンチョ" class="w-full h-auto mx-auto"
+                                        fetchpriority="high">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピー ベビーアルパカの陽だまりポンチョ
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            軽やかであたたかく、感動するほどにやさしい肌触りとベビーアルパカ100%の贅沢さスヌーピーのデザインとともにほっとするぬくもりに包まれて——。<br>ゆったり広がる裾回りに気持ちも華やぎ腰まで覆う丈感で、さりげない体型カバーも叶うポンチョです。<br>大切な方への贈り物にも最適です
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/51642"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/51512_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピー しあわせのダイヤモンド・ジュビリー 公式カラー記念金貨・銀貨" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピー しあわせのダイヤモンド・ジュビリー 公式カラー記念金貨・銀貨
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            この歴史的なアニバーサリーをお祝いして、「ピーナッツ」コミック誕生からの75年間が鮮やかによみがえる、金貨と銀貨が誕生しました。<br>金貨は1951年6月のコミックを背景に、初登場時のスヌーピーが鮮やかに浮かび、銀貨はダイヤモンドのレリーフとともに、各年代のスヌーピーが一堂に勢ぞろい。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/51512"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/51504_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="ヴィンテージ・スヌーピー 金貨宝飾コインペンダント" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            ヴィンテージ・スヌーピー 金貨宝飾コインペンダント
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            「ピーナッツ」コミック誕生75周年を記念して、初期のスヌーピーの姿を貴重な純金にうつした正真正銘の記念金貨が、宝飾コインペンダントになりました。<br>頭にのせたお花のモチーフが18金のバチカンまで伸びて咲くユーモアあふれるデザインに、ダイヤモンドが輝きを添えて…。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/51504"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/51369_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピー 思いやりポシェット 通院もらくらく高級ラム革製ショルダー" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピー 思いやりポシェット 通院もらくらく高級ラム革製ショルダー
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            軽やかに持てる、優雅な大人のポシェットに通院もらくらくの「気くばり」をちりばめて――。<br>上質なラム革に丹念な型押しで浮かぶのはほのぼの気分になれる、スヌーピーとウッドストックのデザイン。<br>華やかな赤の内装にもスヌーピーのイラストがいっぱい。<br>いつまでも元気に、いきいきとした毎日を応援します。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/51369"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/51254_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピー ハッピークローバー 足がよろこぶ らくらくシューズ" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピー ハッピークローバー 足がよろこぶ らくらくシューズ
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            一度履いたら、他の靴には戻れない――。<br>一歩一歩が弾む、軽やかな気持ちよさに誘われてしあわせを探しに出かけたくなる、スヌーピーの4Eシューズ。<br>お洒落なネイビーのヌバックレザーにリッチな金色のクローバー。<br>内側には四つ葉のクローバーを抱きしめる、スヌーピーたちの姿が描かれて。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/51254"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/51193_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピー しあわせの花唐草　浅草文庫® 高級牛革製長財布" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピー しあわせの花唐草　浅草文庫® 高級牛革製長財布
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            日本の伝統が息づく革工芸「浅草文庫」にほのぼのかわいいスヌーピーとウッドストックが登場♪繁栄の象徴「梅」に開運招福の「桜」、長寿を願う「菊」…。<br>熟練職人が10色13版を重ねて咲かせた吉祥花。<br>ふっくら優しい手触りの型押しも心なごむ、リッチな長財布です。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/51193"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/51173_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="くしゅくしゅスヌーピー あったか4Eレザーブーツ" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            くしゅくしゅスヌーピー あったか4Eレザーブーツ
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            つま先をしめつけない4E仕様のレザーブーツが登場。<br>くしゅくしゅとしたカジュアルなシルエットにしあわせのクローバーの飾りボタンがキラリ。<br>シックな大人のデザインにも、さりげなくスヌーピーの姿がちりばめられて…吸湿発熱素材使用であたたかく冬のお出かけを心地よく変える一足です。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/51173"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/51119_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピー しあわせのぬくもり チベット産高級ヤク100％のニットチュニック＆スヌード" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピー しあわせのぬくもり チベット産高級ヤク100％のニットチュニック＆スヌード
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            スヌーピーがそっと寄り添っているみたい…カシミヤを超える希少素材「ヤク」の毛だけで贅沢に編み上げたあったかニットチュニック。<br>身も心も至福のぬくもりで包むゆったりAラインに愛らしいスヌーピーのシルエットがポイント。<br>幸運のクローバーが浮かぶふわふわスヌードとセットで冬のあったかコーデが簡単に決まります。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/51119"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/51105_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピー しあわせのサンセットビーチ　ダイヤモンド入り きらきらグラデーションウオッチ" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピー しあわせのサンセットビーチ　ダイヤモンド入り きらきらグラデーションウオッチ
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            見つめるたびに心ときめく、ハッピーな時間。<br>海辺でバカンスを楽しむスヌーピーを夕陽の輝きが包み込むようなプレミアムな大人のウオッチ。<br>海のブルー、夕空のオレンジ、砂浜のホワイト…光彩も鮮やかな輝きのグラデーションがお手元を美しく演出。<br>3時と9時の位置には、天然ダイヤモンドが煌めいて――。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/51105"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/51101_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピー しあわせのデニムブルーサンダル" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピー しあわせのデニムブルーサンダル
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            デニムのようにさりげなく、お洒落にスヌーピーと軽やかに歩く、涼やかな美脚サンダルが登場。<br>ヌバックレザーが足を包み込むように優しくフィット。<br>しめつけないゆとりの4E仕立てパンチングのあしあとをくりぬいた楽しいデザイン。<br>日本の熟練職人によるこだわりのハンドメイドです。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/51101"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/50928_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="REALLY GOOD DAY! スヌーピーデザインスニーカー" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            REALLY GOOD DAY! スヌーピーデザインスニーカー
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            いつもマイペースで、とことん前向き。<br>そんなスヌーピーの楽しいつぶやきが浮かび上がるシックな大人顔の本革スニーカー。<br>やさしく足になじんで、ふんわり弾む軽い履き心地。<br>一日中らくらく、疲れ知らず。<br>日本の熟練職人によるこだわりのハンドメイドです。<br>履くたびに、うれしいことがありそうな幸せスニーカーです。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/50928"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/50776_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピー ハッピーウォーキング　レザースニーカー" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピー ハッピーウォーキング　レザースニーカー
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            吸い付くようにやわらかで、弾むように軽い履き心地。<br>大好きなスヌーピーが小粋なレザースニーカーに登場。<br>つま先をしめつけないゆとりの幅広4E仕様でスヌーピーのかわいい横顔をくりぬいた楽しいデザイン。<br>日本の熟練職人によるこだわりのハンドメイドです。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/50776"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/50765_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピーハッピー・コミックウォレット" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピーハッピー・コミックウォレット
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            ほのぼの楽しく、ちょっぴりシニカル♪原作「ピーナッツ」の名シーンをうつしたお財布が登場♪ナチュラルで滑らかなヌメ革のうえで繰り広げられるスヌーピーとチャーリー・ブラウンの会話にときめいて…。<br>見るほどに心がなごみ、使うほどに愛着が深まる自然派志向の二つ折り財布です。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/50765"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="overflow-hidden duration-200 border c-border-snoopy rounded-md p-4">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-[40%] max-w-sm h-auto mx-auto p-4">
+                                    <!-- LPの価格の横の画像 -->
+                                    <img src="/image/goods/50748_main_600x600.jpg"
+                                        onerror="this.onerror=null; this.src='/img/no_image.png';"
+                                        alt="スヌーピー クールストライプ 西陣織シルクジャカードのおでかけトート" class="w-full h-auto mx-auto">
+                                </div>
+                                <div class="md:w-[60%] p-2">
+                                    <dl>
+                                        <dt class="text-lg font-bold text-gray-800 mb-3 md:mt-3 md:text-xl">
+                                            スヌーピー クールストライプ 西陣織シルクジャカードのおでかけトート
+                                        </dt>
+                                        <dd class="text-gray-600 leading-relaxed">
+                                            黒のピンストライプに大人の遊び心をプラス…いろんな帽子でおしゃれしたスヌーピーが西陣織シルクジャカードのトートバッグに登場♪革のベルトとボルドーの挿し色が効いたクールなルックスでA4サイズにも対応。<br>美しく染められた色糸を用いて、高度な技法で文様を織り上げていく京都の伝統工芸「西陣織」。
+                                        </dd>
+                                    </dl>
+                                    <div class="flex justify-center mt-3 md:mt-6">
+                                        <a href="/50748"
+                                            class="inline-block c-bg-snoopy hover:opacity-50 text-lg sm:text-xl text-white px-12 py-2 rounded-full transition-colors duration-200 font-medium">
+                                            詳細はこちら
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </main>
+
+            <!-- ページトップボタン -->
+            <div id="pagetop" class="fixed bottom-6 right-6 z-50 hidden">
+                <a href="#"
+                    class="c-bg-second hover:bg-opacity-80 rounded-full p-3 shadow-lg transition-all duration-200 transform  hover:scale-110 text-white font-bold text-lg w-12 h-12 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- フッターコンポーネント -->
+        <!--#include virtual="/include/footer_new.html" -->
+
+        <!-- JavaScript -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="/js/product.js"></script>
+        <script src="/js/common.js"></script>
+</body>
+
+</html>

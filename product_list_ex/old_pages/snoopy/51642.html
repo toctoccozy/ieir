@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>スヌーピー ベビーアルパカの陽だまりポンチョ | I･E･Iオリジナルショップ</title>
+<meta name="description" content="スヌーピーを愛する大人のためのオリジナルスヌーピーグッズ「ピーナッツコレクション」。ジュエリー、腕時計、お飾りなど他では手に入らないスヌーピーグッズが満載。通信販売のインペリアル・エンタープライズ（株）が運営。" />
+<meta name="keywords" content="スヌーピー,snoopy,グッズ,ジュエリー,腕時計,ウォッチ,バッグ,財布" />
+
+<link href="/snoopy/css/import_snoopy02.css?0723" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<script type="text/javascript" src="/snoopy/js/rollover.js"></script>
+<script type="text/javascript" src="/snoopy/js/snoopy_common.js"></script>
+
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+<script src="/premico/js/smoothscroll.js"></script>
+
+<script src="/common/js/jquery-3.3.1.min.js"></script>
+<script src="/common/js/jquery.tgHierSelectV2.js"></script>
+<script language="javascript1.2" type="text/javascript">
+      <!--
+      // 画像変換
+      function look(image){
+        document.goods_image.src=image;
+      }
+
+// カートへ商品を入れる
+
+
+  // 紐付けなしの画面上部カート
+  $(document).ready(function(){
+    $(this).tgHierSelectV2({
+      group: 'top_select',
+      maxLevel: '3',
+      defaultSelect: '▼お選びください。',
+    });
+  });
+
+  $(document).ready(function(){
+    $(this).tgHierSelectV2({
+      group: 'bottom_select',
+      maxLevel: '13',
+      defaultSelect: '▼お選びください。',
+    });
+  });
+
+  function cart(){
+    
+
+    
+      flag_siz = document.form_cart.m5siz.value;
+      if (!flag_siz || flag_siz == 0){
+        alert("色・柄・サイズ・タイプなどを選択ください。");
+        return false;
+      }
+    
+
+    
+    document.form_cart.action="/cgi-bin/goods/cart.cgi";
+    document.form_cart.submit();
+  }
+
+  // 色サイズ
+  
+    ItemCode = [[],];
+    ItemName = [[],];
+    function setMenu(n){
+      // リセット
+      document.form_cart.m5siz.options.length = 0;
+      var num = ItemName[n].length;
+      document.form_cart.m5siz.options[0] = new Option('▼お選びください。','');
+      for (i=0; i<num; i++){
+        var ii = i + 1;
+        if(ItemName[n][i]){
+          document.form_cart.m5siz.options[ii] = new Option(ItemName[n][i],ItemCode[n][i]);
+        }else{
+          document.form_cart.m5siz.options[ii] = null;
+        }
+      }
+    }
+  
+
+
+// 商品問い合わせ
+function inquiry(item_no){
+  document.form_ido.item_no.value=item_no;
+  document.form_ido.action="https://iei.jp/cgi-bin/inquiry/index.cgi";
+  document.form_ido.submit();
+}
+// お気に入り
+function favorite(item_no){
+  document.form_fav.item_no.value=item_no;
+  document.form_fav.mode.value="_add";
+  document.form_fav.action="/cgi-bin/favorite/index.cgi";
+  document.form_fav.submit();
+}
+//-->
+</script>
+
+
+<script type="text/javascript">
+  (function () {
+    var tagjs = document.createElement("script");
+    var s = document.getElementsByTagName("script")[0];
+    tagjs.async = true;
+    tagjs.src = "//s.yjtag.jp/tag.js#site=AJJemqq";
+    s.parentNode.insertBefore(tagjs, s);
+  }());
+</script>
+
+<script type="text/javascript" src="//at.adinte.jp/tag.js?id=1413"></script>
+
+<noscript>
+  <iframe src="//b.yjtag.jp/iframe?c=AJJemqq" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+
+<script type="text/javascript">
+	var smnAdvertiserId = '00001341';
+</script>
+<script type="text/javascript" src="//cd-ladsp-com.s3.amazonaws.com/script/pixel.js"></script>
+
+
+
+<script type="text/javascript">
+    adroll_adv_id = "W7NJNOQCCVBXPKOX3VWAEG";
+    adroll_pix_id = "2LLU5RU655ACBBRRAV7C6Z";
+    /* OPTIONAL: provide email to improve user identification */
+    /* adroll_email = "username@example.com"; */
+    (function () {
+        var _onload = function(){
+            if (document.readyState && !/loaded|complete/.test(document.readyState)){setTimeout(_onload, 10);return}
+            if (!window.__adroll_loaded){__adroll_loaded=true;setTimeout(_onload, 50);return}
+            var scr = document.createElement("script");
+            var host = (("https:" == document.location.protocol) ? "https://s.adroll.com" : "http://a.adroll.com");
+            scr.setAttribute('async', 'true');
+            scr.type = "text/javascript";
+            scr.src = host + "/j/roundtrip.js";
+            ((document.getElementsByTagName('head') || [null])[0] ||
+                document.getElementsByTagName('script')[0].parentNode).appendChild(scr);
+        };
+        if (window.addEventListener) {window.addEventListener('load', _onload, false);}
+        else {window.attachEvent('onload', _onload)}
+    }());
+</script>
+
+
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5G4HPM');</script>
+<!-- End Google Tag Manager -->
+
+</head>
+
+
+<body id="snoopy">
+
+<div id="container">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5G4HPM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a name="top"></a>
+
+<!--ヘッダ▼-->
+<div id="header">
+
+<div id="logo">
+<p><a href="/snoopy/index.html"><img src="/snoopy/images/peanuts.png" alt="PEANUTS COLLECTION" width="126" height="41" hspace="17" /></a></p>
+<p><a href="http://iei.jp/"><img src="/snoopy/images/iei.png" alt="Iヅ・I" width="45" height="34" /></a></p>
+</div>
+
+<div id="header-button" class="pcv">
+<ul class="fav">
+<li><a href="/cgi-bin/favorite/index.cgi">お気に入りを確認</a></li>
+<li><a href="/cgi-bin/goods/cart.cgi">カートを見る</a></li>
+</ul>
+
+<ul class="guide">
+<li><a href="/guide/index.html">●ご利用ガイド</a></li>
+<li><a href="/cgi-bin/faq/index.cgi">●お問い合わせ</a></li>
+</ul>
+</div>
+</div>
+<!--ヘッダ▲-->
+
+<!--パンクズナビ▼-->
+<div id="breadclumbs" class="clearfix">
+<p class="pcv"><a href="/index.html">HOME</a> &gt; <a href="/snoopy/index.html">スヌーピーグッズ　ピーナッツコレクション</a> &gt; スヌーピー ベビーアルパカの陽だまりポンチョ</p>
+
+<ul class="favcart spv">
+<li><a href="/cgi-bin/favorite/index.cgi"><i class="material-icons">favorite</i>お気に入りを確認</a></li>
+<li><a href="/cgi-bin/goods/cart.cgi"><i class="material-icons">shopping_cart</i>カートを見る</a></li>
+</ul>
+
+</div>
+<!--パンクズナビ▲-->
+
+<noscript>
+<table width="790" border="0" cellspacing="0" cellpadding="0">
+<tr><td>&nbsp;</td></tr>
+<tr height="50"><td BGCOLOR="#FFC0CB"><font color="#FF0000" size="+1"><strong><B>当サイトでは、JavaScriptの記述を使用しております。<br>JavaScriptが有効でない場合、画面レイアウトが崩れたり、次の画面に遷移しない場合がございます。無効にしていると、買い物や会員登録などもできませんので設定を有効にしてからご利用ください。<br><br><a href="/guide/03.html#1">設定方法はこちらから</a></B></strong></font></td></tr>
+<tr><td>&nbsp;</td></tr>
+</table>
+</noscript>
+
+<!--メインコンテンツ▼-->
+<div id="main">
+
+
+
+<h1><img src="/snoopy/images/goods/5164200_tit.png" alt="スヌーピー ベビーアルパカの陽だまりポンチョ" width="600" height="101"></h1>
+
+<p><img src="/snoopy/images/goods/5164200_main.jpg" alt="" width="1000" height="546"></p>
+
+<div class="goodsdetail">
+<!--商品詳細▼-->
+<p class="txt-goods">軽やかであたたかく、感動するほどにやさしい肌触りと<br>
+ベビーアルパカ100%の贅沢さ<br>
+<span class="txt-view">スヌーピー</span>のデザインとともに<br>
+ほっとするぬくもりに包まれて——。<br><br>
+
+ゆったり広がる裾回りに気持ちも華やぎ<br><br>
+腰まで覆う丈感で、さりげない体型カバーも叶うポンチョです。<br><br>
+
+大切な方への贈り物にも最適です</p>
+
+<p class="cart-text-link"><a href="#cart-box">カートに入れる</a></p>
+
+<ul class="topic">
+<li>チャールズ・M・シュルツ・クリエイティブ・アソシエイツ公認アイテム</li>
+<li>高級素材ベビーアルパカ100%</li>
+<li>保温性・保湿性に優れたやさしい肌触り</li>
+<li>I･E･I社 特別企画商品</li>
+</ul>
+
+<p class="img-cnt"><img src="/snoopy/images/goods/5164200_01.jpg" alt="" width="398" height="323"></p>
+
+<p><span class="txt-view">スヌーピー</span>のデザインが彩る、心やすらぐくつろぎの時間——。やわらかな風合いと至福のぬくもりを誇る高級獣毛「アルパカ」。中でも1頭からわずか10%しか採れないとされる希少な極細毛「ベビーアルパカ」を、贅沢にも100%使用したニットアイテムが登場しました。お出かけはもちろん、お部屋でのびのび過ごす際にも重宝する、さっと羽織れてあたたかい<span class="txt-view">スヌーピー</span>のポンチョです。</p>
+
+
+<p class="img-cnt"><img src="/snoopy/images/goods/5164200_02a.jpg" alt="" width="800" height="563"></p>
+<p class="img-cnt"><img src="/snoopy/images/goods/5164200_02b.jpg" alt="" width="700" height="1020"></p>
+
+
+<h2>ふわりと羽織って、ほっとやすらぐあたたかさ<br>
+ほのぼのかわいい<span class="txt-view">スヌーピー</span>のデザインが彩るポンチョ</h2>
+<p>ずっと触れていたくなる驚くほどに心地よい肌触りの、本場ペルー産ベビーアルパカを用いた本品。繊維自体が非常に細く、微細な空洞があるため軽やかな着心地で、肌寒さを感じた時にすぐに羽織れる手軽さが魅力です。ポンチョはボタン付きで脱ぎ着しやすく、体型カバーもできるゆったりワイドなシルエット。腰まですっぽりと覆うのであたたかく、裾のスカラップデザインがフェミニンな印象をもたらします。さらに、おさんぽをしているほのぼのとした<span class="txt-view">スヌーピー</span>のデザインもポイント。裾回りには点々とかわいらしい足あとのモチーフが編み込まれ、身にまとうたびにほっこりとした幸せで包んでくれることでしょう。</p>
+
+<p>ベビーアルパカは耐久性が高いので長くお召しいただけるとともに、毛玉ができにくいのでお手入れも簡単。思わず微笑みがあふれる<span class="txt-view">スヌーピー</span>のデザインと心ときめくやさしい風合いに、大切な方へプレゼントとして贈り、幸せを分かち合いたくなる一着です。これからの季節に最適な頼れるニットを、ぜひお早めにお申し込みください。</p>
+
+
+<p class="img-cnt"><img src="/snoopy/images/goods/5164200_03.jpg" alt="" width="600" height="392"></p>
+
+
+<div class="box_hamano">
+<h3>収穫は2年に1回。しかも1頭から10%しか採れない、超希少なペルー産ベビーアルパカ</h3>
+<p class="flt-r"><img src="/snoopy/images/goods/5164200_04.jpg" alt="" width="200" height="148"></p>
+<p>アンデス高原（海抜4,000～5,000メートル）に生息するラクダ科の動物アルパカ。1日の気温差が約30度にも達する過酷な自然環境から身を守るため、その体毛は限りなく細く、しなやかに進化を遂げ、保温性にも優れています。本アイテムはその中でもわずか1頭から約10%の収穫量である極細0.023ミリ以下のベビーアルパカを贅沢に使用した逸品です。</p>
+
+<p>●<strong>体温調節が容易</strong>　繊維が細く空気を多く含むため着心地爽やかで、適度な保温性です。<br>
+●<strong>柔らかな感触</strong>　0.023ミリ以下の超極細の毛質なので、手触りが柔らかくなめらかです。<br>
+●<strong>軽い着心地</strong>　繊維自体に微細な空洞があるため、ウールに比べて軽量です。<br>
+●<strong>抜群の耐久性</strong>　繊維が細くしなやかなため、毛玉ができにくくウールより丈夫です。<br>
+●<strong>美しい質感</strong>　天然ならではの落ち着いた光沢に高級感が漂います。</p>
+</div>
+
+<p class="img-cnt"><img src="/snoopy/images/goods/5164200_05.png" alt="" width="300" height="153"></p>
+
+<!--商品詳細▲-->
+</div>
+
+
+<!--仕様▼-->
+<div class="shiyo-m">
+<dl class="clearfix">
+<dt><img src="/snoopy/images/shiyo.gif" width="58" height="24" alt="仕様"></dt>
+<dd>
+    <ul>
+    <li>●材質：ペルー産ベビーアルパカ100%<br>
+    <li>●ペルー製<br><br>
+    
+    ※掲載している写真は開発中のものです。実際の商品とは多少異なる場合があります。<br>
+    ※天然素材を用いているため、色調などが写真と多少異なる場合がございます。</li>
+</ul>
+</dd>
+</dl>
+</div>
+<!--仕様▲-->
+
+
+<!--カート▼-->
+
+<div id="cart-box">
+<p class="cart-image"><img src="/snoopy/images/goods/5164200_cart.jpg" width="361" height="392"></p>
+<div class="cart">
+<h2>スヌーピー<br>
+ベビーアルパカの陽だまりポンチョ</h2>
+
+<!-- p class="atn"></p -->
+
+<p class="price">月々&nbsp;<span>5,800円（税込6,380円）</span>×8回払い<br>
+一括価格&nbsp;<span>44,800円（税込49,280円）</span><br>
+発送手数料&nbsp;<span>700円（税込770円）</span></p>
+
+  <form method="post" name="form_ido">
+    <input type="hidden" name="item_no">
+    <input type="hidden" name="m5clr">
+    <input type="hidden" name="m5siz">
+    <input type="hidden" name="type_code">
+  </form>
+
+  <form method="post" name="form_fav">
+    <input type="hidden" name="item_no">
+    <input type="hidden" name="mode">
+    <input type="hidden" name="url" value="51642">
+  </form>
+
+    
+  
+    
+    
+    
+  
+
+<form method="post" name="form_cart">
+                      <input type="hidden" name="item_no" value="51642501">
+                      <input type="hidden" name="medium_code" value="245401">
+                      <input type="hidden" name="url" value="51642">
+
+                      
+                      
+
+                      
+                        <p class="select">
+                          サイズ：<select  name="m5siz" id="lv1" class="top_select">
+                            <option value="0" selected="selected">▼お選びください。</option>
+                          
+                            <option value="999-M" class="p999">Ｍ〜Ｌ</option>
+                          
+                            <option value="999-LL" class="p999">ＬＬ〜３Ｌ</option>
+                          
+                          </select>
+                        </p>
+                      
+
+                      
+
+
+                      
+
+                      
+                        <input type="hidden" name="amount" value="1" />
+                      
+
+                      <ul><li><p class="cart-text-link"><a href="#" onClick="cart(); return false;">カートへ入れる</a></p></li></ul>
+
+                    </form>
+
+<ul class="contact">
+<li><a href="javascript:inquiry('51642501');">この商品のお問い合わせ</a></li>
+<li><a href="javascript:favorite('51642501');">お気に入りに入れる</a></li>
+</ul>
+
+</div>
+<!--カート▲-->
+</div>
+
+<p class="tel spv"><a href="tel:0120247417"><img src="/img/sp_bnr_contact_g.png" alt="お電話でのお申込み・お問い合わせ【フリーコール】0120-247-417（毎日 朝 6：00〜夜 9：00）※携帯電話からもOK"></a></p>
+
+<p class="pagetop spv"><a href="#container"><img src="/snoopy/images/sp_btn_toppage.png" alt="このページのトップへ" width="85" height="84"></a></p>
+
+
+<p class="right pcv"><a href="#snoopy">▲ページのTOPへ</a></p>
+
+</div>
+<!--メインコンテンツ▲-->
+
+<!--フッタ▼-->
+<div id="footer">
+<ul class="menu">
+<li><a href="/snoopy/index.html">●スヌーピーTOP</a></li>
+<li><a href="http://www.iei.co.jp/company/index.html">●会社案内</a></li>
+<li><a href="https://iei.jp/guide/01.html">●プライバシーポリシー</a></li>
+<li><a href="https://iei.jp/sitemap.html">●サイトマップ</a></li>
+</ul>
+<p class="spv">&copy; 2024 Peanuts Worldwide LLC<br>
+Copyright<sup>&copy;</sup> Imperial Enterprises Inc. All Rights Reserved.</p>
+<p class="foot-logo pcv"><img src="/snoopy/images/copyright_02.png" alt="(c) 2024 Peanuts Worldwide LLC 日本のスヌーピーの公式サイトはwww.snoopy.co.jp"></p>
+</div>
+<!--フッタ▲-->
+
+</div>
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+var pageTracker = _gat._getTracker("UA-2332207-2");
+pageTracker._initData();
+pageTracker._trackPageview();
+</script>
+
+</body>
+</html>
