@@ -68,23 +68,24 @@
 
 /* スヌーピーカラー */
 .c-text-snoopy {
- color: #a680a8;
+ color: #01a2e8;
 }
 .c-bg-snoopy {
- background-color:#a680a8;
+ background-color:#01a2e8;
+  background: linear-gradient(to right, #01a2e8, #01b7ee);
 }
 .c-border-snoopy {
- border-color : #a680a8;
+ border-color : #01a2e8;
 }
 /* キティカラー */
 .c-text-kitty {
- color: #d65db1;
+ color: #ea535e;
 }
 .c-bg-kitty {
- background: linear-gradient(to right, #d65db1, #e87dcd);
+ background: linear-gradient(to right, #ea535e, #fd737c);
 }
 .c-border-kitty {
- border-color: #d65db1;
+ border-color: #ea535e;
 }
 /* キャラフィネ共通フォント */
 .c-font-family-charaffine {
