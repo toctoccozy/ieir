@@ -1,0 +1,102 @@
+
+<div id="content">
+<p id="genl_tit">I･E･I コレクション</p>
+<h1>コートダジュールの青　高級本革製　足をやさしく包みこむ美脚サンダル</h1>
+<div id="item-product">
+<p class="photo"><a href="/cgi-bin/image/index.cgi?image=50465502" target="_self"><img alt="コートダジュールの青　高級本革製　足をやさしく包みこむ美脚サンダル" src="/image/goods/5046500.jpg"/></a><br/>
+<span class="moresmall">クリックすると拡大画像がご覧になれます。</span></p>
+<dl>
+<dt>仕 様</dt>
+<dd>●材質：外側＝豚革ヌバック（撥水加工）、ポリウレタン、合成ゴム（EVA）ほか<br/>
+●サイズ（約）：21.5〜25.0cm（0.5cm刻み）<br/>
+●ヒールの高さ（約）：4cm<br/>
+●幅：4E<br/>
+●重さ（約）：片足150g（23.0cmの場合）<br/>
+●日本製<br/><br/>
+
+※マルチボーダー柄のため、柄の出方が異なる場合があります。</dd>
+</dl>
+</div>
+<div class="cart_area">
+<h3>コートダジュールの青　高級本革製　足をやさしく包みこむ美脚サンダル</h3>
+<div class="price_area">
+                
+
+
+                    
+                      
+                    
+
+                    
+                          
+                            月々 <span>4,980円（税込5,478円）×5回払い</span><br/>
+                          
+                          
+                            一括価格 <span>24,800円（税込27,280円）</span><br/>
+                          
+                          
+                            発送手数料 <span>700円（税込770円）</span><br/>
+</div>
+<form method="post" name="form_cart">
+<input name="item_no" type="hidden" value="50465502"/>
+<input name="medium_code" type="hidden" value="245401"/>
+<input name="url" type="hidden" value="50465"/>
+<div class="select_area">
+<p class="select">
+<select class="top_select" id="lv1" name="m5siz">
+<option selected="selected" value="0">▼お選びください。</option>
+<option class="p999" value="999-215">21.5ｃｍ</option>
+<option class="p999" value="999-220">22.0ｃｍ</option>
+<option class="p999" value="999-225">22.5ｃｍ</option>
+<option class="p999" value="999-230">23.0ｃｍ</option>
+<option class="p999" value="999-235">23.5ｃｍ</option>
+<option class="p999" value="999-240">24.0ｃｍ</option>
+<option class="p999" value="999-245">24.5ｃｍ</option>
+<option class="p999" value="999-250">25.0ｃｍ</option>
+</select>
+</p>
+<input name="amount" type="hidden" value="1">
+<p class="cart-btn">
+<input alt="カートに入れる" border="0" height="33" id="bo_cartin" name="bo_cartin" onclick="cart(); return false;" src="/img/bo_cartin.gif" type="image" width="105"/>
+</p>
+</input></div>
+</form>
+<ul class="fav">
+<li><a href="javascript:inquiry('50465502');">この商品のお問い合わせ</a></li>
+<li><a href="javascript:favorite('50465502');">お気に入りに入れる</a></li>
+</ul>
+</div>
+<section id="main-content">
+<div id="main-content">
+<p class="cnt-img"><img alt="" height="150" src="/image/goods/5046500_01.jpg" width="580"/></p>
+<p class="intro">南仏コートダジュールの海を想わせる<br/>
+爽やかなブルーの美脚サンダルが誕生。<br/>
+高度な“プラット製法”による足にやさしい仕立てが<br/>
+履いていることを忘れるほどの歩きやすさを実現。<br/>
+ビロードのようになめらかなヌバックレザーと<br/>
+絶妙な配色がエレガントで若々しい印象を添えて…。<br/>
+美脚効果がうれしい４センチヒールとともに<br/>
+わずか150グラムという軽さがあなたの身も心も弾ませ<br/>
+「−5歳」の夢まで叶えてくれる魔法の一足です。</p>
+<p class="cnt-img"><img alt="" height="746" src="/image/goods/5046500_02.jpg" width="580"/></p>
+<h2>「一日中優雅な足もとでいられる秘密は、柔らかく足あたりのよい特殊構造」</h2>
+<p>そう語るのは、パリを拠点に映画やテレビドラマの衣装デザインを手掛けるフランス屈指のクリエイター、ナディーヌ・ビュタン。映画や舞台の衣装を手掛けるフランス屈指のデザイナーです。仕事柄歩き回ることが多い彼女にとって、この季節、疲れにくいお洒落なサンダルは必需品。でもなかなか気に入ったものに出会えません。それならば、とついに自分でデザインしたのが、こちらのサンダルなのです。こだわったのは、足もとからお洒落が薫り立つ華やかなデザインと、サンダルなのに履いていることを忘れるほどの心地よい安定感。真っ青な海と眩い陽光が降り注ぐ優雅なリゾート地、南仏コートダジュールの情景に想を得た、高級本革製 足をやさしく包みこむ美脚サンダル＜コートダジュールの青＞のご紹介です。<br/>
+ビロードのように滑らかなヌバックレザーの風合いと、ハッとするほど美しいフレンチブルーの存在感。さらに驚くのは、あらたまった場所にも相応しい気品あふれるデザインとは裏腹に、歩きやすさと履き心地をとことん追求した機能性です。ゆったりと履きこなせる４Ｅの幅広フォルムに、すらりとした美脚効果を発揮する4センチヒール、歩行時の衝撃を吸収するクッション…。なかでも素晴らしいのが足を優しく包み込む“プラット製法”と呼ばれる製靴法。革本来の柔らかさを損なうことなく、また木型本来のゆったり感を保つことができ、中底も軽い素材を採用できるため、その履き心地は羽のように軽く柔らか。日常からバカンスまで、どんなシーンでもエレガントな足もとでいられる、魔法のサンダルが誕生しました。<br/>
+熟練職人が一点一点手作りしたワンランク上の逸品＜コートダジュールの青＞高級本革製 足をやさしく包みこむ美脚サンダルは、I・E・I社からのみ提供される特別な作品です。今すぐお申し込みになり、フランスの一流デザイナーならではのデザインと極上の履き心地をご実感ください。</p>
+<p class="cnt-img"><img alt="" height="344" src="/image/goods/5046500_05.jpg" width="580"/></p>
+<div class="box1">
+<h3 class="img-cnt">足の疲労に影響する”靴の構造”に着眼<br/>
+靴下のように足当たりが良い“プラット製法”</h3>
+<p>”プラット製法”とは、甲部分の革・中底・裏材を一体化し、袋状に縫い合わせる高度な製靴方法。甲の革本来の柔らかさを十二分に活かしつつ中底に軽く弾力性がある素材を使うことで、靴下のように足当たりが良い、ワンランク上の軽やかさが生み出されました。</p>
+<p class="cnt-img"><img alt="" height="160" src="/image/goods/5046500_03.jpg" width="400"/></p>
+</div>
+<br/>
+<div class="box1">
+<h3 class="img-cnt">ナディーヌ・ビュタン</h3>
+<p class="flt-l"><img alt="" height="167" src="/image/goods/5046500_04.jpg" width="125"/></p>
+<p>フランスを代表する衣装デザイナー。映画、演劇、テレビドラマのコスチューム・デザインを数多く手がけ、アルチョム・ミハイロフ・ダンスカンパニーの舞台衣装で、世界的に高い評価を確立。鬼才ジャン・リュック・ゴダールの映画の衣装スタイリストとしても活躍。また体の不自由な人のためのファッション・デザインにも積極的に取り組んでいる。</p>
+</div>
+</div>
+<br/>
+</section>
+<!--

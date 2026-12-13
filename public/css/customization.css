@@ -119,18 +119,18 @@
 
 
 /* コレクション設定 */
-.c-bg-collection { /* コレクション以下の詳細ボタン */
+.c-bg-collection { /* コレクション一覧の詳細ボタン */
   background: linear-gradient(to right, #b5233e, #ee4060);
 }
-.c-border-collection { /* コレクション以下の商品の囲み */
+.c-border-collection { /* コレクション一覧の商品の囲み */
  border-color : #b5233e;
 }
-.c-bg-collection-gradient {
- background: linear-gradient(135deg, #b5233e 0%, #b5233e 50%, #b5233e 100%);
+.c-bg-collection-gradient { /* コレクション詳細ページの見出しの背景色 */
+ background: linear-gradient(135deg, #561408 0%, #803e32 50%, #561408 100%);
 }
-/* .c-border-collection-gradient {
- border-color: #b5233e;
-} */
+.c-border-collection-gradient { /* コレクション詳細ページの注釈囲い */
+ border-color: #561408;
+}
 
 
 /* アクションボタン */
