@@ -1,0 +1,280 @@
+{{ init_language(1) }}
+{{ init_currency('TWD') }}
+
+{% set product = get_entity_manager().getRepository('EcCoreBundle:Product').find(82) %}
+{% set description = '' %}
+{% set keyword = '' %}
+{% set title = product.name %}
+{% if (product.categories|length > 0) %}
+{% set title = title ~ ' | ' ~ product.categories[0].name %}
+{% set wraped_category = product_api.wrapProductCategory(product.categories[0]) %}
+{% for ancestor in wraped_category.getAncestors|reverse %}
+{% set title = title ~ ' | ' ~ ancestor.node.name %}
+{% endfor %}
+{% endif %}
+
+{% set productskus = product.productSku %}
+{% set slug_name = "51358" %}
+
+<!DOCTYPE html>
+<html lang="ja"><head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Style-Type" content="text/css">
+		<meta http-equiv="Content-Script-Type" content="text/javascript">
+  
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:url" content="https://iei-tw.jp/51358" />
+<meta property="og:title" content="哥吉拉 70週年紀念款 官方牛皮長夾" />
+<meta property="og:image" content="https://iei-tw.jp/resources/premico/lp/51358_ch/sp_keyvisual.jpg" />
+<meta property="og:description" content="" />
+<meta property="og:site_name" content="PREMICO公式通販サイト" />  
+  
+		<title>【PREMICO】哥吉拉 70週年紀念款 官方牛皮長夾</title>
+		<meta name="description" content="">
+		<meta name="keywords" content="プレミコ,PREMICO">
+
+		<meta name="google-site-verification" content="GKZzpDG6BojeKrVrYEkce2RW4xd6WZJ1k5AhLFRmjJs">
+		<link rel="canonical" href="https://iei-tw.jp/51358">
+
+
+
+		<script type="text/javascript" src="{{ asset('js/jquery.min.js')}}"></script>
+
+		<link rel="shortcut icon" href="/premico/favicon.ico" type="image/vnd.microsoft.icon">
+		<link rel="icon" href="/premico/favicon.ico" type="image/vnd.microsoft.icon">
+		<meta name="viewport" content="width=device-width">
+		<link rel="stylesheet" href="{{ asset('resources/premico/css/reset.css')}}">
+		<link rel="stylesheet" href="{{ asset('resources/premico/css/fix.css')}}">
+		<link rel="stylesheet" href="{{ asset('resources/premico/css/second.css')}}">
+		<link rel="stylesheet" href="{{ asset('resources/premico/css/content.css')}}">
+		<link rel="stylesheet" href="{{ asset('resources/premico/css/media-queries.css')}}">
+		<script src="{{asset('resources/premico/js/smoothscroll.js')}}"></script>
+
+		<script src="{{asset('resources/premico/js/jquery.flicksimple.js')}}"></script>
+		<script src="{{asset('resources/premico/js/jquery.masonry.min.js')}}"></script>
+		<script src="{{asset('resources/premico/js/fix.js')}}"></script>
+
+		<link rel="stylesheet" href="{{asset('resources/premico/css/lp.css')}}">
+		<script src="{{asset('resources/premico/js/jquery.flicksimple.js')}}"></script>
+		<script src="{{asset('resources/premico/js/jquery.masonry.min.js')}}"></script>
+		<script src="{{asset('resources/premico/js/fix.js')}}"></script>
+
+
+		<script src="{{asset('resources/premico/js/jquery.exflexfixed-0.3.0.js')}}"></script>
+		<script type="text/javascript">
+			jQuery(function($){
+					$('#headerwrapper').exFlexFixed({
+							container : 'body#lp',
+							width : '100%',
+							watchPosition : true,
+							windowResizeAdjust : true
+					});
+			});
+		</script>
+
+		<link rel="stylesheet" href="{{asset('resources/premico/css/media-queries_lp_ks.css')}}" >
+
+
+		<!-- Google Tag Manager -->
+		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+			new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-5QZ4THM');</script>
+		<!-- End Google Tag Manager -->
+
+	</head>
+
+
+	<body id="lp">
+
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QZ4THM"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+  
+		<!-- cart_button --start -->
+		{% TemplateInclude "cart_button" %}
+		<!-- cart_button --End -->
+
+		<div id="wrapper">
+			<header id="header">
+				<div id="headerwrapper">
+					<div class="head_left">
+						<p class="sp_ieilogo"><img src="{{asset('resources/premico/images/sp_ieilogo.gif')}}" alt="powered by I・E・I"></p>
+						<h1><a href="https://iei-tw.jp/"><img src="{{asset('resources/premico/images/logo.jpg')}}" alt="PREMICO"></a></h1>
+						<p class="pc_ieilogo"><img src="{{asset('resources/premico/images/head_ieilogo.gif')}}" alt="powered by I・E・I"></p>
+					</div>
+					<div class="head_right">
+						<ul class="lecture">
+							<li class="lecture01"><a href="https://iei-tw.jp/about">"PREMICO"是？</a></li>
+						</ul>
+						<ul class="japanese">
+							<li class="japanese01"><a href="https://iei.jp/51358/?tw_jp" target="_blank">日本語サイトはこちら／日文版網站</a></li>
+						</ul>
+					</div>
+				</div>
+
+			</header>
+			<div class="social"></div>
+
+		</div>
+		<div id="contents" class="lp51358_ch">
+			<div class="section01">
+				<div class="lp_main">
+					<!--PCのみ↓-->
+					<div class="lp_menu">
+						<h1 class="keyvisual width100 texthidden">哥吉拉 70週年紀念款 官方牛皮長夾</h1>
+
+						<p class="contact_tel"><a href="#lp03"><img src="{{asset('resources/premico/lp/51358_ch/contact_sp01.jpg')}}" alt="在在線現在馬上購買"></a></p>
+
+						<div class="lead"></div>
+						<div class="lead02"></div>
+						<div class="lead03"></div>
+					</div>
+					<!--PCのみ↑-->
+					<!--SPのみ↓-->
+					<div class="sp_main">
+						<div class="sp_main03">
+							<div class="sp_main01">
+								<img src="{{asset('resources/premico/lp/51358_ch/sp_keyvisual.jpg')}}" alt="">
+
+								<p class="contact_tel"><a href="#lp03"><img src="{{asset('resources/premico/lp/51358_ch/contact_sp01.jpg')}}" alt="在在線現在馬上購買"></a></p>
+
+								<p style="line-height: 0;"><img src="{{asset('resources/premico/lp/51358_ch/sp_lead.jpg')}}" alt=""><img src="{{asset('resources/premico/lp/51358_ch/sp_lead_img01.jpg')}}" alt=""><img src="{{asset('resources/premico/lp/51358_ch/sp_lead_img02.jpg')}}" alt=""></p>
+							</div>
+						</div>
+					</div>
+					<!--SPのみ↑-->
+
+					<h2 class="hdr_gly" id="lp02"><img src="{{asset('resources/premico/lp/51358_ch/sp_gallery_title.jpg')}}" alt="Gallery"></h2>
+					<div class="section02">
+						<div class="gallery">
+							<div class="left">
+								<p><img src="{{asset('resources/premico/lp/51358_ch/gallery_01_l.jpg')}}" alt="">
+								</p>
+							</div>
+							<div class="right">
+								<ul>
+									<li><img src="{{asset('resources/premico/lp/51358_ch/gallery_01.jpg')}}" alt=""></li>
+									<li><img src="{{asset('resources/premico/lp/51358_ch/gallery_02.jpg')}}" alt=""></li>
+									<li><img src="{{asset('resources/premico/lp/51358_ch/gallery_03.jpg')}}" alt=""></li>
+									<li><img src="{{asset('resources/premico/lp/51358_ch/gallery_04.jpg')}}" alt=""></li>
+								</ul>
+							</div>
+						</div>
+						<!--<p class="contact_tel">
+					<a href="#lp03"></a>
+				</p>-->
+					</div>
+				</div>
+			</div>
+
+			<div class="section02">
+				<div class="price_area">
+					<h2 class="hdr_price" id="lp03"><img src="{{asset('resources/premico/lp/51358_ch/sp_price_title.jpg')}}" alt="價格"></h2>
+					<div class="section02" style="text-align: left;">
+
+						<h3>哥吉拉 70週年紀念款<br>
+                        官方牛皮長夾</h3>
+
+						<!-- <p style="text-align: center; margin-bottom: 30px;"> <img src="{{asset('resources/premico/lp/51358_ch/pc_price_img.jpg')}}" alt=""></p> -->
+
+						<p class="credit"></p>
+          
+						<!-- to product detail --start -->
+						<div id="content">
+							<div id="main">
+								<article>
+									<div class="itemWrap cf">
+										<section class="pageContent">
+											<div class="pageBody">
+
+												<section class="payForm clearfix">
+													<div class="left">
+                                                        {% TemplateInclude "chinese_new_year_tag" %}
+                          
+														<p class="credit"><span class="price">{{ (product.productSku|first).price|price_format }}</span>日圓</p>
+														<p class="fee">運送手續費 <span class="price">1,400</span>日圓</p>
+          
+          <!-- Landing_form--start -->
+            {% TemplateInclude "cart_include" %}
+            <!-- Landing_form--End -->
+														<div class="method">
+															<dl>
+																<dt></dt>
+																<dd>規　格<br>
+																● 材質： 牛皮、100% 尼龍<br>
+																● 尺寸（約）：高 9.5 × 寬 19.5 × 厚 2.8 cm<br>
+																● 產地：中國製<br>
+																※ 所展示的圖片為開發中的樣品，實際商品可能會有所不同。</dd>
+															</dl>
+														</div>
+													</div>
+
+													<div class="right">
+														<p class="cartButton">
+															<span class="cartInArea__lead">至下頁選擇商品與數量</span>
+                                                            <!-- <span class="cartInArea__lead">(商品暫時缺貨,請耐心等候下次進貨)</span>-->
+															<a href="{{ path('ec_product_detail', {'id': product.id}) }}" class="btnCartIn">確認商品</a>
+														</p>
+<!--<div style="margin: 18px auto 18px auto; padding: 10px 40px; background: #fffadc; border: 1px solid #ff0000; color: #0000ff; font-size: 120%;">
+          <p>由於商品相當熱銷，目前已無庫存。<br>
+          下一次預計在2022年11月下旬進貨，接受先行預約。<br>
+          信用卡付款在商品出貨之前，不會進行請款，敬請放心預約。</p>
+          </div>-->
+													</div>
+													<!-- to product detail --End -->
+												</section>
+											</div>
+										</section>
+									</div>
+								</article>
+							</div> 
+						</div> 
+        {% TemplateInclude "payments_delivery" %}
+		</div>
+	</div>
+           {% TemplateInclude "footer_v2" %}
+</div>
+<p class="copyright"><img src="{{asset('resources/premico/images/copyright.gif')}}" alt="Copyright I・E・I All Rights Reserved."></p>
+</div>
+
+<script type="text/javascript">
+	$.ajax({
+			url: 'https://iei.jp/cgi-bin/tw_get.cgi',
+			type: 'GET',
+			dataType: 'json',
+	})
+	.success(function(json) {
+			try {
+				var rate = json.JPY;
+				　    var price_text = $('.credit .price').text();
+				　　        var price = Number(price_text.replace(/,/g, ''));
+				jp_price = (price * rate).toFixed(2);
+				if (jp_price !== "NaN") {
+					$('.credit').eq(1).append('<span><font color="#000000">（ NT$ ' + set_comma(jp_price) + ' ）</font></span>');
+				}
+
+
+				var price_text2 = '1400';
+				　　        var price2 = Number(price_text2.replace(/,/g, ''));
+				var jp_price2 = (price2 * rate).toFixed(2);
+				if (jp_price2 !== "NaN") {
+					$('.fee').append('<span>（ NT$ ' + set_comma(jp_price2) + ' ）</span>');
+					$('.fee').append('<br><span><font color="#ff0000">（※將以日幣付款，括號內標價僅供參考）</font></span>');
+					}
+				} catch(e) {
+					return;
+				}
+		})
+		.error(function(XHR, textStatus, errorThrown) {
+		});
+
+		function set_comma(num) {
+			return String(num).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1,');
+		}
+	</script>
+
+</body>
+</html>
